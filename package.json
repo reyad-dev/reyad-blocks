@@ -2,15 +2,15 @@
   "name": "blocks-code",
   "version": "0.2.0",
   "description": "Animated UI blocks for React, Tailwind CSS and Framer Motion, each with a ready AI prompt and the real code. Live playground, brand tokens, RTL, page builder and shadcn registry.",
-  "author": "Reyad (https://github.com/mmagdym1)",
+  "author": "Reyad (https://github.com/reyad-dev)",
   "license": "MIT",
-  "homepage": "https://mmagdym1.github.io/blocks-code/",
+  "homepage": "https://reyad-dev.github.io/blocks-code/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mmagdym1/blocks-code.git"
+    "url": "git+https://github.com/reyad-dev/blocks-code.git"
   },
   "bugs": {
-    "url": "https://github.com/mmagdym1/blocks-code/issues"
+    "url": "https://github.com/reyad-dev/blocks-code/issues"
   },
   "keywords": [
     "ui-blocks",

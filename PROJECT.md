@@ -3,7 +3,7 @@
 > **Single source of truth.** Read this first in every session; update it at the end of every session.
 > Status legend: ✅ done · 🟡 partial · ⬜ todo · 💡 idea (not committed)
 
-**Owner / author:** Reyad · GitHub `mmagdym1` · Repo: https://github.com/mmagdym1/blocks-code · Live: https://mmagdym1.github.io/blocks-code/
+**Owner / author:** Reyad · GitHub `reyad-dev` · Repo: https://github.com/reyad-dev/blocks-code · Live: https://reyad-dev.github.io/blocks-code/
 
 **بالعربي باختصار:** مكتبة بلوكس وكومبوننتس متحركة ومبتكرة. كل بلوك له معاينة لايف، وتحته زرارين: **البرومت** لأي AI agent، و**الكود** الجاهز. فيه كمان:
 - **Studio Dock** عام، منه تتحكم في ألوان البراند، وإحساس الحركة (هادي / حيوي / مجنون)، والعربي RTL

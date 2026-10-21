@@ -8,7 +8,7 @@ import tailwindcss from "@tailwindcss/vite";
 //   Vercel / Cloudflare Pages / cPanel root  -> SITE_URL=https://your-domain, BASE_PATH unset ("/")
 //   GitHub Pages project site                -> set automatically by the workflow
 export default defineConfig({
-  site: process.env.SITE_URL || "https://mmagdym1.github.io",
+  site: process.env.SITE_URL || "https://reyad-dev.github.io",
   base: process.env.BASE_PATH || "/",
   output: "static",
   trailingSlash: "ignore",

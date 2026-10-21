@@ -2,7 +2,7 @@
 
 # Blocks Code: مكتبة بلوكس متحركة ومعاها برومت للذكاء الاصطناعي والكود الجاهز
 
-[English](README.md) · [الموقع لايف](https://mmagdym1.github.io/blocks-code/) · [صانع الصفحات](https://mmagdym1.github.io/blocks-code/builder/)
+[English](README.md) · [الموقع لايف](https://reyad-dev.github.io/blocks-code/) · [صانع الصفحات](https://reyad-dev.github.io/blocks-code/builder/)
 
 ## فكرة المشروع
 
@@ -33,7 +33,7 @@ Blocks Code مكتبة مفتوحة المصدر فيها **أقسام (Sections
   - `README.md`
 - **تسطيب بأمر واحد** عن طريق shadcn:
   ```bash
-  npx shadcn@latest add https://mmagdym1.github.io/blocks-code/r/kinetic-aurora.json
+  npx shadcn@latest add https://reyad-dev.github.io/blocks-code/r/kinetic-aurora.json
   ```
 - **بحث وفلترة بالـ tags**، ولينك مشاركة بيحفظ تعديلاتك.
 - **Accessibility:** بيحترم إعداد `prefers-reduced-motion`، والكيبورد شغال، والـ HTML سليم.
@@ -54,7 +54,7 @@ Blocks Code مكتبة مفتوحة المصدر فيها **أقسام (Sections
 ## إزاي تشغله
 
 ```bash
-git clone https://github.com/mmagdym1/blocks-code.git
+git clone https://github.com/reyad-dev/blocks-code.git
 cd blocks-code
 npm install
 npm run dev

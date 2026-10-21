@@ -8,7 +8,7 @@
 
 Customize any block live, then hand the prompt to your AI coding agent (Claude Code, Cursor, v0, Bolt, Lovable…) or copy the code and ship.
 
-[**Live demo**](https://mmagdym1.github.io/blocks-code/) · [Page builder](https://mmagdym1.github.io/blocks-code/builder/) · [Arabic guide (بالعربي)](README.ar.md) · [Add a block](#add-your-own-block)
+[**Live demo**](https://reyad-dev.github.io/blocks-code/) · [Page builder](https://reyad-dev.github.io/blocks-code/builder/) · [Arabic guide (بالعربي)](README.ar.md) · [Add a block](#add-your-own-block)
 
 ![Astro](https://img.shields.io/badge/Astro-7-FF5D01?logo=astro&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
@@ -40,7 +40,7 @@ Change a color, a headline or the motion intensity, and **the preview, the promp
 - **Motion feel:** a global Calm / Lively / Wild switch scales durations and intensities across the whole library.
 - **Arabic and RTL mode:** preview every block right-to-left with Arabic copy and an Arabic typeface. Prompts gain RTL instructions automatically.
 - **Page builder:** stack blocks, reorder them, then export **one combined prompt** or a **React project ZIP** (`Page.tsx`, one component per section, `PROMPT.md`, `README.md`).
-- **shadcn registry:** install any block with `npx shadcn@latest add https://mmagdym1.github.io/blocks-code/r/<block>.json`.
+- **shadcn registry:** install any block with `npx shadcn@latest add https://reyad-dev.github.io/blocks-code/r/<block>.json`.
 - **Search and tag filters**, plus share links that keep your customizations.
 - **Accessible by default:** `prefers-reduced-motion` support, keyboard focus and semantic markup.
 - **Deploy anywhere:** a fully static build for GitHub Pages, Vercel, Cloudflare Pages or cPanel.
@@ -55,18 +55,18 @@ Change a color, a headline or the motion intensity, and **the preview, the promp
 
 | Block | Type | Signature motion | Code |
 |---|---|---|---|
-| [Kinetic Aurora](https://mmagdym1.github.io/blocks-code/blocks/hero/kinetic-aurora/) | Hero section | Blur-to-sharp word reveal, drifting aurora, magnetic CTA, cursor spotlight | React, HTML |
-| [Bento Spotlight](https://mmagdym1.github.io/blocks-code/blocks/features/bento-spotlight/) | Features section | Cursor-tracked border glow, 3D tilt, four animated mini-illustrations | React |
-| [Rolling Pricing](https://mmagdym1.github.io/blocks-code/blocks/pricing/rolling-pricing/) | Pricing section | Shared-layout billing switch, rolling digits, rotating conic border | React |
-| [Swipe Deck](https://mmagdym1.github.io/blocks-code/blocks/testimonials/swipe-deck/) | Testimonials section | Draggable card stack with velocity and rotation | React |
-| [Velocity Marquee](https://mmagdym1.github.io/blocks-code/blocks/cta/velocity-marquee/) | CTA section | Scroll-velocity marquee that reverses and skews | React |
-| [Liquid Magnet](https://mmagdym1.github.io/blocks-code/blocks/buttons/liquid-magnet/) | Button | Magnetic pull, directional liquid fill, click ripple | React, HTML |
-| [Decode Scramble](https://mmagdym1.github.io/blocks-code/blocks/text/decode-scramble/) | Text effect | Per-character decode with in-view and hover replay | React, HTML |
+| [Kinetic Aurora](https://reyad-dev.github.io/blocks-code/blocks/hero/kinetic-aurora/) | Hero section | Blur-to-sharp word reveal, drifting aurora, magnetic CTA, cursor spotlight | React, HTML |
+| [Bento Spotlight](https://reyad-dev.github.io/blocks-code/blocks/features/bento-spotlight/) | Features section | Cursor-tracked border glow, 3D tilt, four animated mini-illustrations | React |
+| [Rolling Pricing](https://reyad-dev.github.io/blocks-code/blocks/pricing/rolling-pricing/) | Pricing section | Shared-layout billing switch, rolling digits, rotating conic border | React |
+| [Swipe Deck](https://reyad-dev.github.io/blocks-code/blocks/testimonials/swipe-deck/) | Testimonials section | Draggable card stack with velocity and rotation | React |
+| [Velocity Marquee](https://reyad-dev.github.io/blocks-code/blocks/cta/velocity-marquee/) | CTA section | Scroll-velocity marquee that reverses and skews | React |
+| [Liquid Magnet](https://reyad-dev.github.io/blocks-code/blocks/buttons/liquid-magnet/) | Button | Magnetic pull, directional liquid fill, click ripple | React, HTML |
+| [Decode Scramble](https://reyad-dev.github.io/blocks-code/blocks/text/decode-scramble/) | Text effect | Per-character decode with in-view and hover replay | React, HTML |
 
 ## Quick start
 
 ```bash
-git clone https://github.com/mmagdym1/blocks-code.git
+git clone https://github.com/reyad-dev/blocks-code.git
 cd blocks-code
 npm install
 npm run dev        # http://localhost:4321
@@ -83,7 +83,7 @@ npm run dev        # http://localhost:4321
 
 **Option 1: shadcn CLI**
 ```bash
-npx shadcn@latest add https://mmagdym1.github.io/blocks-code/r/kinetic-aurora.json
+npx shadcn@latest add https://reyad-dev.github.io/blocks-code/r/kinetic-aurora.json
 ```
 
 **Option 2: copy the code.** Open a block, tweak it, press **Code → Copy code**, then run `npm i framer-motion`. Requires Tailwind CSS v4 (container queries are built in).
@@ -144,7 +144,7 @@ See the full roadmap and project state in [PROJECT.md](PROJECT.md).
 
 ## Author
 
-Built by **Reyad**: developer, designer and vibe coder. [GitHub](https://github.com/mmagdym1)
+Built by **Reyad**: developer, designer and vibe coder. [GitHub](https://github.com/reyad-dev)
 
 If Blocks Code saves you time, a ⭐ helps others find it.
 
