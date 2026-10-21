@@ -1,0 +1,51 @@
+---
+// Source for public/og.png (1200×630). Not linked or indexed; regenerate by screenshotting #card.
+import "../styles/global.css";
+import { blocks } from "../lib/registry";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>OG card</title>
+    <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&family=Unbounded:wght@200..900&display=swap" rel="stylesheet" />
+    <style>
+      body { margin: 0; background: #e7eaf0; }
+      #card { position: fixed; left: 0; top: 0; width: 1200px; height: 630px; overflow: hidden; }
+      .blob { position: absolute; border-radius: 50%; filter: blur(90px); mix-blend-mode: screen; opacity: 0.75; }
+    </style>
+  </head>
+  <body>
+    <div id="card" class="flex bg-paper">
+      <div class="flex w-[560px] flex-col justify-between p-16">
+        <div class="flex items-center gap-3">
+          <span class="grid size-11 grid-cols-2 gap-1 rounded-xl bg-ink p-2">
+            <span class="rounded bg-cobalt"></span><span class="rounded bg-white/80"></span><span class="rounded bg-white/80"></span><span class="rounded bg-white/30"></span>
+          </span>
+          <span class="font-display text-2xl font-semibold tracking-tight text-ink">Blocks Code</span>
+        </div>
+        <div>
+          <p class="font-display text-[92px] leading-[0.9] tracking-[-0.04em] text-ink">
+            <span style="font-weight:250">Blocks</span><br /><span style="font-weight:800">that</span> <span style="font-weight:500">move</span>
+          </p>
+          <p class="mt-8 max-w-[26rem] text-[22px] leading-snug text-ink-soft">Animated UI blocks with an AI prompt and the real code for each one.</p>
+        </div>
+        <p class="text-lg text-ink-soft">React · Tailwind CSS · Framer Motion · {blocks.length} blocks</p>
+      </div>
+      <div class="relative m-6 ml-0 flex-1 overflow-hidden rounded-[36px] bg-[#070A1A]">
+        <span class="blob" style="background:#6D5BFF;width:420px;height:420px;left:-60px;top:-80px"></span>
+        <span class="blob" style="background:#00D4C8;width:360px;height:360px;left:260px;top:40px"></span>
+        <span class="blob" style="background:#FF4FA3;width:340px;height:340px;left:120px;top:300px"></span>
+        <div class="absolute inset-0 grid place-items-center p-12 text-center">
+          <div>
+            <span class="inline-flex rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm text-white/85">Prompt + Code</span>
+            <p class="mt-6 text-5xl font-semibold leading-[1.05] tracking-tight text-white">Ship interfaces<br />that feel alive</p>
+            <span class="mt-8 inline-flex rounded-full bg-white px-7 py-3.5 text-base font-medium text-black">Start building →</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

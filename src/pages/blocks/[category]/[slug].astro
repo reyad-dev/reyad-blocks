@@ -1,0 +1,57 @@
+---
+import Base from "../../../layouts/Base.astro";
+import Playground from "../../../components/Playground";
+import { blocks, getBlock } from "../../../lib/registry";
+import { SITE } from "../../../lib/site";
+
+export function getStaticPaths() {
+  return blocks.map((b) => ({ params: { category: b.category, slug: b.slug } }));
+}
+
+const { category, slug } = Astro.params;
+const block = getBlock(`${category}/${slug}`)!;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const i = blocks.indexOf(block);
+const prev = blocks[i - 1];
+const next = blocks[i + 1];
+const kindLabel = block.meta.kind === "section" ? `${block.category} section` : `${block.category} component`;
+
+const title = `${block.meta.name}: animated ${kindLabel} for React and Framer Motion`;
+const description = `${block.meta.description} Customize it live, then copy the AI prompt or the React + Tailwind + Framer Motion code.`;
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  name: block.meta.name,
+  description: block.meta.description,
+  programmingLanguage: block.variants.map((v) => v.label),
+  codeRepository: SITE.repo,
+  keywords: [...block.meta.tags, ...block.meta.motion].join(", "),
+  dateCreated: block.meta.added,
+  author: { "@type": "Person", name: SITE.author },
+  url: new URL(`${base}/blocks/${block.id}/`, Astro.site).href,
+};
+---
+
+<Base title={title} description={description} schema={[schema]}>
+  <main class="mx-auto max-w-[1400px] px-4 pb-10 pt-10 sm:px-8">
+    <div class="mb-10 flex flex-wrap items-end justify-between gap-6">
+      <div class="max-w-2xl">
+        <nav aria-label="Breadcrumb" class="text-sm text-ink-soft">
+          <a href={`${base}/`} class="hover:text-ink">Library</a> / <a href={`${base}/#cat-${block.category}`} class="hover:text-ink">{block.category}</a>
+        </nav>
+        <h1 class="mt-2 font-display text-4xl font-semibold tracking-tight sm:text-5xl">{block.meta.name}</h1>
+        <p class="mt-3 text-lg text-ink-soft">{block.meta.description}</p>
+      </div>
+      <ul class="flex max-w-md flex-wrap gap-1.5 sm:justify-end" aria-label="Motion techniques">
+        {block.meta.motion.map((m) => <li class="rounded-full bg-paper-2 px-3 py-1 text-xs text-ink-soft">{m}</li>)}
+      </ul>
+    </div>
+
+    <Playground client:load block={block} />
+
+    <nav class="mt-20 flex justify-between gap-4 border-t border-line pt-8 text-sm" aria-label="More blocks">
+      {prev ? <a href={`${base}/blocks/${prev.id}/`} class="text-ink-soft hover:text-ink">Previous: {prev.meta.name}</a> : <span />}
+      {next ? <a href={`${base}/blocks/${next.id}/`} class="text-ink-soft hover:text-ink">Next: {next.meta.name}</a> : <span />}
+    </nav>
+  </main>
+</Base>

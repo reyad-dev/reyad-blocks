@@ -1,0 +1,22 @@
+// Site-wide identity used for SEO, the footer and structured data.
+export const SITE = {
+  name: "Blocks Code",
+  tagline: "Animated UI blocks with AI prompts and code",
+  description:
+    "Free, open-source library of animated UI sections and components built with React, Tailwind CSS and Framer Motion. Customize each block live, then copy a ready AI prompt for Claude, Cursor or v0, or copy the real code.",
+  author: "Reyad",
+  authorUrl: "https://github.com/mmagdym1",
+  repo: "https://github.com/mmagdym1/blocks-code",
+  keywords: [
+    "UI blocks",
+    "animated components",
+    "Framer Motion",
+    "React components",
+    "Tailwind CSS",
+    "AI prompts",
+    "vibe coding",
+    "landing page sections",
+    "shadcn registry",
+    "motion design",
+  ],
+} as const;

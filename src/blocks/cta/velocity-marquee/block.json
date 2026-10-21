@@ -1,0 +1,30 @@
+{
+  "name": "Velocity Marquee",
+  "description": "Closing call-to-action with giant text rows that speed up, reverse and skew with your scroll velocity.",
+  "kind": "section",
+  "tags": ["cta", "marquee", "typography", "scroll"],
+  "motion": ["scroll-velocity marquee", "direction flip on scroll up", "velocity skew", "infinite wrap"],
+  "dependencies": ["framer-motion"],
+  "status": "stable",
+  "added": "2026-10-21",
+  "options": {
+    "rowOne":     { "type": "text", "label": "Row 1 text", "group": "Content", "default": "Design that moves" },
+    "rowTwo":     { "type": "text", "label": "Row 2 text", "group": "Content", "default": "Code that ships" },
+    "separator":  { "type": "select", "label": "Separator", "group": "Content", "values": ["✦", "●", "/", "→", "✺"], "default": "✦" },
+    "ctaText":    { "type": "text", "label": "CTA line", "group": "Content", "default": "Your next landing page is ten minutes away." },
+    "ctaLabel":   { "type": "text", "label": "Button label", "group": "Content", "default": "Browse the blocks" },
+    "background": { "type": "color", "label": "Background", "group": "Colors", "default": "#D7FF3A", "token": "primary" },
+    "ink":        { "type": "color", "label": "Text", "group": "Colors", "default": "#0A0A0A", "token": "background" },
+    "outline":    { "type": "toggle", "label": "Outline row 2", "group": "Layout", "default": true },
+    "speed":      { "type": "range", "label": "Base speed", "group": "Motion", "min": 0.5, "max": 10, "step": 0.5, "unit": "%/s", "default": 3, "motionRole": "intensity" },
+    "skew":       { "type": "range", "label": "Max skew", "group": "Motion", "min": 0, "max": 25, "step": 1, "unit": "°", "default": 10, "motionRole": "intensity" }
+  },
+  "i18n": {
+    "ar": {
+      "rowOne": "تصميم يتحرك",
+      "rowTwo": "كود يشتغل",
+      "ctaText": "صفحتك الجاية على بعد عشر دقايق.",
+      "ctaLabel": "تصفح البلوكس"
+    }
+  }
+}

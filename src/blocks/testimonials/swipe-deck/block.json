@@ -1,0 +1,28 @@
+{
+  "name": "Swipe Deck",
+  "description": "Testimonials as a physical card stack: fling the top card sideways and it tucks under the deck.",
+  "kind": "section",
+  "tags": ["testimonials", "social proof", "cards", "drag"],
+  "motion": ["drag with velocity", "rotation from drag offset", "stack reordering", "autoplay"],
+  "dependencies": ["framer-motion"],
+  "status": "stable",
+  "added": "2026-10-21",
+  "options": {
+    "title":      { "type": "text", "label": "Title", "group": "Content", "default": "People ship faster with it" },
+    "intro":      { "type": "textarea", "label": "Intro", "group": "Content", "default": "Drag a card aside to read the next one." },
+    "background": { "type": "color", "label": "Background", "group": "Colors", "default": "#F2EEE6", "token": "background" },
+    "ink":        { "type": "color", "label": "Text", "group": "Colors", "default": "#1B1A17", "token": "text" },
+    "cardColor":  { "type": "color", "label": "Card", "group": "Colors", "default": "#FFFFFF", "token": "surface" },
+    "accent":     { "type": "color", "label": "Accent", "group": "Colors", "default": "#3B5BFF", "token": "primary" },
+    "radius":     { "type": "range", "label": "Card radius", "group": "Layout", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 28, "token": "radius" },
+    "spread":     { "type": "range", "label": "Stack fan", "group": "Motion", "min": 0, "max": 10, "step": 0.5, "unit": "°", "default": 4, "motionRole": "intensity" },
+    "autoplay":   { "type": "toggle", "label": "Autoplay", "group": "Motion", "default": true },
+    "interval":   { "type": "range", "label": "Autoplay every", "group": "Motion", "min": 2, "max": 10, "step": 0.5, "unit": "s", "default": 4, "motionRole": "duration" }
+  },
+  "i18n": {
+    "ar": {
+      "title": "الناس بتشحن أسرع بيه",
+      "intro": "اسحب الكارت على جنب عشان تقرا اللي بعده."
+    }
+  }
+}

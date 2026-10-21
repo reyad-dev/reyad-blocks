@@ -1,0 +1,33 @@
+{
+  "name": "Kinetic Aurora",
+  "description": "Dark hero with drifting aurora light, a blur-to-sharp word reveal and a magnetic call-to-action.",
+  "kind": "section",
+  "tags": ["landing", "saas", "dark", "hero"],
+  "motion": ["staggered word reveal", "looping aurora drift", "magnetic button", "cursor spotlight"],
+  "dependencies": ["framer-motion"],
+  "status": "stable",
+  "added": "2026-10-21",
+  "options": {
+    "headline":     { "type": "text", "label": "Headline", "group": "Content", "default": "Ship interfaces that feel alive" },
+    "subheadline":  { "type": "textarea", "label": "Subheadline", "group": "Content", "default": "Motion-first sections you can paste into any stack, or hand to your AI agent as a precise brief." },
+    "ctaLabel":     { "type": "text", "label": "Button label", "group": "Content", "default": "Start building" },
+    "showBadge":    { "type": "toggle", "label": "Show badge", "group": "Content", "default": true },
+    "badgeText":    { "type": "text", "label": "Badge text", "group": "Content", "default": "New: 40 motion blocks" },
+    "align":        { "type": "select", "label": "Alignment", "group": "Layout", "values": ["center", "left"], "default": "center" },
+    "background":   { "type": "color", "label": "Background", "group": "Colors", "default": "#070A1A", "token": "background" },
+    "auroraA":      { "type": "color", "label": "Aurora A", "group": "Colors", "default": "#6D5BFF", "token": "primary" },
+    "auroraB":      { "type": "color", "label": "Aurora B", "group": "Colors", "default": "#00D4C8", "token": "secondary" },
+    "auroraC":      { "type": "color", "label": "Aurora C", "group": "Colors", "default": "#FF4FA3", "token": "tertiary" },
+    "driftSeconds": { "type": "range", "label": "Aurora drift", "group": "Motion", "min": 4, "max": 40, "step": 1, "unit": "s", "default": 16, "motionRole": "duration" },
+    "blur":         { "type": "range", "label": "Aurora blur", "group": "Motion", "min": 40, "max": 160, "step": 4, "unit": "px", "default": 96 },
+    "magnetism":    { "type": "range", "label": "Button magnetism", "group": "Motion", "min": 0, "max": 0.8, "step": 0.05, "default": 0.35, "motionRole": "intensity" }
+  },
+  "i18n": {
+    "ar": {
+      "headline": "واجهات تنبض بالحياة من أول نظرة",
+      "subheadline": "أقسام متحركة جاهزة تلصقها في أي مشروع، أو تسلّمها لمساعد الذكاء الاصطناعي كوصف دقيق.",
+      "ctaLabel": "ابدأ البناء",
+      "badgeText": "جديد: ٤٠ بلوك متحرك"
+    }
+  }
+}

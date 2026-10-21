@@ -1,0 +1,12 @@
+---
+import Base from "../layouts/Base.astro";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<Base title="Page not found" noindex>
+  <main class="mx-auto flex min-h-[60vh] max-w-[1400px] flex-col justify-center px-4 sm:px-8">
+    <h1 class="font-display text-[clamp(4rem,14vw,12rem)] font-extralight leading-none tracking-[-0.05em]">404</h1>
+    <p class="mt-6 max-w-md text-lg text-ink-soft">This block doesn't exist, or it moved. The library has everything that's live.</p>
+    <a href={`${base}/`} class="mt-8 inline-flex h-11 w-fit items-center rounded-full bg-ink px-6 text-sm font-medium text-white hover:bg-ink/85">Open the library</a>
+  </main>
+</Base>

@@ -1,0 +1,27 @@
+{
+  "name": "Liquid Magnet Button",
+  "description": "A button that leans toward the cursor, floods with color from the exact point you enter, drains toward where you leave and ripples on click.",
+  "kind": "component",
+  "tags": ["button", "cta", "hover", "micro-interaction"],
+  "motion": ["magnetic pull", "directional liquid fill", "click ripple", "label parallax"],
+  "dependencies": ["framer-motion"],
+  "status": "stable",
+  "added": "2026-10-21",
+  "options": {
+    "label":     { "type": "text", "label": "Label", "group": "Content", "default": "Hover me" },
+    "shape":     { "type": "select", "label": "Shape", "group": "Layout", "values": ["pill", "rounded", "sharp"], "default": "pill" },
+    "size":      { "type": "select", "label": "Size", "group": "Layout", "values": ["sm", "md", "lg"], "default": "lg" },
+    "stage":     { "type": "color", "label": "Stage background", "group": "Colors", "default": "#0B0D17", "token": "background" },
+    "base":      { "type": "color", "label": "Button color", "group": "Colors", "default": "#F4F4F0" },
+    "baseText":  { "type": "color", "label": "Label color", "group": "Colors", "default": "#0B0D17" },
+    "fill":      { "type": "color", "label": "Fill color", "group": "Colors", "default": "#5B4BFF", "token": "primary" },
+    "fillText":  { "type": "color", "label": "Label on fill", "group": "Colors", "default": "#FFFFFF" },
+    "strength":  { "type": "range", "label": "Magnetism", "group": "Motion", "min": 0, "max": 0.8, "step": 0.05, "default": 0.4, "motionRole": "intensity" },
+    "fillSpeed": { "type": "range", "label": "Fill duration", "group": "Motion", "min": 0.2, "max": 1.5, "step": 0.05, "unit": "s", "default": 0.55, "motionRole": "duration" }
+  },
+  "i18n": {
+    "ar": {
+      "label": "مرّر الماوس"
+    }
+  }
+}

@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+/* Block sources and code templates live under src/blocks — scanned automatically.
+   Code templates are plain HTML/CSS and may produce a few stray utilities; harmless. */
+
+@theme {
+  --font-display: "Unbounded", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Onest", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Site chrome palette: a cool gallery wall that lets dark, colorful blocks carry the show. */
+  --color-paper: #e7eaf0;
+  --color-paper-2: #dde1ea;
+  --color-ink: #161b2e;
+  --color-ink-soft: #4d556b;
+  --color-line: #c3c9d6;
+  --color-cobalt: #2f4bff;
+  --color-plate: #0c0f1f;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--color-cobalt);
+    color: white;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-cobalt);
+    outline-offset: 3px;
+  }
+}
+
+/* Shiki output inside code panels */
+.code-view pre {
+  margin: 0;
+  padding: 1.25rem 1.5rem;
+  background: transparent !important;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.7;
+  tab-size: 2;
+}
+.code-view code {
+  counter-reset: line;
+}
+
+/* Range input that matches the chrome */
+.range {
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--color-cobalt) var(--fill, 50%), var(--color-line) var(--fill, 50%));
+}
+.range::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid var(--color-cobalt);
+  box-shadow: 0 1px 4px rgb(22 27 46 / 0.25);
+  cursor: grab;
+}
+.range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid var(--color-cobalt);
+}

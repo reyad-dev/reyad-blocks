@@ -1,0 +1,23 @@
+name: Block request
+description: Suggest a new animated block or component
+labels: ["block request"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Block idea
+      placeholder: "e.g. Morphing navbar pill"
+    validations:
+      required: true
+  - type: textarea
+    id: motion
+    attributes:
+      label: What should move, and how?
+      description: The signature motion or interaction. Links to references are welcome.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type
+      options: [Section, Component]

@@ -1,0 +1,81 @@
+<!-- Kinetic Aurora hero · plain HTML + CSS + JS, no dependencies -->
+<section class="ka" style="--bg: {{=background}}; --a: {{=auroraA}}; --b: {{=auroraB}}; --c: {{=auroraC}}; --drift: {{=driftSeconds}}s; --blur: {{=blur}}px;">
+  <div class="ka-bg" aria-hidden="true">
+    <span class="ka-blob ka-blob-a"></span>
+    <span class="ka-blob ka-blob-b"></span>
+    <span class="ka-blob ka-blob-c"></span>
+    <span class="ka-grain"></span>
+    <span class="ka-spot"></span>
+  </div>
+  <div class="ka-inner ka-{{=align}}">
+{{#if showBadge}}
+    <span class="ka-badge"><i></i>{{=badgeText}}</span>
+{{/if}}
+    <h1 class="ka-title" data-words>{{=headline}}</h1>
+    <p class="ka-sub">{{=subheadline}}</p>
+    <button class="ka-btn" type="button" data-magnet="{{=magnetism}}">
+      {{=ctaLabel}}
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m0 0L9 4m4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</section>
+
+<style>
+  .ka { position: relative; isolation: isolate; overflow: hidden; background: var(--bg); font-family: system-ui, sans-serif; }
+  .ka-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .ka-blob { position: absolute; aspect-ratio: 1; border-radius: 50%; opacity: .6; mix-blend-mode: screen; filter: blur(var(--blur)); }
+  .ka-blob-a { background: var(--a); width: 55%; left: 5%; top: 0; animation: ka-a var(--drift) ease-in-out infinite; }
+  .ka-blob-b { background: var(--b); width: 45%; left: 45%; top: 10%; animation: ka-b calc(var(--drift) + 3s) ease-in-out infinite; }
+  .ka-blob-c { background: var(--c); width: 40%; left: 25%; top: 35%; animation: ka-c calc(var(--drift) + 6s) ease-in-out infinite; }
+  @keyframes ka-a { 50% { transform: translate(25%, 10%) scale(1.15); } 0%, 100% { transform: translate(-10%, -20%); } }
+  @keyframes ka-b { 50% { transform: translate(-15%, -10%) scale(1.15); } 0%, 100% { transform: translate(20%, 10%); } }
+  @keyframes ka-c { 50% { transform: translate(20%, -5%) scale(1.15); } 0%, 100% { transform: translate(0, 20%); } }
+  .ka-grain { position: absolute; inset: 0; opacity: .12; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .ka-spot { position: absolute; inset: 0; background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 40%), rgba(255,255,255,.08), transparent 60%); }
+  .ka-inner { max-width: 64rem; min-height: 680px; margin: 0 auto; padding: 6rem 1.5rem; display: flex; flex-direction: column; justify-content: center; }
+  .ka-center { align-items: center; text-align: center; }
+  .ka-left { align-items: flex-start; text-align: left; }
+  .ka-badge { display: inline-flex; align-items: center; gap: .5rem; margin-bottom: 2rem; padding: .375rem 1rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.15); background: rgba(255,255,255,.05); backdrop-filter: blur(12px); color: rgba(255,255,255,.8); font-size: .875rem; animation: ka-in .6s both; }
+  .ka-badge i { width: 8px; height: 8px; border-radius: 50%; background: var(--b); box-shadow: 0 0 0 0 var(--b); animation: ka-ping 1.6s infinite; }
+  @keyframes ka-ping { to { box-shadow: 0 0 0 8px transparent; } }
+  .ka-title { max-width: 56rem; margin: 0; color: #fff; font-weight: 600; letter-spacing: -.025em; line-height: 1.05; font-size: clamp(2.25rem, 7vw, 4.5rem); }
+  .ka-title span { display: inline-block; animation: ka-word .8s cubic-bezier(.22,1,.36,1) both; }
+  @keyframes ka-word { from { opacity: 0; transform: translateY(.6em); filter: blur(12px); } }
+  @keyframes ka-in { from { opacity: 0; transform: translateY(12px); filter: blur(6px); } }
+  .ka-sub { max-width: 36rem; margin: 1.5rem 0 0; color: rgba(255,255,255,.65); font-size: 1.125rem; line-height: 1.65; animation: ka-in .7s both; animation-delay: var(--after, .8s); }
+  .ka-btn { margin-top: 2.5rem; display: inline-flex; align-items: center; gap: .5rem; padding: 1rem 2rem; border: 0; border-radius: 999px; background: #fff; color: #000; font: 500 1rem system-ui, sans-serif; cursor: pointer; box-shadow: 0 10px 40px -10px var(--a); transition: transform .35s cubic-bezier(.34,1.56,.64,1); animation: ka-in .6s both; animation-delay: var(--after, .8s); }
+  .ka-btn:hover svg { transform: translateX(4px); }
+  .ka-btn svg { transition: transform .3s; }
+  .ka-btn:active { scale: .94; }
+  .ka-btn:focus-visible { outline: 4px solid rgba(255,255,255,.4); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    .ka *, .ka *::before { animation: none !important; transition: none !important; }
+  }
+</style>
+
+<script>
+  (() => {
+    const root = document.currentScript.previousElementSibling.previousElementSibling;
+    const title = root.querySelector("[data-words]");
+    const words = title.textContent.trim().split(/\s+/);
+    title.innerHTML = words.map((w, i) => `<span style="animation-delay:${0.15 + i * 0.07}s">${w}</span>`).join(" ");
+    root.style.setProperty("--after", `${0.25 + words.length * 0.07}s`);
+
+    const spot = root.querySelector(".ka-spot");
+    root.addEventListener("pointermove", (e) => {
+      const r = root.getBoundingClientRect();
+      spot.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
+      spot.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
+    });
+
+    const btn = root.querySelector("[data-magnet]");
+    const k = parseFloat(btn.dataset.magnet);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    btn.addEventListener("pointermove", (e) => {
+      const r = btn.getBoundingClientRect();
+      btn.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * k}px, ${(e.clientY - r.top - r.height / 2) * k}px)`;
+    });
+    btn.addEventListener("pointerleave", () => (btn.style.transform = ""));
+  })();
+</script>

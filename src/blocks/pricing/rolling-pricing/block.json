@@ -1,0 +1,32 @@
+{
+  "name": "Rolling Pricing",
+  "description": "Three-plan pricing with a sliding billing switch, digit-by-digit rolling prices and a light that circles the featured plan.",
+  "kind": "section",
+  "tags": ["pricing", "saas", "dark", "plans"],
+  "motion": ["shared-layout switch pill", "rolling digits", "rotating conic border", "staggered checklist"],
+  "dependencies": ["framer-motion"],
+  "status": "stable",
+  "added": "2026-10-21",
+  "options": {
+    "title":          { "type": "text", "label": "Title", "group": "Content", "default": "Pick a plan, change it anytime" },
+    "ctaLabel":       { "type": "text", "label": "Button label", "group": "Content", "default": "Get started" },
+    "currency":       { "type": "select", "label": "Currency", "group": "Prices", "values": ["$", "€", "£", "SAR ", "EGP "], "default": "$" },
+    "starterPrice":   { "type": "range", "label": "Starter / month", "group": "Prices", "min": 0, "max": 99, "step": 1, "default": 12 },
+    "proPrice":       { "type": "range", "label": "Pro / month", "group": "Prices", "min": 5, "max": 299, "step": 1, "default": 39 },
+    "scalePrice":     { "type": "range", "label": "Scale / month", "group": "Prices", "min": 10, "max": 999, "step": 1, "default": 129 },
+    "yearlyDiscount": { "type": "range", "label": "Yearly discount", "group": "Prices", "min": 0, "max": 50, "step": 5, "unit": "%", "default": 20 },
+    "featured":       { "type": "select", "label": "Featured plan", "group": "Layout", "values": ["Starter", "Pro", "Scale"], "default": "Pro" },
+    "background":     { "type": "color", "label": "Background", "group": "Colors", "default": "#08080C", "token": "background" },
+    "surface":        { "type": "color", "label": "Card surface", "group": "Colors", "default": "#121219", "token": "surface" },
+    "accent":         { "type": "color", "label": "Accent", "group": "Colors", "default": "#FF6B3D", "token": "primary" },
+    "accent2":        { "type": "color", "label": "Second accent", "group": "Colors", "default": "#FFD23F", "token": "secondary" },
+    "radius":         { "type": "range", "label": "Corner radius", "group": "Layout", "min": 4, "max": 36, "step": 2, "unit": "px", "default": 22, "token": "radius" },
+    "borderSpeed":    { "type": "range", "label": "Border light speed", "group": "Motion", "min": 1, "max": 12, "step": 0.5, "unit": "s", "default": 4, "motionRole": "duration" }
+  },
+  "i18n": {
+    "ar": {
+      "title": "اختار باقتك وغيّرها وقت ما تحب",
+      "ctaLabel": "ابدأ دلوقتي"
+    }
+  }
+}

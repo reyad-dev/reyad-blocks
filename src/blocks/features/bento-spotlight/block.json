@@ -1,0 +1,44 @@
+{
+  "name": "Bento Spotlight",
+  "description": "Feature bento where a light follows the cursor along card borders, cards tilt in 3D, and each tile runs its own small animation.",
+  "kind": "section",
+  "tags": ["features", "bento", "dark", "saas"],
+  "motion": ["cursor-tracked border glow", "3D tilt", "orbiting dots", "cycling chips", "equalizer loop"],
+  "dependencies": ["framer-motion"],
+  "status": "stable",
+  "added": "2026-10-21",
+  "options": {
+    "title":          { "type": "text", "label": "Title", "group": "Content", "default": "Everything moves with intent" },
+    "intro":          { "type": "textarea", "label": "Intro", "group": "Content", "default": "Four reasons the work feels finished the moment you paste it in." },
+    "cardOneTitle":   { "type": "text", "label": "Card 1 title", "group": "Cards", "default": "Live preview" },
+    "cardOneText":    { "type": "text", "label": "Card 1 text", "group": "Cards", "default": "Every tweak renders instantly, at any screen width." },
+    "cardTwoTitle":   { "type": "text", "label": "Card 2 title", "group": "Cards", "default": "Prompt-ready" },
+    "cardTwoText":    { "type": "text", "label": "Card 2 text", "group": "Cards", "default": "Specs your AI agent can follow line by line." },
+    "cardThreeTitle": { "type": "text", "label": "Card 3 title", "group": "Cards", "default": "Any stack" },
+    "cardThreeText":  { "type": "text", "label": "Card 3 text", "group": "Cards", "default": "React today. Vue, Svelte or Flutter next." },
+    "cardFourTitle":  { "type": "text", "label": "Card 4 title", "group": "Cards", "default": "Motion presets" },
+    "cardFourText":   { "type": "text", "label": "Card 4 text", "group": "Cards", "default": "Springs and easings tuned so nothing feels robotic." },
+    "background":     { "type": "color", "label": "Background", "group": "Colors", "default": "#05060F", "token": "background" },
+    "surface":        { "type": "color", "label": "Card surface", "group": "Colors", "default": "#0E1124", "token": "surface" },
+    "accent":         { "type": "color", "label": "Accent", "group": "Colors", "default": "#7C6CFF", "token": "primary" },
+    "accent2":        { "type": "color", "label": "Second accent", "group": "Colors", "default": "#2EE6A8", "token": "secondary" },
+    "radius":         { "type": "range", "label": "Corner radius", "group": "Layout", "min": 4, "max": 40, "step": 2, "unit": "px", "default": 24, "token": "radius" },
+    "tilt":           { "type": "toggle", "label": "3D tilt", "group": "Motion", "default": true },
+    "tiltStrength":   { "type": "range", "label": "Tilt strength", "group": "Motion", "min": 2, "max": 20, "step": 1, "unit": "°", "default": 8, "motionRole": "intensity" },
+    "spotlight":      { "type": "range", "label": "Spotlight size", "group": "Motion", "min": 120, "max": 520, "step": 10, "unit": "px", "default": 320 }
+  },
+  "i18n": {
+    "ar": {
+      "title": "كل حركة لها هدف",
+      "intro": "أربعة أسباب تخلّي الشغل يبان خلصان من أول ما تلصقه.",
+      "cardOneTitle": "معاينة لايف",
+      "cardOneText": "كل تعديل يظهر فورًا وعلى أي مقاس شاشة.",
+      "cardTwoTitle": "جاهز للبرومت",
+      "cardTwoText": "وصف دقيق يمشي عليه مساعدك سطر بسطر.",
+      "cardThreeTitle": "أي تقنية",
+      "cardThreeText": "React النهارده، و Vue أو Svelte أو Flutter بكرة.",
+      "cardFourTitle": "حركات مضبوطة",
+      "cardFourText": "Springs و easings متظبطة عشان مفيش حاجة تبان آلية."
+    }
+  }
+}

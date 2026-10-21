@@ -1,0 +1,61 @@
+{
+  "name": "blocks-code",
+  "version": "0.2.0",
+  "description": "Animated UI blocks for React, Tailwind CSS and Framer Motion, each with a ready AI prompt and the real code. Live playground, brand tokens, RTL, page builder and shadcn registry.",
+  "author": "Reyad (https://github.com/mmagdym1)",
+  "license": "MIT",
+  "homepage": "https://mmagdym1.github.io/blocks-code/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mmagdym1/blocks-code.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mmagdym1/blocks-code/issues"
+  },
+  "keywords": [
+    "ui-blocks",
+    "framer-motion",
+    "react",
+    "tailwindcss",
+    "astro",
+    "animated-components",
+    "ai-prompts",
+    "vibe-coding",
+    "landing-page",
+    "shadcn",
+    "motion-design",
+    "rtl"
+  ],
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "npm run validate && astro check && astro build",
+    "build:fast": "astro build",
+    "preview": "astro preview",
+    "new:block": "node scripts/new-block.mjs",
+    "validate": "node scripts/validate-blocks.mjs"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.0",
+    "@astrojs/sitemap": "^3.7.4",
+    "@tailwindcss/vite": "^4.3.3",
+    "astro": "^7.4.1",
+    "framer-motion": "^14.5.0",
+    "lucide-react": "^1.61.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "shiki": "^4.5.0",
+    "tailwindcss": "^4.3.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.11",
+    "@types/node": "^26.6.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^6.0.3"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}

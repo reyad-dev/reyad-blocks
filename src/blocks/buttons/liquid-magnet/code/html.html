@@ -1,0 +1,57 @@
+<!-- Liquid Magnet button · plain HTML + CSS + JS -->
+<div class="lm-stage" style="background: {{=stage}};">
+  <button class="lm lm-{{=shape}} lm-{{=size}}" type="button"
+    style="--base: {{=base}}; --base-text: {{=baseText}}; --fill: {{=fill}}; --fill-text: {{=fillText}}; --speed: {{=fillSpeed}}s;"
+    data-strength="{{=strength}}">
+    <span class="lm-fill" aria-hidden="true"></span>
+    <span class="lm-label">{{=label}}</span>
+  </button>
+</div>
+
+<style>
+  .lm-stage { min-height: 380px; display: grid; place-items: center; padding: 2.5rem; }
+  .lm { position: relative; isolation: isolate; overflow: hidden; border: 0; cursor: pointer; background: var(--base); color: var(--base-text);
+    font: 600 1rem system-ui, sans-serif; transition: transform .45s cubic-bezier(.34,1.56,.64,1), color calc(var(--speed) * .6); }
+  .lm:active { scale: .95; }
+  .lm:focus-visible { outline: 4px solid rgba(255,255,255,.4); outline-offset: 2px; }
+  .lm.is-hover { color: var(--fill-text); }
+  .lm-pill { border-radius: 999px; } .lm-rounded { border-radius: 16px; } .lm-sharp { border-radius: 0; }
+  .lm-sm { height: 40px; padding: 0 20px; font-size: 14px; }
+  .lm-md { height: 48px; padding: 0 28px; font-size: 16px; }
+  .lm-lg { height: 64px; padding: 0 40px; font-size: 18px; }
+  .lm-fill { position: absolute; z-index: -1; width: 520px; height: 520px; margin: -260px 0 0 -260px; border-radius: 50%; background: var(--fill);
+    transform: scale(0); transition: transform var(--speed) cubic-bezier(.22,1,.36,1); pointer-events: none; }
+  .lm.is-hover .lm-fill { transform: scale(1); }
+  .lm-label { position: relative; display: block; transition: transform .45s cubic-bezier(.34,1.56,.64,1); }
+  .lm-ripple { position: absolute; z-index: -1; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; background: #fff; pointer-events: none; animation: lm-ripple .7s ease-out forwards; }
+  @keyframes lm-ripple { from { transform: scale(0); opacity: .45; } to { transform: scale(8); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .lm, .lm-label, .lm-fill { transition: none; } }
+</style>
+
+<script>
+  document.querySelectorAll(".lm").forEach((btn) => {
+    const fill = btn.querySelector(".lm-fill");
+    const label = btn.querySelector(".lm-label");
+    const k = parseFloat(btn.dataset.strength);
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const at = (e) => { const r = btn.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top, w: r.width, h: r.height }; };
+    const place = (p) => { fill.style.left = p.x + "px"; fill.style.top = p.y + "px"; };
+
+    btn.addEventListener("pointerenter", (e) => { place(at(e)); requestAnimationFrame(() => btn.classList.add("is-hover")); });
+    btn.addEventListener("pointerleave", (e) => {
+      place(at(e)); btn.classList.remove("is-hover");
+      btn.style.transform = label.style.transform = "";
+    });
+    btn.addEventListener("pointermove", (e) => {
+      if (still) return;
+      const p = at(e), dx = (p.x - p.w / 2) * k, dy = (p.y - p.h / 2) * k;
+      btn.style.transform = `translate(${dx}px, ${dy}px)`;
+      label.style.transform = `translate(${dx * 0.4}px, ${dy * 0.4}px)`;
+    });
+    btn.addEventListener("pointerdown", (e) => {
+      const p = at(e), r = document.createElement("span");
+      r.className = "lm-ripple"; r.style.left = p.x + "px"; r.style.top = p.y + "px";
+      btn.append(r); r.addEventListener("animationend", () => r.remove());
+    });
+  });
+</script>

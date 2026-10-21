@@ -1,0 +1,49 @@
+<!-- Decode Scramble text · plain HTML + CSS + JS -->
+<div class="ds-stage" style="background: {{=stage}};">
+  <h2 class="ds ds-{{=font}}" aria-label="{{=text}}"
+    style="--size: {{=size}}px; --color: {{=color}}; --scramble: {{=scrambleColor}};"
+    data-charset="{{=charset}}" data-tick="{{=tick}}" data-spread="{{=spread}}" data-hover="{{=hoverReplay}}">{{=text}}</h2>
+</div>
+
+<style>
+  .ds-stage { min-height: 380px; display: grid; place-items: center; padding: 2.5rem; container-type: inline-size; }
+  .ds { max-width: 56rem; margin: 0; text-align: center; font-weight: 600; line-height: 1.1; letter-spacing: -.02em;
+    font-size: min(var(--size), 11cqw); color: var(--color); }
+  .ds-mono { font-family: ui-monospace, "JetBrains Mono", monospace; }
+  .ds-sans { font-family: system-ui, sans-serif; }
+  .ds .s { color: var(--scramble); text-shadow: 0 0 12px var(--scramble); }
+</style>
+
+<script>
+  (() => {
+    const SETS = { letters: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz", binary: "01", symbols: "!<>-_\\/[]{}—=+*^?#%&@$", blocks: "░▒▓█▚▞▙▟" };
+    document.querySelectorAll(".ds").forEach((el) => {
+      const text = el.getAttribute("aria-label");
+      const glyphs = SETS[el.dataset.charset] || SETS.symbols;
+      const tick = +el.dataset.tick, spread = +el.dataset.spread;
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let timer;
+      const esc = (c) => c.replace(/[&<>]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[m]);
+
+      const run = () => {
+        clearInterval(timer);
+        if (still) return (el.textContent = text);
+        const plan = [...text].map((ch, i) => { const s = Math.floor(Math.random() * spread / 2) + Math.floor(i / 3); return { ch, s, e: s + Math.floor(Math.random() * spread) + 4 }; });
+        let frame = 0;
+        timer = setInterval(() => {
+          let done = 0;
+          el.innerHTML = plan.map(({ ch, s, e }) => {
+            if (ch === " " || frame >= e) { done++; return esc(ch); }
+            if (frame < s) return "&nbsp;";
+            return `<span class="s" aria-hidden="true">${esc(glyphs[Math.floor(Math.random() * glyphs.length)])}</span>`;
+          }).join("");
+          if (done === plan.length) clearInterval(timer);
+          frame++;
+        }, tick);
+      };
+
+      new IntersectionObserver((entries) => entries.forEach((en) => en.isIntersecting && run()), { threshold: 0.6 }).observe(el);
+      if (el.dataset.hover === "true") el.addEventListener("pointerenter", run);
+    });
+  })();
+</script>

@@ -1,0 +1,27 @@
+{
+  "name": "Decode Scramble",
+  "description": "Headline that resolves out of random glyphs, one character at a time, when it enters the screen and again on hover.",
+  "kind": "component",
+  "tags": ["text", "headline", "glitch", "typography"],
+  "motion": ["character scramble", "staggered resolve", "replay on hover", "in-view trigger"],
+  "dependencies": ["framer-motion"],
+  "status": "stable",
+  "added": "2026-10-21",
+  "options": {
+    "text":          { "type": "textarea", "label": "Text", "group": "Content", "default": "Motion is the new typography" },
+    "charset":       { "type": "select", "label": "Glyphs", "group": "Content", "values": ["letters", "binary", "symbols", "blocks"], "default": "symbols" },
+    "font":          { "type": "select", "label": "Font style", "group": "Layout", "values": ["mono", "sans"], "default": "mono" },
+    "size":          { "type": "range", "label": "Font size", "group": "Layout", "min": 20, "max": 120, "step": 2, "unit": "px", "default": 56 },
+    "stage":         { "type": "color", "label": "Background", "group": "Colors", "default": "#06110D", "token": "background" },
+    "color":         { "type": "color", "label": "Text color", "group": "Colors", "default": "#E8FFF4", "token": "text" },
+    "scrambleColor": { "type": "color", "label": "Scramble color", "group": "Colors", "default": "#2BFF88", "token": "primary" },
+    "tick":          { "type": "range", "label": "Frame time", "group": "Motion", "min": 16, "max": 120, "step": 2, "unit": "ms", "default": 34, "motionRole": "duration" },
+    "spread":        { "type": "range", "label": "Resolve spread", "group": "Motion", "min": 4, "max": 60, "step": 1, "unit": "frames", "default": 24, "motionRole": "duration" },
+    "hoverReplay":   { "type": "toggle", "label": "Replay on hover", "group": "Motion", "default": true }
+  },
+  "i18n": {
+    "ar": {
+      "text": "الحركة هي التايبوجرافي الجديدة"
+    }
+  }
+}
