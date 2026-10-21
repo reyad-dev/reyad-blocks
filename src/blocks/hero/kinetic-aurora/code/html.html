@@ -59,7 +59,14 @@
     const root = document.currentScript.previousElementSibling.previousElementSibling;
     const title = root.querySelector("[data-words]");
     const words = title.textContent.trim().split(/\s+/);
-    title.innerHTML = words.map((w, i) => `<span style="animation-delay:${0.15 + i * 0.07}s">${w}</span>`).join(" ");
+    // Build spans with DOM APIs: textContent is already decoded, so innerHTML would re-inject markup.
+    title.textContent = "";
+    words.forEach((w, i) => {
+      const s = document.createElement("span");
+      s.style.animationDelay = `${0.15 + i * 0.07}s`;
+      s.textContent = w;
+      title.append(s, " ");
+    });
     root.style.setProperty("--after", `${0.25 + words.length * 0.07}s`);
 
     const spot = root.querySelector(".ka-spot");
