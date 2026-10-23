@@ -89,7 +89,7 @@ export default function Playground({ block }: { block: BlockData }) {
   const toolBtn = "inline-flex h-9 items-center gap-2 rounded-full px-3.5 text-sm text-ink-soft hover:bg-paper-2 hover:text-ink";
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
+    <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
       <div className="min-w-0 space-y-8">
         <div>
           <div className="mb-3 flex flex-wrap items-center justify-between gap-3">

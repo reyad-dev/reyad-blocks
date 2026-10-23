@@ -1,0 +1,31 @@
+{
+  "name": "Blueprint Reveal",
+  "description": "An architectural drawing and material vision share identical geometry, revealed with a draggable split and inspectable design notes.",
+  "kind": "section",
+  "tags": ["signature", "comparison", "architecture", "exhibitions", "interactive", "slider"],
+  "motion": ["continuous clip-path comparison", "pointer and keyboard reveal", "interactive architectural annotations"],
+  "dependencies": ["framer-motion"],
+  "status": "stable",
+  "added": "2026-10-22",
+  "options": {
+    "headline": { "type": "text", "label": "Headline", "group": "Content", "default": "Every line. Brought to life." },
+    "subheadline": { "type": "textarea", "label": "Introduction", "group": "Content", "default": "Slide between the architectural drawing and its material expression. The same geometry, seen two ways." },
+    "drawingLabel": { "type": "text", "label": "Drawing label", "group": "Content", "default": "Architectural drawing" },
+    "finishLabel": { "type": "text", "label": "Material label", "group": "Content", "default": "Material vision" },
+    "sliderLabel": { "type": "text", "label": "Slider accessible label", "group": "Content", "default": "Reveal the material vision" },
+    "background": { "type": "color", "label": "Background", "group": "Colors", "default": "#10151D", "token": "background" },
+    "accent": { "type": "color", "label": "Champagne", "group": "Colors", "default": "#D6B98C", "token": "primary" },
+    "secondary": { "type": "color", "label": "Blueprint blue", "group": "Colors", "default": "#88B9D8", "token": "secondary" },
+    "text": { "type": "color", "label": "Text", "group": "Colors", "default": "#F3F2EE", "token": "text" },
+    "initialReveal": { "type": "range", "label": "Drawing split position", "group": "Layout", "default": 52, "min": 0, "max": 100, "step": 1, "unit": "%" },
+    "showAnnotations": { "type": "toggle", "label": "Enable design annotations", "group": "Layout", "default": true },
+    "motionDuration": { "type": "range", "label": "Annotation transition", "group": "Motion", "default": 0.5, "min": 0.1, "max": 1.5, "step": 0.1, "unit": "s", "motionRole": "duration" }
+  },
+  "i18n": { "ar": {
+    "headline": "كل خط، يتحول لتجربة.",
+    "subheadline": "حرّك الفاصل بين المخطط المعماري وتصور الخامات. نفس التفاصيل الهندسية برؤيتين مختلفتين.",
+    "drawingLabel": "المخطط المعماري",
+    "finishLabel": "تصور الخامات",
+    "sliderLabel": "اكشف تصور الخامات"
+  } }
+}

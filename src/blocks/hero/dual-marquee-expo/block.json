@@ -1,0 +1,82 @@
+{
+  "name": "Dual Marquee Expo",
+  "description": "An asymmetric exhibition hero with counter-scrolling event columns, Dubai time, magnetic actions and spring-morphing event metrics.",
+  "kind": "section",
+  "tags": ["dubai", "exhibitions", "luxury", "interactive", "hero"],
+  "motion": [
+    "marqueeUp 28s linear infinite",
+    "marqueeDown 32s linear infinite",
+    "shimmerSweep 3.5s",
+    "statusPing 2s",
+    "spring metric morph and magnetic CTAs"
+  ],
+  "dependencies": ["framer-motion"],
+  "status": "stable",
+  "added": "2026-10-22",
+  "options": {
+    "brand": {
+      "type": "text",
+      "label": "Brand",
+      "group": "Content",
+      "default": "AURA EXPO DUBAI"
+    },
+    "headline": {
+      "type": "text",
+      "label": "Headline",
+      "group": "Content",
+      "default": "Extraordinary spaces. Unforgettable encounters."
+    },
+    "subheadline": {
+      "type": "text",
+      "label": "Subheadline",
+      "group": "Content",
+      "default": "Turnkey exhibition stands, sovereign summits and immersive brand environments. Conceived without limits. Delivered in Dubai."
+    },
+    "background": {
+      "type": "color",
+      "label": "Background",
+      "group": "Colors",
+      "default": "#05060A",
+      "token": "background"
+    },
+    "gold": {
+      "type": "color",
+      "label": "Gold",
+      "group": "Colors",
+      "default": "#D4AF37",
+      "token": "primary"
+    },
+    "cyan": {
+      "type": "color",
+      "label": "Cyan",
+      "group": "Colors",
+      "default": "#38BDF8",
+      "token": "secondary"
+    },
+    "text": {
+      "type": "color",
+      "label": "Text",
+      "group": "Colors",
+      "default": "#F5F3EB",
+      "token": "text"
+    },
+    "motionDuration": {
+      "type": "range",
+      "label": "Motion duration",
+      "group": "Motion",
+      "default": 1,
+      "min": 0.25,
+      "max": 3,
+      "step": 0.25,
+      "unit": "×",
+      "motionRole": "duration"
+    }
+  },
+  "i18n": {
+    "ar": {
+      "brand": "أورا إكسبو دبي",
+      "headline": "مساحات استثنائية. لقاءات لا تُنسى.",
+      "subheadline": "أجنحة معارض متكاملة وقمم دولية وتجارب علامات تجارية غامرة، من الفكرة إلى التنفيذ في دبي."
+    }
+  }
+}

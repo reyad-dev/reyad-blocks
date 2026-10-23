@@ -1,0 +1,27 @@
+{
+  "name": "Spatial Project Reel",
+  "description": "Three original architectural worlds with cinematic scene changes, project navigation and an expandable concept dossier.",
+  "kind": "section",
+  "tags": ["signature", "portfolio", "architecture", "exhibitions", "luxury", "interactive"],
+  "motion": ["cinematic architectural scene crossfade", "scale-through transition", "expandable project dossier"],
+  "dependencies": ["framer-motion"],
+  "status": "stable",
+  "added": "2026-10-22",
+  "options": {
+    "headline": { "type": "text", "label": "Headline", "group": "Content", "default": "Spaces with a presence." },
+    "subheadline": { "type": "textarea", "label": "Introduction", "group": "Content", "default": "Three directions. One obsession with the extraordinary. Step inside our concept collection." },
+    "exploreLabel": { "type": "text", "label": "Explore button", "group": "Content", "default": "Explore the concept" },
+    "closeLabel": { "type": "text", "label": "Close button", "group": "Content", "default": "Close the details" },
+    "background": { "type": "color", "label": "Background", "group": "Colors", "default": "#080C12", "token": "background" },
+    "accent": { "type": "color", "label": "Champagne", "group": "Colors", "default": "#D6B98C", "token": "primary" },
+    "secondary": { "type": "color", "label": "Silver blue", "group": "Colors", "default": "#A9C6D9", "token": "secondary" },
+    "text": { "type": "color", "label": "Text", "group": "Colors", "default": "#F3F2EE", "token": "text" },
+    "motionDuration": { "type": "range", "label": "Transition duration", "group": "Motion", "default": 0.7, "min": 0.2, "max": 1.8, "step": 0.1, "unit": "s", "motionRole": "duration" }
+  },
+  "i18n": { "ar": {
+    "headline": "مساحات لها حضور.",
+    "subheadline": "ثلاث رؤى معمارية يجمعها الاهتمام بكل تفصيلة. اكتشف مجموعة من التصورات الاستثنائية.",
+    "exploreLabel": "اكتشف التصور",
+    "closeLabel": "إغلاق التفاصيل"
+  } }
+}

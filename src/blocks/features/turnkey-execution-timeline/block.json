@@ -1,0 +1,75 @@
+{
+  "name": "Turnkey Execution Timeline",
+  "description": "A keyboard-operable five-stage production timeline with flowing energy, expandable command views and a unique animated schematic for each delivery phase.",
+  "kind": "section",
+  "tags": ["dubai", "exhibitions", "luxury", "interactive", "features"],
+  "motion": [
+    "energyFlow 3s linear infinite",
+    "activeGlow 4s ease-in-out",
+    "blueprintRotate 16s linear",
+    "stage command spring 150/16",
+    "deliverable stagger .08s"
+  ],
+  "dependencies": ["framer-motion"],
+  "status": "stable",
+  "added": "2026-10-22",
+  "options": {
+    "headline": {
+      "type": "text",
+      "label": "Headline",
+      "group": "Content",
+      "default": "From 3D blueprint to opening gala."
+    },
+    "subheadline": {
+      "type": "text",
+      "label": "Subheadline",
+      "group": "Content",
+      "default": "One integrated team. Five precisely orchestrated stages. Your vision, delivered without a missing detail."
+    },
+    "background": {
+      "type": "color",
+      "label": "Background",
+      "group": "Colors",
+      "default": "#04060B",
+      "token": "background"
+    },
+    "gold": {
+      "type": "color",
+      "label": "Gold",
+      "group": "Colors",
+      "default": "#D4AF37",
+      "token": "primary"
+    },
+    "cyan": {
+      "type": "color",
+      "label": "Cyan",
+      "group": "Colors",
+      "default": "#00F0FF",
+      "token": "secondary"
+    },
+    "text": {
+      "type": "color",
+      "label": "Text",
+      "group": "Colors",
+      "default": "#F5F3EB",
+      "token": "text"
+    },
+    "motionDuration": {
+      "type": "range",
+      "label": "Motion duration",
+      "group": "Motion",
+      "default": 1,
+      "min": 0.25,
+      "max": 3,
+      "step": 0.25,
+      "unit": "×",
+      "motionRole": "duration"
+    }
+  },
+  "i18n": {
+    "ar": {
+      "headline": "من المخطط ثلاثي الأبعاد إلى حفل الافتتاح.",
+      "subheadline": "فريق متكامل وخمس مراحل منضبطة. رؤيتك تتحول إلى واقع بكل تفاصيلها."
+    }
+  }
+}

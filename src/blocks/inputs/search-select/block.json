@@ -1,0 +1,121 @@
+{
+  "name": "Searchable Select",
+  "description": "A controlled select with search, keyboard navigation, empty states and a hidden value for regular HTML forms.",
+  "kind": "component",
+  "tags": [
+    "select",
+    "search",
+    "form",
+    "essential"
+  ],
+  "motion": [
+    "popover reveal",
+    "chevron rotation"
+  ],
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "status": "stable",
+  "added": "2026-10-23",
+  "options": {
+    "stage": {
+      "type": "color",
+      "label": "Stage",
+      "group": "Colors",
+      "default": "#0E1422",
+      "token": "background"
+    },
+    "surface": {
+      "type": "color",
+      "label": "Surface",
+      "group": "Colors",
+      "default": "#192235",
+      "token": "surface"
+    },
+    "text": {
+      "type": "color",
+      "label": "Text",
+      "group": "Colors",
+      "default": "#F1F5FF",
+      "token": "text"
+    },
+    "accent": {
+      "type": "color",
+      "label": "Accent",
+      "group": "Colors",
+      "default": "#A4B7FF",
+      "token": "primary"
+    },
+    "label": {
+      "type": "text",
+      "label": "Label",
+      "group": "Content",
+      "default": "Country"
+    },
+    "placeholder": {
+      "type": "text",
+      "label": "Placeholder",
+      "group": "Content",
+      "default": "Choose a country"
+    },
+    "searchLabel": {
+      "type": "text",
+      "label": "Search Label",
+      "group": "Content",
+      "default": "Search countries"
+    },
+    "empty": {
+      "type": "text",
+      "label": "Empty",
+      "group": "Content",
+      "default": "No countries found."
+    },
+    "choices": {
+      "type": "textarea",
+      "label": "Choices",
+      "group": "Content",
+      "default": "Egypt\nSaudi Arabia\nUnited Arab Emirates\nUnited Kingdom\nUnited States"
+    },
+    "hint": {
+      "type": "text",
+      "label": "Hint",
+      "group": "Content",
+      "default": "Search, or use the arrow keys to choose."
+    },
+    "selectedLabel": {
+      "type": "text",
+      "label": "Selected Label",
+      "group": "Content",
+      "default": "Selected"
+    },
+    "disabled": {
+      "type": "toggle",
+      "label": "Disabled",
+      "group": "Behavior",
+      "default": false
+    },
+    "duration": {
+      "type": "range",
+      "label": "Transition duration",
+      "group": "Motion",
+      "default": 0.18,
+      "min": 0.1,
+      "max": 0.6,
+      "step": 0.01,
+      "unit": "s",
+      "motionRole": "duration"
+    }
+  },
+  "i18n": {
+    "ar": {
+      "label": "الدولة",
+      "placeholder": "اختار الدولة",
+      "searchLabel": "ابحث عن دولة",
+      "empty": "مفيش دول بالاسم ده.",
+      "choices": "مصر\nالسعودية\nالإمارات العربية المتحدة\nالمملكة المتحدة\nالولايات المتحدة",
+      "hint": "ابحث أو استخدم الأسهم للاختيار.",
+      "selectedLabel": "تم اختيار"
+    }
+  }
+}

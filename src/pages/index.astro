@@ -5,6 +5,8 @@ import KineticTitle from "../components/KineticTitle";
 import { blocks } from "../lib/registry";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const signatureIds = ["features/spatial-project-reel", "features/blueprint-reveal", "features/material-light-lab"];
+const signatureBlocks = signatureIds.map((id) => blocks.find((b) => b.id === id)!);
 const groups = [
   { id: "sections", title: "Sections", intro: "Full-width page sections. Drop one in and you have a finished part of a page.", kind: "section" },
   { id: "components", title: "Components", intro: "Smaller pieces you can place anywhere: buttons, text effects, cards.", kind: "component" },
@@ -12,7 +14,7 @@ const groups = [
 
 const byCategory = (kind: string) => {
   const map = new Map<string, typeof blocks>();
-  for (const b of blocks.filter((b) => b.meta.kind === kind)) map.set(b.category, [...(map.get(b.category) ?? []), b]);
+  for (const b of blocks.filter((b) => b.meta.kind === kind && !signatureIds.includes(b.id))) map.set(b.category, [...(map.get(b.category) ?? []), b]);
   return [...map];
 };
 const label = (c: string) => c.charAt(0).toUpperCase() + c.slice(1);
@@ -74,6 +76,24 @@ const itemList = {
     <p id="search-empty" hidden class="mb-16 rounded-3xl border border-dashed border-line p-10 text-center text-ink-soft">
       No block matches that search yet. Clear the search or pick another tag.
     </p>
+
+    <section id="signature" data-group class="scroll-mt-20 border-t border-line pb-16 pt-10">
+      <div class="mb-10 grid gap-5 lg:grid-cols-[1fr_24rem] lg:items-end">
+        <div>
+          <div class="mb-4 flex items-center gap-3 text-sm text-ink-soft"><span class="size-2 rounded-full bg-cobalt" aria-hidden="true"></span>New in the studio</div>
+          <h2 class="font-display text-3xl font-semibold tracking-tight sm:text-4xl">The spatial collection</h2>
+        </div>
+        <p class="leading-relaxed text-ink-soft">Architecture you can explore. Drawings you can reveal. Materials you can put in a different light.</p>
+      </div>
+      <div data-cat class="space-y-16">
+        {signatureBlocks.map((b) => (
+          <div data-block data-search={searchText(b)} data-tags={[b.category, ...b.meta.tags].join("|")}>
+            <BlockShowcase client:visible block={b} href={`${base}/blocks/${b.id}/`} />
+          </div>
+        ))}
+      </div>
+    </section>
+
 
     {
       groups.map((g) => {

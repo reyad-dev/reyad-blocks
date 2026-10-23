@@ -1,0 +1,128 @@
+{
+  "name": "Floating Fields",
+  "description": "Reusable text, email and password inputs with floating labels, validation messages and a password visibility control.",
+  "kind": "component",
+  "tags": [
+    "input",
+    "form",
+    "validation",
+    "essential"
+  ],
+  "motion": [
+    "floating label",
+    "focus ring transition"
+  ],
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "status": "stable",
+  "added": "2026-10-23",
+  "options": {
+    "stage": {
+      "type": "color",
+      "label": "Stage",
+      "group": "Colors",
+      "default": "#101623",
+      "token": "background"
+    },
+    "surface": {
+      "type": "color",
+      "label": "Surface",
+      "group": "Colors",
+      "default": "#1A2334",
+      "token": "surface"
+    },
+    "text": {
+      "type": "color",
+      "label": "Text",
+      "group": "Colors",
+      "default": "#EDF2FD",
+      "token": "text"
+    },
+    "accent": {
+      "type": "color",
+      "label": "Accent",
+      "group": "Colors",
+      "default": "#A3B8FF",
+      "token": "primary"
+    },
+    "emailLabel": {
+      "type": "text",
+      "label": "Email Label",
+      "group": "Content",
+      "default": "Email address"
+    },
+    "passwordLabel": {
+      "type": "text",
+      "label": "Password Label",
+      "group": "Content",
+      "default": "Password"
+    },
+    "hint": {
+      "type": "text",
+      "label": "Hint",
+      "group": "Content",
+      "default": "Use the email you signed up with."
+    },
+    "error": {
+      "type": "text",
+      "label": "Error",
+      "group": "Content",
+      "default": "Enter a valid email and at least 8 password characters."
+    },
+    "submitLabel": {
+      "type": "text",
+      "label": "Submit Label",
+      "group": "Content",
+      "default": "Continue"
+    },
+    "valid": {
+      "type": "text",
+      "label": "Valid",
+      "group": "Content",
+      "default": "Form validated. No data was sent."
+    },
+    "reveal": {
+      "type": "text",
+      "label": "Reveal",
+      "group": "Content",
+      "default": "Show password"
+    },
+    "conceal": {
+      "type": "text",
+      "label": "Conceal",
+      "group": "Content",
+      "default": "Hide password"
+    },
+    "disabled": {
+      "type": "toggle",
+      "label": "Disabled",
+      "group": "Behavior",
+      "default": false
+    },
+    "duration": {
+      "type": "range",
+      "label": "Transition duration",
+      "group": "Motion",
+      "default": 0.2,
+      "min": 0.1,
+      "max": 0.6,
+      "step": 0.01,
+      "unit": "s",
+      "motionRole": "duration"
+    }
+  },
+  "i18n": {
+    "ar": {
+      "emailLabel": "البريد الإلكتروني",
+      "passwordLabel": "كلمة المرور",
+      "hint": "استخدم البريد اللي سجلت بيه.",
+      "error": "اكتب بريد صحيح وكلمة مرور من ٨ حروف على الأقل.",
+      "submitLabel": "متابعة",
+      "valid": "البيانات صحيحة. مفيش بيانات اتبعتت.",
+      "reveal": "إظهار كلمة المرور",
+      "conceal": "إخفاء كلمة المرور"
+    }
+  }
+}
