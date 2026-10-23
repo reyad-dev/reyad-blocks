@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="public/og.png" alt="Blocks Code: animated UI blocks with an AI prompt and the real code for each one" width="100%" />
+<img src="public/og.png" alt="ReyadBlocks: animated UI blocks with an AI prompt and the real code for each one" width="100%" />
 
-# Blocks Code
+# ReyadBlocks — Animated React UI Components, Tailwind CSS Blocks & AI Prompts
 
-**Animated UI blocks for React, Tailwind CSS and Framer Motion: each one with a ready AI prompt and the real code.**
+**ReyadBlocks**, created by **Mohamed Reyad (@reyad-dev)**, is a library of animated UI blocks for React, Tailwind CSS and Framer Motion, with a ready AI prompt and the real code for every component.
 
 Customize any block live, then hand the prompt to your AI coding agent (Claude Code, Cursor, v0, Bolt, Lovable…) or copy the code and ship.
 
@@ -20,9 +20,9 @@ Customize any block live, then hand the prompt to your AI coding agent (Claude C
 
 ---
 
-## Why Blocks Code?
+## Why ReyadBlocks?
 
-Vibe coding works best when your AI agent gets a **precise brief**, not "make a cool hero". Most component libraries give you code only. Blocks Code gives you **two outputs for every block, generated from the same source**:
+Vibe coding works best when your AI agent gets a **precise brief**, not "make a cool hero". Most component libraries give you code only. ReyadBlocks gives you **two outputs for every block, generated from the same source**:
 
 | | What you get | Use it when |
 |---|---|---|
@@ -144,10 +144,10 @@ See the full roadmap and project state in [PROJECT.md](PROJECT.md).
 
 ## Author
 
-Built by **Reyad**: developer, designer and vibe coder. [GitHub](https://github.com/reyad-dev)
+Built by **Mohamed Reyad (@reyad-dev)**: developer, designer and vibe coder. [GitHub](https://github.com/reyad-dev)
 
-If Blocks Code saves you time, a ⭐ helps others find it.
+If ReyadBlocks saves you time, a ⭐ helps others find it.
 
 ## License
 
-[MIT](LICENSE) © Reyad
+[MIT](LICENSE) © Mohamed Reyad
