@@ -62,6 +62,14 @@ Change a color, a headline or the motion intensity, and **the preview, the promp
 | [Velocity Marquee](https://reyad-dev.github.io/blocks-code/blocks/cta/velocity-marquee/) | CTA section | Scroll-velocity marquee that reverses and skews | React |
 | [Liquid Magnet](https://reyad-dev.github.io/blocks-code/blocks/buttons/liquid-magnet/) | Button | Magnetic pull, directional liquid fill, click ripple | React, HTML |
 | [Decode Scramble](https://reyad-dev.github.io/blocks-code/blocks/text/decode-scramble/) | Text effect | Per-character decode with in-view and hover replay | React, HTML |
+| [Particle Bloom](https://reyad-dev.github.io/blocks-code/blocks/hero/particle-bloom/) | Hero section | Canvas particles assemble the word, part around the cursor, burst on click | React |
+| [X-Ray Lens](https://reyad-dev.github.io/blocks-code/blocks/hero/xray-lens/) | Hero section | Cursor lens reveals the pixel-aligned blueprint under the design | React |
+| [Orbit Carousel](https://reyad-dev.github.io/blocks-code/blocks/hero/orbit-carousel/) | Hero section | Tilted 3D card ring with drag inertia and depth shading | React |
+| [Hold to Confirm](https://reyad-dev.github.io/blocks-code/blocks/buttons/hold-confirm/) | Button | Press-and-hold fill, progress ring, tension shake, confetti | React |
+| [Signature Button Set](https://reyad-dev.github.io/blocks-code/blocks/buttons/signature-set/) | Buttons | Six exports: border beam, shimmer, 3D push, glow track, arrow fill, text roll | React |
+| [Holo Foil Card](https://reyad-dev.github.io/blocks-code/blocks/cards/holo-foil/) | Card | 3D tilt, angle-driven rainbow foil, glare, spring flip | React |
+| [Flip Word Rotator](https://reyad-dev.github.io/blocks-code/blocks/text/flip-rotator/) | Text effect | Staggered 3D letter flip with spring width morph | React |
+| [Morph Navbar](https://reyad-dev.github.io/blocks-code/blocks/navigation/morph-navbar/) | Navigation | Scroll shrink/hide, gliding hover pill, pill-to-panel mobile menu | React |
 
 ## Quick start
 

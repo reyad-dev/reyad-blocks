@@ -1,0 +1,37 @@
+{
+  "name": "Orbit Carousel",
+  "description": "Hero with a tilted 3D ring of art cards that drifts on its own, slows under the cursor, spins with drag inertia and shades the cards turned away from you.",
+  "kind": "section",
+  "tags": ["landing", "hero", "3d", "carousel", "agency", "dark"],
+  "motion": ["3D ring rotation", "drag with inertia", "hover slow-down", "depth shading", "facing-card ticker"],
+  "dependencies": ["framer-motion"],
+  "status": "stable",
+  "added": "2026-10-24",
+  "options": {
+    "eyebrow":     { "type": "text", "label": "Eyebrow", "group": "Content", "default": "Creative direction · 2026" },
+    "headline":    { "type": "text", "label": "Headline", "group": "Content", "default": "Ideas that keep turning heads." },
+    "highlight":   { "type": "text", "label": "Gradient phrase", "group": "Content", "default": "turning heads", "hint": "Must appear inside the headline." },
+    "subheadline": { "type": "textarea", "label": "Subheadline", "group": "Content", "default": "A studio for brands that refuse to sit still. Drag the ring, or let it drift." },
+    "ctaLabel":    { "type": "text", "label": "Button label", "group": "Content", "default": "Explore the work" },
+    "cardLabels":  { "type": "text", "label": "Card labels (comma separated)", "group": "Cards", "default": "Motion, Type, Color, Depth, Rhythm, Light, Texture, Space" },
+    "facingLabel": { "type": "text", "label": "Facing caption", "group": "Cards", "default": "Now facing" },
+    "background":  { "type": "color", "label": "Background", "group": "Colors", "default": "#0A0A12", "token": "background" },
+    "text":        { "type": "color", "label": "Text", "group": "Colors", "default": "#F4F3FF", "token": "text" },
+    "primary":     { "type": "color", "label": "Primary", "group": "Colors", "default": "#FF6B3D", "token": "primary" },
+    "secondary":   { "type": "color", "label": "Secondary", "group": "Colors", "default": "#7B61FF", "token": "secondary" },
+    "tertiary":    { "type": "color", "label": "Tertiary", "group": "Colors", "default": "#21D4FD", "token": "tertiary" },
+    "spinSeconds": { "type": "range", "label": "Seconds per turn", "group": "Motion", "min": 8, "max": 80, "step": 1, "unit": "s", "default": 30, "motionRole": "duration" },
+    "tilt":        { "type": "range", "label": "Ring tilt", "group": "Motion", "min": 0, "max": 24, "step": 1, "unit": "°", "default": 10 }
+  },
+  "i18n": {
+    "ar": {
+      "eyebrow": "إخراج إبداعي · 2026",
+      "headline": "أفكار بتلفت الأنظار وبتفضل تلف.",
+      "highlight": "بتلفت الأنظار",
+      "subheadline": "استوديو للبراندات اللي مبتعرفش تقف مكانها. اسحب الحلقة أو سيبها تلف لوحدها.",
+      "ctaLabel": "استكشف الشغل",
+      "cardLabels": "حركة, خط, لون, عمق, إيقاع, ضوء, ملمس, مساحة",
+      "facingLabel": "قدامك دلوقتي"
+    }
+  }
+}

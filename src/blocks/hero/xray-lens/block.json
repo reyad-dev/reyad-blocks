@@ -1,0 +1,37 @@
+{
+  "name": "X-Ray Lens",
+  "description": "Warm editorial hero with a cursor lens that cuts through the finished design to reveal its pixel-aligned blueprint: grid, measurements, outlined type and wireframes.",
+  "kind": "section",
+  "tags": ["landing", "hero", "agency", "light", "interactive", "reveal"],
+  "motion": ["clip-path lens reveal", "figure-eight idle orbit", "press-to-widen lens", "masked line reveal", "floating composition"],
+  "dependencies": ["framer-motion"],
+  "status": "stable",
+  "added": "2026-10-24",
+  "options": {
+    "eyebrow":      { "type": "text", "label": "Eyebrow", "group": "Content", "default": "Product design studio" },
+    "headline":     { "type": "text", "label": "Headline", "group": "Content", "default": "Beautiful on the surface. Precise underneath." },
+    "subheadline":  { "type": "textarea", "label": "Subheadline", "group": "Content", "default": "Move the lens across the page to see the grid, measurements and structure behind every pixel." },
+    "ctaLabel":     { "type": "text", "label": "Button label", "group": "Content", "default": "Start a project" },
+    "toggleLabel":  { "type": "text", "label": "Blueprint toggle", "group": "Content", "default": "Blueprint view" },
+    "stat":         { "type": "text", "label": "Stat pill", "group": "Content", "default": "+128% engagement" },
+    "paper":        { "type": "color", "label": "Paper", "group": "Colors", "default": "#F3EFE7" },
+    "ink":          { "type": "color", "label": "Ink", "group": "Colors", "default": "#16130F" },
+    "accent":       { "type": "color", "label": "Accent", "group": "Colors", "default": "#FF5B2E", "token": "primary" },
+    "accent2":      { "type": "color", "label": "Accent 2", "group": "Colors", "default": "#FFC24B", "token": "secondary" },
+    "blueprint":    { "type": "color", "label": "Blueprint", "group": "Colors", "default": "#071A33", "token": "background" },
+    "line":         { "type": "color", "label": "Blueprint lines", "group": "Colors", "default": "#8ED8FF", "token": "tertiary" },
+    "lensSize":     { "type": "range", "label": "Lens radius", "group": "Motion", "min": 80, "max": 260, "step": 5, "unit": "px", "default": 150, "motionRole": "intensity" },
+    "orbitSeconds": { "type": "range", "label": "Idle orbit", "group": "Motion", "min": 6, "max": 30, "step": 1, "unit": "s", "default": 14, "motionRole": "duration" },
+    "autoOrbit":    { "type": "toggle", "label": "Orbit when idle", "group": "Motion", "default": true }
+  },
+  "i18n": {
+    "ar": {
+      "eyebrow": "استوديو تصميم منتجات",
+      "headline": "شكل جميل من برّه. ودقة من جوّه.",
+      "subheadline": "حرّك العدسة على الصفحة وشوف الجريد والمقاسات والهيكل اللي ورا كل بكسل.",
+      "ctaLabel": "ابدأ مشروعك",
+      "toggleLabel": "وضع المخطط",
+      "stat": "+128% تفاعل"
+    }
+  }
+}

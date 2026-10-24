@@ -1,0 +1,35 @@
+{
+  "name": "Signature Button Set",
+  "description": "Six reusable animated buttons in one file: an orbiting border beam, a light shimmer, a tactile 3D push key, a pointer-tracking glow border, an arrow chip that floods the button and a letter-by-letter text roll.",
+  "kind": "component",
+  "tags": ["button", "cta", "set", "hover", "micro-interaction", "essential"],
+  "motion": ["conic border beam", "shimmer sweep", "3D push spring", "pointer glow border", "expanding arrow fill", "staggered text roll"],
+  "dependencies": ["framer-motion"],
+  "status": "stable",
+  "added": "2026-10-24",
+  "options": {
+    "beamLabel":    { "type": "text", "label": "Beam label", "group": "Content", "default": "Get started" },
+    "shimmerLabel": { "type": "text", "label": "Shimmer label", "group": "Content", "default": "Unlock Pro" },
+    "pushLabel":    { "type": "text", "label": "Push label", "group": "Content", "default": "Press me" },
+    "glowLabel":    { "type": "text", "label": "Glow label", "group": "Content", "default": "Follow the light" },
+    "arrowLabel":   { "type": "text", "label": "Arrow label", "group": "Content", "default": "Let's talk" },
+    "rollLabel":    { "type": "text", "label": "Roll label", "group": "Content", "default": "View the work" },
+    "stage":        { "type": "color", "label": "Stage", "group": "Colors", "default": "#09090F", "token": "background" },
+    "surface":      { "type": "color", "label": "Button surface", "group": "Colors", "default": "#14141F", "token": "surface" },
+    "text":         { "type": "color", "label": "Text", "group": "Colors", "default": "#F5F5FA", "token": "text" },
+    "primary":      { "type": "color", "label": "Primary", "group": "Colors", "default": "#8B5CFF", "token": "primary" },
+    "secondary":    { "type": "color", "label": "Secondary", "group": "Colors", "default": "#22D3EE", "token": "secondary" },
+    "beamSeconds":  { "type": "range", "label": "Beam orbit", "group": "Motion", "min": 1, "max": 8, "step": 0.25, "unit": "s", "default": 3, "motionRole": "duration" },
+    "rollStagger":  { "type": "range", "label": "Roll stagger", "group": "Motion", "min": 0, "max": 0.08, "step": 0.005, "unit": "s", "default": 0.025 }
+  },
+  "i18n": {
+    "ar": {
+      "beamLabel": "ابدأ دلوقتي",
+      "shimmerLabel": "افتح النسخة برو",
+      "pushLabel": "اضغطني",
+      "glowLabel": "امشي ورا النور",
+      "arrowLabel": "يلا نتكلم",
+      "rollLabel": "شوف الشغل"
+    }
+  }
+}

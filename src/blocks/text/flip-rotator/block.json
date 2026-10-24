@@ -1,0 +1,33 @@
+{
+  "name": "Flip Word Rotator",
+  "description": "Headline whose key word cycles: letters flip in 3D one after another, the slot springs to the new word's width, the color changes and an underline fills as a countdown.",
+  "kind": "component",
+  "tags": ["text", "headline", "typography", "rotator", "hero", "light"],
+  "motion": ["staggered 3D letter flip", "spring width morph", "countdown underline", "color hand-off"],
+  "dependencies": ["framer-motion"],
+  "status": "stable",
+  "added": "2026-10-24",
+  "options": {
+    "prefix":          { "type": "text", "label": "Before the word", "group": "Content", "default": "We build" },
+    "words":           { "type": "text", "label": "Rotating words (comma separated)", "group": "Content", "default": "websites, products, brands, stories" },
+    "suffix":          { "type": "text", "label": "After the word", "group": "Content", "default": "that feel alive." },
+    "pauseLabel":      { "type": "text", "label": "Pause label", "group": "Content", "default": "Pause" },
+    "playLabel":       { "type": "text", "label": "Play label", "group": "Content", "default": "Play" },
+    "stage":           { "type": "color", "label": "Stage", "group": "Colors", "default": "#F2EFE8" },
+    "text":            { "type": "color", "label": "Text", "group": "Colors", "default": "#121212" },
+    "color1":          { "type": "color", "label": "Word color 1", "group": "Colors", "default": "#FF4F1F", "token": "primary" },
+    "color2":          { "type": "color", "label": "Word color 2", "group": "Colors", "default": "#3B5BFF", "token": "secondary" },
+    "color3":          { "type": "color", "label": "Word color 3", "group": "Colors", "default": "#0FA37F", "token": "tertiary" },
+    "intervalSeconds": { "type": "range", "label": "Seconds per word", "group": "Motion", "min": 1.2, "max": 6, "step": 0.1, "unit": "s", "default": 2.4, "motionRole": "duration" },
+    "stagger":         { "type": "range", "label": "Letter stagger", "group": "Motion", "min": 0, "max": 0.1, "step": 0.005, "unit": "s", "default": 0.035 }
+  },
+  "i18n": {
+    "ar": {
+      "prefix": "إحنا بنبني",
+      "words": "مواقع, منتجات, براندات, حكايات",
+      "suffix": "تحس إنها عايشة.",
+      "pauseLabel": "إيقاف",
+      "playLabel": "تشغيل"
+    }
+  }
+}

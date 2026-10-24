@@ -1,0 +1,36 @@
+{
+  "name": "Particle Bloom",
+  "description": "Hero where thousands of canvas particles fly in to spell your word, part around the cursor like a force field and burst outward on click before re-forming.",
+  "kind": "section",
+  "tags": ["landing", "hero", "canvas", "particles", "dark", "interactive"],
+  "motion": ["particle assembly", "pointer repulsion field", "click burst and re-form", "blur-in copy"],
+  "dependencies": ["framer-motion"],
+  "status": "stable",
+  "added": "2026-10-24",
+  "options": {
+    "word":         { "type": "text", "label": "Particle word", "group": "Content", "default": "MOTION", "hint": "Short words (3–8 letters) read best." },
+    "eyebrow":      { "type": "text", "label": "Eyebrow", "group": "Content", "default": "Interactive particle type" },
+    "subheadline":  { "type": "textarea", "label": "Subheadline", "group": "Content", "default": "Thousands of particles assemble your word, part around the cursor and bloom back together when you click." },
+    "ctaPrimary":   { "type": "text", "label": "Primary button", "group": "Content", "default": "Start building" },
+    "ctaSecondary": { "type": "text", "label": "Secondary button", "group": "Content", "default": "See how it works" },
+    "hint":         { "type": "text", "label": "Interaction hint", "group": "Content", "default": "Move to disturb · Click to bloom" },
+    "background":   { "type": "color", "label": "Background", "group": "Colors", "default": "#05060F", "token": "background" },
+    "primary":      { "type": "color", "label": "Particles start", "group": "Colors", "default": "#7C6CFF", "token": "primary" },
+    "secondary":    { "type": "color", "label": "Particles end", "group": "Colors", "default": "#2DE2C4", "token": "secondary" },
+    "text":         { "type": "color", "label": "Text", "group": "Colors", "default": "#F5F6FF", "token": "text" },
+    "density":      { "type": "range", "label": "Particle spacing", "group": "Motion", "min": 3, "max": 10, "step": 1, "unit": "px", "default": 5 },
+    "particleSize": { "type": "range", "label": "Particle size", "group": "Motion", "min": 1, "max": 4, "step": 0.5, "unit": "px", "default": 2 },
+    "repelRadius":  { "type": "range", "label": "Force field radius", "group": "Motion", "min": 40, "max": 220, "step": 5, "unit": "px", "default": 110, "motionRole": "intensity" },
+    "springiness":  { "type": "range", "label": "Return pull", "group": "Motion", "min": 0.02, "max": 0.16, "step": 0.01, "default": 0.06 }
+  },
+  "i18n": {
+    "ar": {
+      "word": "حركة",
+      "eyebrow": "حروف من جزيئات تفاعلية",
+      "subheadline": "آلاف الجزيئات بتتجمع وتكتب كلمتك، تبعد عن الماوس، ولما تدوس ترجع تتجمع من تاني.",
+      "ctaPrimary": "ابدأ البناء",
+      "ctaSecondary": "شوف بيشتغل إزاي",
+      "hint": "حرّك الماوس للتشتيت · اضغط للتجميع"
+    }
+  }
+}

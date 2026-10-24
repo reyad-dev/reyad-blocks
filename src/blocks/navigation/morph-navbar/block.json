@@ -1,0 +1,31 @@
+{
+  "name": "Morph Navbar",
+  "description": "Floating pill navigation that shrinks once the page scrolls, hides while reading down and returns on scroll up, with a gliding hover highlight, an active dot and a pill-to-panel mobile menu.",
+  "kind": "component",
+  "tags": ["navbar", "navigation", "header", "menu", "essential", "mobile"],
+  "motion": ["scroll shrink", "hide on scroll down", "shared-layout hover pill", "active dot glide", "pill-to-panel morph", "hamburger to X"],
+  "dependencies": ["framer-motion"],
+  "status": "stable",
+  "added": "2026-10-24",
+  "options": {
+    "brand":     { "type": "text", "label": "Brand", "group": "Content", "default": "Northwind" },
+    "links":     { "type": "text", "label": "Links (comma separated)", "group": "Content", "default": "Work, Services, Studio, Journal" },
+    "ctaLabel":  { "type": "text", "label": "Button label", "group": "Content", "default": "Let's talk" },
+    "menuLabel": { "type": "text", "label": "Menu button label", "group": "Content", "default": "Menu" },
+    "pageTitle": { "type": "text", "label": "Demo page title", "group": "Content", "default": "Scroll this preview to watch the bar morph." },
+    "stage":     { "type": "color", "label": "Page", "group": "Colors", "default": "#0E0F14", "token": "background" },
+    "bar":       { "type": "color", "label": "Bar", "group": "Colors", "default": "#1A1C24", "token": "surface" },
+    "text":      { "type": "color", "label": "Text", "group": "Colors", "default": "#F4F5F8", "token": "text" },
+    "accent":    { "type": "color", "label": "Accent", "group": "Colors", "default": "#FF7A45", "token": "primary" },
+    "bounce":    { "type": "range", "label": "Spring bounce", "group": "Motion", "min": 0, "max": 0.6, "step": 0.05, "default": 0.25, "motionRole": "intensity" }
+  },
+  "i18n": {
+    "ar": {
+      "brand": "نورثويند",
+      "links": "أعمالنا, خدماتنا, الاستوديو, المدونة",
+      "ctaLabel": "يلا نتكلم",
+      "menuLabel": "القائمة",
+      "pageTitle": "انزل في المعاينة دي وشوف الشريط بيتشكل إزاي."
+    }
+  }
+}

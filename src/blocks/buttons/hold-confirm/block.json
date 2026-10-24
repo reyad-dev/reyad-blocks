@@ -1,0 +1,34 @@
+{
+  "name": "Hold to Confirm",
+  "description": "Press-and-hold button for destructive or important actions: color floods in while held, a ring traces progress, tension builds as a shake, early release springs back and completion bursts into confetti.",
+  "kind": "component",
+  "tags": ["button", "confirm", "destructive", "micro-interaction", "essential"],
+  "motion": ["hold progress fill", "progress ring", "tension shake", "spring cancel", "confetti burst", "label roll"],
+  "dependencies": ["framer-motion"],
+  "status": "stable",
+  "added": "2026-10-24",
+  "options": {
+    "label":           { "type": "text", "label": "Label", "group": "Content", "default": "Hold to delete" },
+    "doneLabel":       { "type": "text", "label": "Done label", "group": "Content", "default": "Deleted" },
+    "secondLabel":     { "type": "text", "label": "Second label", "group": "Content", "default": "Hold to publish" },
+    "secondDoneLabel": { "type": "text", "label": "Second done label", "group": "Content", "default": "Published" },
+    "hint":            { "type": "text", "label": "Hint", "group": "Content", "default": "Press and hold to confirm" },
+    "stage":           { "type": "color", "label": "Stage", "group": "Colors", "default": "#0C0D12", "token": "background" },
+    "surface":         { "type": "color", "label": "Button surface", "group": "Colors", "default": "#1A1C25", "token": "surface" },
+    "text":            { "type": "color", "label": "Text", "group": "Colors", "default": "#F3F4F8", "token": "text" },
+    "danger":          { "type": "color", "label": "Danger fill", "group": "Colors", "default": "#FF4D5E", "token": "primary" },
+    "success":         { "type": "color", "label": "Success fill", "group": "Colors", "default": "#3DDC97", "token": "secondary" },
+    "holdSeconds":     { "type": "range", "label": "Hold duration", "group": "Motion", "min": 0.5, "max": 3, "step": 0.1, "unit": "s", "default": 1.2, "motionRole": "duration" },
+    "shake":           { "type": "range", "label": "Tension shake", "group": "Motion", "min": 0, "max": 4, "step": 0.25, "unit": "px", "default": 1.5, "motionRole": "intensity" },
+    "particles":       { "type": "toggle", "label": "Confetti burst", "group": "Motion", "default": true }
+  },
+  "i18n": {
+    "ar": {
+      "label": "اضغط مطوّلًا للحذف",
+      "doneLabel": "اتحذف",
+      "secondLabel": "اضغط مطوّلًا للنشر",
+      "secondDoneLabel": "اتنشر",
+      "hint": "اضغط واستمر عشان تأكد"
+    }
+  }
+}

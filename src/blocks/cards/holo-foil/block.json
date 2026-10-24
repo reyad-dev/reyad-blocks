@@ -1,0 +1,38 @@
+{
+  "name": "Holo Foil Card",
+  "description": "Collectible-style pass card that tilts toward the cursor in 3D, with rainbow foil and sparkles that shift with the angle, a roaming glare, an idle sway and a springy flip to its back.",
+  "kind": "component",
+  "tags": ["card", "3d", "holographic", "membership", "pass", "tilt"],
+  "motion": ["3D pointer tilt", "angle-driven foil", "glare hotspot", "idle sway", "spring flip", "content parallax"],
+  "dependencies": ["framer-motion"],
+  "status": "stable",
+  "added": "2026-10-24",
+  "options": {
+    "title":       { "type": "text", "label": "Title", "group": "Content", "default": "Founders Club" },
+    "tier":        { "type": "text", "label": "Tier", "group": "Content", "default": "Holographic tier" },
+    "holderLabel": { "type": "text", "label": "Holder label", "group": "Content", "default": "Member" },
+    "holder":      { "type": "text", "label": "Holder name", "group": "Content", "default": "Alex Rivera" },
+    "serial":      { "type": "text", "label": "Serial", "group": "Content", "default": "No. 0042 / 1000" },
+    "backText":    { "type": "textarea", "label": "Back text", "group": "Content", "default": "Scan at the door. Valid for every 2026 drop." },
+    "flipHint":    { "type": "text", "label": "Flip hint", "group": "Content", "default": "Click the card to flip it" },
+    "stage":       { "type": "color", "label": "Stage", "group": "Colors", "default": "#0B0A12", "token": "background" },
+    "base":        { "type": "color", "label": "Card base", "group": "Colors", "default": "#15131F", "token": "surface" },
+    "base2":       { "type": "color", "label": "Card glow", "group": "Colors", "default": "#2C2150", "token": "secondary" },
+    "text":        { "type": "color", "label": "Text", "group": "Colors", "default": "#F7F5FF", "token": "text" },
+    "accent":      { "type": "color", "label": "Accent", "group": "Colors", "default": "#C9A7FF", "token": "primary" },
+    "radius":      { "type": "range", "label": "Corner radius", "group": "Layout", "min": 8, "max": 40, "step": 1, "unit": "px", "default": 22, "token": "radius" },
+    "tilt":        { "type": "range", "label": "Max tilt", "group": "Motion", "min": 0, "max": 30, "step": 1, "unit": "°", "default": 14, "motionRole": "intensity" },
+    "foil":        { "type": "range", "label": "Foil strength", "group": "Motion", "min": 0, "max": 1, "step": 0.05, "default": 0.65 }
+  },
+  "i18n": {
+    "ar": {
+      "title": "نادي المؤسسين",
+      "tier": "الفئة الهولوجرافيك",
+      "holderLabel": "العضو",
+      "holder": "أحمد سامي",
+      "serial": "رقم 0042 / 1000",
+      "backText": "امسحه على الباب. صالح لكل إصدارات 2026.",
+      "flipHint": "اضغط على الكارت عشان تقلبه"
+    }
+  }
+}

@@ -131,8 +131,33 @@ Local test of a subfolder build on Windows Git Bash needs `MSYS_NO_PATHCONV=1`, 
 | navigation/action-dropdown | component | action menu reveal | React | yes |
 | overlays/confirm-dialog | component | native modal reveal | React | yes |
 | feedback/toast-stack | component | toast entrance, dismissal and reflow | React | yes |
+| hero/particle-bloom | section | canvas particle word, pointer repulsion field, click burst | React | ✅ |
+| hero/xray-lens | section | clip-path lens over a pixel-aligned blueprint layer, idle orbit, full toggle | React | ✅ |
+| hero/orbit-carousel | section | tilted 3D card ring, drag inertia, hover slow-down, depth shading | React | ✅ |
+| buttons/hold-confirm | component | press-and-hold fill + ring, tension shake, confetti | React | ✅ |
+| buttons/signature-set | component | 6 exports: beam, shimmer, push, glow track, arrow fill, text roll | React | ✅ |
+| cards/holo-foil | component | 3D tilt, angle-driven foil/glare, idle sway, spring flip | React | ✅ |
+| text/flip-rotator | component | staggered 3D letter flip, spring width morph, countdown underline | React | ✅ |
+| navigation/morph-navbar | component | scroll shrink/hide, shared-layout hover, pill-to-panel menu | React | ✅ |
 
 ## 8. Status
+
+### Motion signature additions (2026-10-24)
+
+Eight new motion-first blocks bring the library to **32 blocks**: 3 heroes, 2 button blocks (7 reusable buttons), a card, a text effect and a navbar. Only new folders plus README rows were added; existing block sources, gallery, header and Studio Dock are untouched.
+
+| id | reusable exports | notes |
+|---|---|---|
+| hero/particle-bloom | default | Canvas 2D, sampled from the word in the section font (Arabic works via canvas `direction`). Pauses off-screen; reduced motion draws one static frame. |
+| hero/xray-lens | default | Same `Layer` rendered twice (surface + `inert` blueprint), so the lens is pixel-aligned in LTR and RTL. Blueprint headline is a `div` to keep one h1. |
+| hero/orbit-carousel | default | One rAF loop handles idle spin and fling inertia; Prev/Next buttons for keyboard; stage height scales with the ring on narrow containers. |
+| buttons/hold-confirm | HoldToConfirm | Pointer + Space/Enter hold, caller-owned `onConfirm`, live-region announcement. |
+| buttons/signature-set | BeamButton, ShimmerButton, PushButton, GlowTrackButton, ArrowFillButton, TextRollButton | Native button attributes forwarded; color props never reach the DOM; text roll goes word-by-word for Arabic. |
+| cards/holo-foil | HoloCard | Arbitrary front/back content, `aria-pressed` flip. |
+| text/flip-rotator | WordRotator | Pause control (WCAG 2.2.2); whole-word flips for joined scripts. |
+| navigation/morph-navbar | MorphNavbar | Caller passes `compact`/`hidden` from its own scroll logic; Escape + focus management for the menu. |
+
+- Verification: 32-block validation, Astro check (0 errors, 0 warnings) and static build pass. Headless Chrome (CDP) checks against `astro preview` at 1400px and 420px, EN and AR, with no console errors: particle repulsion and burst, lens hover and blueprint toggle, hold progress → done + confetti, navbar compact (600px) / hidden (−96px) / revealed on scroll up, mobile menu open, RTL lens alignment (fixed missing physical insets on the lens chrome).
 
 ### Core website components (2026-10-23)
 
@@ -203,7 +228,7 @@ Six additional self-contained React blocks are available in the gallery, playgro
 ### Next ⬜ (priority order)
 1. ⬜ **`text` token for dark blocks** (hero, bento and pricing hard-code white), then add light brand presets.
 2. ⬜ HTML variants for bento-spotlight, rolling-pricing, swipe-deck, velocity-marquee.
-3. ⬜ More blocks: navbar (morphing pill), footer (giant interactive wordmark), FAQ (spring accordion), logo cloud, stats (scroll-scrubbed counters), gallery (shared-layout lightbox), cards (holographic tilt), cursor follower.
+3. 🟡 More blocks: ✅ navbar (morphing pill), ✅ cards (holographic tilt). Still todo: footer (giant interactive wordmark), FAQ (spring accordion), logo cloud, stats (scroll-scrubbed counters), gallery (shared-layout lightbox), cursor follower.
 4. ⬜ Translate the hardcoded arrays (testimonial quotes, pricing features) into options so Arabic covers everything.
 5. ⬜ Builder: editing an item in the playground should update that item instead of adding a new one.
 6. ⬜ Dark mode for the site chrome.
@@ -218,6 +243,7 @@ Six additional self-contained React blocks are available in the gallery, playgro
 - Custom domain for better SEO.
 
 ## 9. Decisions log
+- 2026-10-24: Prefer reusable named exports inside a demo block (e.g. six buttons in one `signature-set`) over one block per tiny variant. Dense decorative layers (blueprint, canvas) stay `aria-hidden`/`inert`, with real copy in one accessible layer.
 - 2026-10-23: Restore the pre-revision library UI and replace the six specialized component demos with eight common website primitives, following the owner's confirmed scope. Preserve original block sources and export reusable primitives separately from previews.
 - 2026-10-22: Add the six Dubai concepts as reusable library blocks, with the two hero concepts as alternatives. Preserve static hosting; generate real local deck/brief downloads and distinguish sample telemetry from verified live data.
 - 2026-10-21: Astro static over Next.js, for hosting portability.
@@ -237,6 +263,7 @@ Six additional self-contained React blocks are available in the gallery, playgro
 - `robots.txt` under a GitHub Pages project path (`/blocks-code/robots.txt`) isn't read by crawlers. Submit the sitemap in Google Search Console, or use a custom domain.
 
 ## 11. Session log
+- **2026-10-24 · Motion signature additions:** 3 heroes (particle-bloom, xray-lens, orbit-carousel), hold-confirm, signature-set (6 buttons), holo-foil card, flip-rotator, morph-navbar; README rows; CDP browser verification EN/AR, desktop/mobile.
 - **2026-10-23 · Core components correction:** reverted the last revision's changes to existing UI, archived its six specialized demos and added eight frequently reused website primitives with native behavior and reusable exports.
 - **2026-10-22 · Spatial collection:** added three original architecture/material blocks, a featured gallery collection and a narrow-playground grid correction.
 - **2026-10-22 · Dubai collection:** added six configurable exhibition blocks, their React sources and prompts; verified static registry/build and interactive browser flows.
