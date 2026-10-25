@@ -1,0 +1,42 @@
+{
+  "name": "Process Steps",
+  "description": "\"How it works\" section where a gradient shape morphs between circle, flower, square and star per step, the giant step number rolls, copy blurs across and step tabs fill like a timer.",
+  "kind": "section",
+  "tags": ["features", "process", "how-it-works", "steps", "timeline", "dark"],
+  "motion": ["SVG shape morph", "rolling step number", "blur crossfade", "progress tabs", "orbiting markers"],
+  "dependencies": ["framer-motion"],
+  "status": "stable",
+  "added": "2026-10-25",
+  "options": {
+    "eyebrow":  { "type": "text", "label": "Eyebrow", "group": "Content", "default": "How it works" },
+    "headline": { "type": "text", "label": "Headline", "group": "Content", "default": "From first call to launch day in four clear steps." },
+    "title1": { "type": "text", "label": "Step 1 title", "group": "Cards", "default": "Discover" },
+    "text1":  { "type": "textarea", "label": "Step 1 text", "group": "Cards", "default": "We listen first: goals, audience and constraints, turned into a sharp brief everyone agrees on." },
+    "title2": { "type": "text", "label": "Step 2 title", "group": "Cards", "default": "Design" },
+    "text2":  { "type": "textarea", "label": "Step 2 text", "group": "Cards", "default": "Directions, prototypes and real content, reviewed with you every week until it clicks." },
+    "title3": { "type": "text", "label": "Step 3 title", "group": "Cards", "default": "Build" },
+    "text3":  { "type": "textarea", "label": "Step 3 text", "group": "Cards", "default": "Production-grade code, tested on every device, with your team in the loop the whole way." },
+    "title4": { "type": "text", "label": "Step 4 title", "group": "Cards", "default": "Launch" },
+    "text4":  { "type": "textarea", "label": "Step 4 text", "group": "Cards", "default": "A calm launch, measured results and a plan for what comes next." },
+    "background": { "type": "color", "label": "Background", "group": "Colors", "default": "#101110", "token": "background" },
+    "text":       { "type": "color", "label": "Text", "group": "Colors", "default": "#F2F2EE", "token": "text" },
+    "accent":     { "type": "color", "label": "Accent", "group": "Colors", "default": "#C6F432", "token": "primary" },
+    "accent2":    { "type": "color", "label": "Accent 2", "group": "Colors", "default": "#5B8CFF", "token": "secondary" },
+    "stepSeconds": { "type": "range", "label": "Seconds per step", "group": "Motion", "min": 2, "max": 12, "step": 0.5, "unit": "s", "default": 5, "motionRole": "duration" },
+    "autoplay":    { "type": "toggle", "label": "Autoplay", "group": "Motion", "default": true }
+  },
+  "i18n": {
+    "ar": {
+      "eyebrow": "بيشتغل إزاي",
+      "headline": "من أول مكالمة ليوم الإطلاق في أربع خطوات واضحة.",
+      "title1": "نفهم",
+      "text1": "بنسمع الأول: الأهداف والجمهور والقيود، ونحولهم لبريف واضح الكل متفق عليه.",
+      "title2": "نصمم",
+      "text2": "اتجاهات ونماذج ومحتوى حقيقي، بنراجعها معاك كل أسبوع لحد ما توصل.",
+      "title3": "نبني",
+      "text3": "كود جاهز للإنتاج ومتجرب على كل الأجهزة، وفريقك معانا خطوة بخطوة.",
+      "title4": "نطلق",
+      "text4": "إطلاق هادي، ونتايج بتتقاس، وخطة للي جاي."
+    }
+  }
+}

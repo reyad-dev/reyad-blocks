@@ -70,6 +70,22 @@ Change a color, a headline or the motion intensity, and **the preview, the promp
 | [Holo Foil Card](https://reyad-dev.github.io/blocks-code/blocks/cards/holo-foil/) | Card | 3D tilt, angle-driven rainbow foil, glare, spring flip | React |
 | [Flip Word Rotator](https://reyad-dev.github.io/blocks-code/blocks/text/flip-rotator/) | Text effect | Staggered 3D letter flip with spring width morph | React |
 | [Morph Navbar](https://reyad-dev.github.io/blocks-code/blocks/navigation/morph-navbar/) | Navigation | Scroll shrink/hide, gliding hover pill, pill-to-panel mobile menu | React |
+| [Launch Countdown](https://reyad-dev.github.io/blocks-code/blocks/hero/launch-countdown/) | Hero section | 3D split-flap countdown, light rays, waitlist | React |
+| [Showcase Columns](https://reyad-dev.github.io/blocks-code/blocks/hero/showcase-columns/) | Hero section | Counter-scrolling work columns that slow on hover | React |
+| [Live Bento](https://reyad-dev.github.io/blocks-code/blocks/features/live-bento/) | Features section | Every tile is a working mini-demo | React |
+| [Hotspot Explorer](https://reyad-dev.github.io/blocks-code/blocks/features/hotspot-explorer/) | Features section | Spotlight product tour with hotspots and auto-tour | React |
+| [Process Steps](https://reyad-dev.github.io/blocks-code/blocks/features/process-steps/) | Features section | Morphing SVG shape per step, rolling numbers | React |
+| [Compare Slider](https://reyad-dev.github.io/blocks-code/blocks/features/compare-slider/) | Features section | Spring before/after with a teaching sweep | React |
+| [Product Customizer](https://reyad-dev.github.io/blocks-code/blocks/features/product-customizer/) | Features section | Liquid color pour, finishes, sizes, engraving | React |
+| [Gallery Lightbox](https://reyad-dev.github.io/blocks-code/blocks/features/gallery-lightbox/) | Features section | Filter reflow and shared-element lightbox | React |
+| [Quote Builder](https://reyad-dev.github.io/blocks-code/blocks/cta/quote-builder/) | CTA section | Instant estimate with odometer total | React |
+| [Scroll Counters](https://reyad-dev.github.io/blocks-code/blocks/stats/scroll-counters/) | Stats section | Count-up or scroll-scrubbed metrics | React |
+| [Spring FAQ](https://reyad-dev.github.io/blocks-code/blocks/faq/spring-accordion/) | FAQ section | Spring accordion with search highlight | React |
+| [Giant Wordmark Footer](https://reyad-dev.github.io/blocks-code/blocks/footer/giant-wordmark/) | Footer | Fitted wordmark that lifts and glows under the cursor | React |
+| [Cycling Logo Wall](https://reyad-dev.github.io/blocks-code/blocks/logos/cycling-wall/) | Logo cloud | Brands swap out of a blur while a spotlight lights the grid lines | React |
+| [Marquee Testimonial Wall](https://reyad-dev.github.io/blocks-code/blocks/testimonials/marquee-wall/) | Testimonials section | Counter-scrolling review columns, marker-sweep highlights | React |
+| [Compare Table Pricing](https://reyad-dev.github.io/blocks-code/blocks/pricing/compare-table/) | Pricing section | Gliding plan column, rolling prices, differences-only filter | React |
+| [Morph Cursor](https://reyad-dev.github.io/blocks-code/blocks/cursor/morph-cursor/) | Cursor effect | Ring snaps around buttons, label bubble over media, caret over text | React |
 
 ## Quick start
 
@@ -144,7 +160,7 @@ The build is plain static files, so it runs anywhere:
 ## Roadmap
 
 - HTML, Vue and Svelte variants for every block
-- More blocks: navbar, footer, FAQ, stats, gallery, cards, cursor effects
+- More blocks: forms, timelines, team grids, blog cards
 - A text-color brand token for every block, plus light brand presets
 - AI remix ("make it brutalist") through an optional Cloudflare Worker
 

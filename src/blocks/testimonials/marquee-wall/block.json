@@ -1,0 +1,37 @@
+{
+  "name": "Marquee Testimonial Wall",
+  "description": "Masonry wall of reviews drifting in counter-scrolling columns that ease to a stop under the cursor, with marker highlights sweeping across the key phrase of each quote and stars popping in.",
+  "kind": "section",
+  "tags": ["testimonials", "reviews", "social proof", "masonry", "marquee", "light"],
+  "motion": ["counter-scrolling columns", "eased hover stop", "marker sweep highlight", "star pop", "hover dim focus"],
+  "dependencies": ["framer-motion"],
+  "status": "stable",
+  "added": "2026-10-25",
+  "options": {
+    "eyebrow":     { "type": "text", "label": "Eyebrow", "group": "Content", "default": "Wall of love" },
+    "headline":    { "type": "text", "label": "Headline", "group": "Content", "default": "Loved by the people who use it every day." },
+    "rating":      { "type": "text", "label": "Rating", "group": "Content", "default": "4.9" },
+    "ratingText":  { "type": "text", "label": "Rating caption", "group": "Content", "default": "average from 2,300+ reviews" },
+    "pauseLabel":  { "type": "text", "label": "Pause button", "group": "Content", "default": "Pause" },
+    "playLabel":   { "type": "text", "label": "Play button", "group": "Content", "default": "Play" },
+    "quotes":      { "type": "textarea", "label": "Reviews (Name | Role | Quote, one per line)", "group": "Cards", "hint": "Wrap the key phrase in *asterisks* to highlight it.", "default": "Maya Chen | Head of Product, Lumen | We replaced three tools with this and *shipped our redesign two weeks early*. The team actually enjoys using it.\nOmar Haddad | Founder, Atlas | Setup took an afternoon. *Support answered in eleven minutes*, on a Sunday.\nSofia Rossi | Design Lead, Prism | It's the rare product that feels designed by people who *care about the details*.\nJames Okafor | CTO, Vertex | *Our deploys went from hourly to minutes.* Nothing else changed.\nLena Fischer | Marketing, Nova | The analytics finally answer the questions we actually ask. *Conversion is up 31%.*\nKenji Sato | Engineer, Orbit | Clean API, honest docs, *zero surprises in production*.\nAmara Diallo | Ops Manager, Halo | Onboarding the whole company took one week. *Nobody needed training.*\nLucas Moreau | Freelancer | I pay for it out of my own pocket. *That's the whole review.*\nPriya Nair | COO, Ember | We *cut our weekly reporting from a day to an hour*, and the numbers are finally trusted." },
+    "columns":     { "type": "range", "label": "Columns", "group": "Layout", "min": 2, "max": 4, "step": 1, "default": 3 },
+    "background":  { "type": "color", "label": "Background", "group": "Colors", "default": "#F5F3EE" },
+    "surface":     { "type": "color", "label": "Card", "group": "Colors", "default": "#FFFFFF" },
+    "text":        { "type": "color", "label": "Text", "group": "Colors", "default": "#17181C" },
+    "accent":      { "type": "color", "label": "Highlight", "group": "Colors", "default": "#FFD84D", "token": "primary" },
+    "star":        { "type": "color", "label": "Stars", "group": "Colors", "default": "#FF8A00" },
+    "speed":       { "type": "range", "label": "Scroll speed", "group": "Motion", "min": 6, "max": 80, "step": 1, "unit": "px/s", "default": 26, "motionRole": "intensity" }
+  },
+  "i18n": {
+    "ar": {
+      "eyebrow": "حائط الحب",
+      "headline": "محبوب من الناس اللي بتستخدمه كل يوم.",
+      "rating": "4.9",
+      "ratingText": "متوسط أكتر من 2,300 تقييم",
+      "pauseLabel": "إيقاف",
+      "playLabel": "تشغيل",
+      "quotes": "مايا تشن | مديرة المنتج، لومن | بدّلنا تلات أدوات بيه و*سلّمنا الريديزاين قبل ميعاده بأسبوعين*. والفريق بجد مبسوط وهو بيستخدمه.\nعمر حداد | مؤسس، أطلس | الإعداد خد بعد الضهر بس. *الدعم رد في 11 دقيقة*، ويوم حد كمان.\nصوفيا روسي | قائدة التصميم، بريزم | من المنتجات النادرة اللي حاسس إن اللي عملها *بيهتم بالتفاصيل*.\nجيمس أوكافور | مدير التقنية، فيرتكس | *الديبلوي بقى بالدقايق بدل الساعات.* ومفيش حاجة تانية اتغيرت.\nلينا فيشر | تسويق، نوفا | التحليلات أخيرًا بتجاوب على الأسئلة اللي بنسألها فعلًا. *التحويل زاد 31%.*\nكينجي ساتو | مهندس، أوربت | API نضيفة، دوكس صريحة، و*مفيش مفاجآت في البرودكشن*.\nأمارا ديالو | مديرة العمليات، هالو | دخّلنا الشركة كلها في أسبوع. *ومحدش احتاج تدريب.*\nلوكاس مورو | فريلانسر | بدفع اشتراكه من جيبي. *ده التقييم كله.*\nبريا ناير | مديرة التشغيل، إمبر | *قللنا التقارير الأسبوعية من يوم لساعة*، والأرقام أخيرًا بقى موثوق فيها."
+    }
+  }
+}

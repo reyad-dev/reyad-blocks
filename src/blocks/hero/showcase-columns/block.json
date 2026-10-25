@@ -1,0 +1,41 @@
+{
+  "name": "Showcase Columns",
+  "description": "Light hero with endless columns of work cards gliding in opposite directions, easing to a crawl under the cursor, beside a headline with a hand-drawn underline and animated social proof.",
+  "kind": "section",
+  "tags": ["hero", "portfolio", "agency", "light", "marquee", "showcase", "saas"],
+  "motion": ["counter-scrolling columns", "hover speed easing", "card lift and tilt", "drawn underline", "star pop-in"],
+  "dependencies": ["framer-motion"],
+  "status": "stable",
+  "added": "2026-10-25",
+  "options": {
+    "eyebrow":      { "type": "text", "label": "Eyebrow", "group": "Content", "default": "Design & build studio" },
+    "headline":     { "type": "text", "label": "Headline", "group": "Content", "default": "We make brands impossible to scroll past." },
+    "underline":    { "type": "text", "label": "Underlined word", "group": "Content", "default": "impossible", "hint": "Must appear inside the headline." },
+    "subheadline":  { "type": "textarea", "label": "Subheadline", "group": "Content", "default": "Websites, products and campaigns for teams that would rather be remembered than blend in." },
+    "ctaPrimary":   { "type": "text", "label": "Primary button", "group": "Content", "default": "Start a project" },
+    "ctaSecondary": { "type": "text", "label": "Secondary link", "group": "Content", "default": "See all work" },
+    "proof":        { "type": "text", "label": "Social proof", "group": "Content", "default": "Trusted by 2,000+ teams" },
+    "cardTitles":   { "type": "text", "label": "Card titles (comma separated)", "group": "Cards", "default": "Northwind, Lumen, Atlas, Kinetic, Orbit, Fable, Prism, Nova, Halo" },
+    "cardTags":     { "type": "text", "label": "Card tags (comma separated)", "group": "Cards", "default": "Brand, Web, Product, Motion, App, Campaign" },
+    "background":   { "type": "color", "label": "Background", "group": "Colors", "default": "#F4F1EC" },
+    "text":         { "type": "color", "label": "Text", "group": "Colors", "default": "#141414" },
+    "color1":       { "type": "color", "label": "Color 1", "group": "Colors", "default": "#FF6B4A", "token": "primary" },
+    "color2":       { "type": "color", "label": "Color 2", "group": "Colors", "default": "#6C5CE7", "token": "secondary" },
+    "color3":       { "type": "color", "label": "Color 3", "group": "Colors", "default": "#00B894", "token": "tertiary" },
+    "color4":       { "type": "color", "label": "Color 4", "group": "Colors", "default": "#FDCB6E" },
+    "speed":        { "type": "range", "label": "Scroll speed", "group": "Motion", "min": 0, "max": 120, "step": 2, "unit": "px/s", "default": 36, "motionRole": "intensity" }
+  },
+  "i18n": {
+    "ar": {
+      "eyebrow": "استوديو تصميم وتطوير",
+      "headline": "بنعمل براندات مستحيل حد يعدّي عليها.",
+      "underline": "مستحيل",
+      "subheadline": "مواقع ومنتجات وحملات لفرق عايزة الناس تفتكرها، مش تبقى زي الباقي.",
+      "ctaPrimary": "ابدأ مشروعك",
+      "ctaSecondary": "شوف كل الشغل",
+      "proof": "أكتر من 2,000 فريق بيثقوا فينا",
+      "cardTitles": "نورث, لومن, أطلس, كاينتك, أوربت, فابل, بريزم, نوفا, هالة",
+      "cardTags": "براند, ويب, منتج, موشن, تطبيق, حملة"
+    }
+  }
+}

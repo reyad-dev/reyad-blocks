@@ -1,0 +1,46 @@
+{
+  "name": "Product Customizer",
+  "description": "Product configurator where each new color pours into the product like rising liquid, finishes swap the material sheen, sizes stretch it on a spring, a typed name engraves live and the cart button takes the chosen color.",
+  "kind": "section",
+  "tags": ["ecommerce", "product", "configurator", "customizer", "shop", "light"],
+  "motion": ["liquid color pour", "wave surface", "spring size stretch", "shared-layout swatch ring", "segmented pill glide", "live engraving", "price roll"],
+  "dependencies": ["framer-motion"],
+  "status": "stable",
+  "added": "2026-10-25",
+  "options": {
+    "productName":        { "type": "text", "label": "Product name", "group": "Content", "default": "Everyday Bottle" },
+    "tagline":            { "type": "textarea", "label": "Tagline", "group": "Content", "default": "Double-walled steel. Cold for 24 hours, hot for 12." },
+    "colorNames":         { "type": "text", "label": "Color names (comma separated)", "group": "Prices", "default": "Coral, Ocean, Forest, Sand, Midnight" },
+    "colorHexes":         { "type": "text", "label": "Color hex codes (comma separated)", "group": "Prices", "default": "#FF6F59, #2F80ED, #2E7D5B, #E3C08D, #23263A" },
+    "finishes":           { "type": "text", "label": "Finishes (matte, gloss, metallic)", "group": "Prices", "default": "Matte, Gloss, Metallic" },
+    "sizes":              { "type": "text", "label": "Sizes (name:price, …)", "group": "Prices", "default": "500 ml:29, 750 ml:35, 1 L:42" },
+    "colorLabel":         { "type": "text", "label": "Color label", "group": "Content", "default": "Color" },
+    "finishLabel":        { "type": "text", "label": "Finish label", "group": "Content", "default": "Finish" },
+    "sizeLabel":          { "type": "text", "label": "Size label", "group": "Content", "default": "Size" },
+    "engraveLabel":       { "type": "text", "label": "Engraving label", "group": "Content", "default": "Engraving" },
+    "engravePlaceholder": { "type": "text", "label": "Engraving placeholder", "group": "Content", "default": "Add a name" },
+    "addLabel":           { "type": "text", "label": "Add button", "group": "Content", "default": "Add to cart" },
+    "addedLabel":         { "type": "text", "label": "Added state", "group": "Content", "default": "Added" },
+    "currency":           { "type": "text", "label": "Currency symbol", "group": "Prices", "default": "$" },
+    "background":         { "type": "color", "label": "Background", "group": "Colors", "default": "#EFEDE8" },
+    "surface":            { "type": "color", "label": "Surface", "group": "Colors", "default": "#FFFFFF" },
+    "text":               { "type": "color", "label": "Text", "group": "Colors", "default": "#151515" },
+    "fillSeconds":        { "type": "range", "label": "Color pour", "group": "Motion", "min": 0.3, "max": 2, "step": 0.1, "unit": "s", "default": 0.9, "motionRole": "duration" }
+  },
+  "i18n": {
+    "ar": {
+      "productName": "زجاجة كل يوم",
+      "tagline": "ستانلس بطبقتين. بتحافظ على البرودة 24 ساعة والسخونة 12.",
+      "colorNames": "مرجاني, محيط, غابة, رملي, ليلي",
+      "finishes": "مطفي, لامع, معدني",
+      "sizes": "500 مل:29, 750 مل:35, 1 لتر:42",
+      "colorLabel": "اللون",
+      "finishLabel": "التشطيب",
+      "sizeLabel": "الحجم",
+      "engraveLabel": "حفر اسم",
+      "engravePlaceholder": "اكتب اسم",
+      "addLabel": "أضف للسلة",
+      "addedLabel": "اتضاف"
+    }
+  }
+}

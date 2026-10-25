@@ -1,0 +1,38 @@
+{
+  "name": "Morph Cursor",
+  "description": "Custom cursor that trails a spring ring and comet dots, snaps around buttons as a magnetic outline, swells into a labelled bubble over media and narrows into a caret over text.",
+  "kind": "component",
+  "tags": ["cursor", "pointer", "magnetic", "interaction", "portfolio", "effect"],
+  "motion": ["spring follow", "snap-to-target morph", "label bubble", "text caret", "comet trail", "press squish"],
+  "dependencies": ["framer-motion"],
+  "status": "stable",
+  "added": "2026-10-25",
+  "options": {
+    "headline":     { "type": "text", "label": "Headline", "group": "Content", "default": "Move your cursor around." },
+    "body":         { "type": "textarea", "label": "Body text", "group": "Content", "default": "Hover this paragraph and the cursor narrows into a caret. Buttons get a magnetic outline, media gets a label." },
+    "viewLabel":    { "type": "text", "label": "Media label", "group": "Content", "default": "View" },
+    "dragLabel":    { "type": "text", "label": "Strip label", "group": "Content", "default": "Drag" },
+    "primaryLabel": { "type": "text", "label": "Primary button", "group": "Content", "default": "Get started" },
+    "secondaryLabel": { "type": "text", "label": "Secondary button", "group": "Content", "default": "Read docs" },
+    "touchHint":    { "type": "text", "label": "Touch hint", "group": "Content", "default": "Custom cursors only appear with a mouse or trackpad." },
+    "stage":        { "type": "color", "label": "Stage", "group": "Colors", "default": "#F3EFE7", "token": "background" },
+    "surface":      { "type": "color", "label": "Cards", "group": "Colors", "default": "#FFFFFF", "token": "surface" },
+    "text":         { "type": "color", "label": "Text", "group": "Colors", "default": "#16130F", "token": "text" },
+    "accent":       { "type": "color", "label": "Cursor", "group": "Colors", "default": "#FF4F2E", "token": "primary" },
+    "size":         { "type": "range", "label": "Ring size", "group": "Layout", "min": 14, "max": 48, "step": 1, "unit": "px", "default": 26 },
+    "trail":        { "type": "toggle", "label": "Comet trail", "group": "Motion", "default": true },
+    "blend":        { "type": "toggle", "label": "Difference blend", "group": "Motion", "default": false },
+    "follow":       { "type": "range", "label": "Ring snappiness", "group": "Motion", "min": 80, "max": 700, "step": 10, "default": 260, "motionRole": "intensity" }
+  },
+  "i18n": {
+    "ar": {
+      "headline": "حرّك الماوس في كل حتة.",
+      "body": "عدّي على الفقرة دي والمؤشر هيتحول لخط كتابة. الزراير بتاخد إطار مغناطيسي، والصور بتاخد كلمة.",
+      "viewLabel": "شوف",
+      "dragLabel": "اسحب",
+      "primaryLabel": "ابدأ دلوقتي",
+      "secondaryLabel": "اقرا الدوكس",
+      "touchHint": "المؤشر المخصص بيظهر بس مع الماوس أو التاتش باد."
+    }
+  }
+}

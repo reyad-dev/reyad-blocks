@@ -1,0 +1,37 @@
+{
+  "name": "Gallery Lightbox",
+  "description": "Filterable gallery whose tiles reflow with layout animation and open into a lightbox that grows from the clicked tile, with swipe, arrow-key and button navigation and a flight back on close.",
+  "kind": "section",
+  "tags": ["gallery", "portfolio", "lightbox", "filter", "images", "dark"],
+  "motion": ["shared-element expand", "filter reflow", "directional slide", "swipe to navigate", "glide-back close"],
+  "dependencies": ["framer-motion"],
+  "status": "stable",
+  "added": "2026-10-25",
+  "options": {
+    "eyebrow":    { "type": "text", "label": "Eyebrow", "group": "Content", "default": "Selected work" },
+    "headline":   { "type": "text", "label": "Headline", "group": "Content", "default": "A gallery that opens like a door." },
+    "items":      { "type": "textarea", "label": "Items (Title|Category, …)", "group": "Cards", "default": "Aurora|Brand, Monolith|Product, Tidal|Campaign, Ember|Brand, Lattice|Product, Drift|Campaign, Solace|Product, Vesper|Brand" },
+    "allLabel":   { "type": "text", "label": "All filter label", "group": "Cards", "default": "All" },
+    "imageUrls":  { "type": "textarea", "label": "Image URLs (optional, comma separated)", "group": "Cards", "default": "", "hint": "In the same order as the items. Empty uses generated art." },
+    "closeLabel": { "type": "text", "label": "Close label", "group": "Content", "default": "Close" },
+    "prevLabel":  { "type": "text", "label": "Previous label", "group": "Content", "default": "Previous" },
+    "nextLabel":  { "type": "text", "label": "Next label", "group": "Content", "default": "Next" },
+    "background": { "type": "color", "label": "Background", "group": "Colors", "default": "#0E0E10", "token": "background" },
+    "text":       { "type": "color", "label": "Text", "group": "Colors", "default": "#F5F4F0", "token": "text" },
+    "accent":     { "type": "color", "label": "Accent", "group": "Colors", "default": "#FFD23F", "token": "primary" },
+    "accent2":    { "type": "color", "label": "Accent 2", "group": "Colors", "default": "#FF5E7E", "token": "secondary" },
+    "accent3":    { "type": "color", "label": "Accent 3", "group": "Colors", "default": "#4FD1C5", "token": "tertiary" },
+    "spring":     { "type": "range", "label": "Spring damping", "group": "Motion", "min": 14, "max": 50, "step": 1, "default": 30 }
+  },
+  "i18n": {
+    "ar": {
+      "eyebrow": "أعمال مختارة",
+      "headline": "معرض بيتفتح زي الباب.",
+      "items": "شفق|براند, مونوليث|منتج, مدّ|حملة, جمرة|براند, شبكة|منتج, انسياب|حملة, سكينة|منتج, مساء|براند",
+      "allLabel": "الكل",
+      "closeLabel": "إغلاق",
+      "prevLabel": "السابق",
+      "nextLabel": "التالي"
+    }
+  }
+}

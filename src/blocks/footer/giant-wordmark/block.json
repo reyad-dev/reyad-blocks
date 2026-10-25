@@ -1,0 +1,51 @@
+{
+  "name": "Giant Wordmark Footer",
+  "description": "Complete footer with link columns, a newsletter and a back-to-top button, crowned by an edge-to-edge wordmark whose letters rise in on reveal, lift in a wave under the cursor and catch a moving color spotlight.",
+  "kind": "section",
+  "tags": ["footer", "wordmark", "newsletter", "navigation", "dark", "essential"],
+  "motion": ["staggered letter rise", "cursor lift wave", "spotlight text fill", "link underline grow", "arrow loop-through"],
+  "dependencies": ["framer-motion"],
+  "status": "stable",
+  "added": "2026-10-25",
+  "options": {
+    "wordmark":         { "type": "text", "label": "Wordmark", "group": "Content", "default": "Northwind" },
+    "tagline":          { "type": "text", "label": "Tagline", "group": "Content", "default": "Independent studio for brands that move." },
+    "col1Title":        { "type": "text", "label": "Column 1 title", "group": "Cards", "default": "Product" },
+    "col1Links":        { "type": "text", "label": "Column 1 links", "group": "Cards", "default": "Features, Pricing, Changelog, Roadmap" },
+    "col2Title":        { "type": "text", "label": "Column 2 title", "group": "Cards", "default": "Company" },
+    "col2Links":        { "type": "text", "label": "Column 2 links", "group": "Cards", "default": "About, Careers, Press, Contact" },
+    "col3Title":        { "type": "text", "label": "Column 3 title", "group": "Cards", "default": "Resources" },
+    "col3Links":        { "type": "text", "label": "Column 3 links", "group": "Cards", "default": "Blog, Guides, Help center, Status" },
+    "newsletterTitle":  { "type": "text", "label": "Newsletter title", "group": "Content", "default": "One email a month. No noise." },
+    "emailPlaceholder": { "type": "text", "label": "Email placeholder", "group": "Content", "default": "Email address" },
+    "subscribeLabel":   { "type": "text", "label": "Subscribe label", "group": "Content", "default": "Subscribe" },
+    "subscribedText":   { "type": "text", "label": "Subscribed message", "group": "Content", "default": "Thanks, you're in." },
+    "copyright":        { "type": "text", "label": "Copyright", "group": "Content", "default": "© 2026 Northwind. All rights reserved." },
+    "legalLinks":       { "type": "text", "label": "Legal links", "group": "Content", "default": "Privacy, Terms, Cookies" },
+    "backToTop":        { "type": "text", "label": "Back to top label", "group": "Content", "default": "Back to top" },
+    "background":       { "type": "color", "label": "Background", "group": "Colors", "default": "#0D0D0D", "token": "background" },
+    "text":             { "type": "color", "label": "Text", "group": "Colors", "default": "#EDEBE6", "token": "text" },
+    "accent":           { "type": "color", "label": "Accent", "group": "Colors", "default": "#FF4F00", "token": "primary" },
+    "accent2":          { "type": "color", "label": "Accent 2", "group": "Colors", "default": "#FFC8A8", "token": "secondary" },
+    "lift":             { "type": "range", "label": "Letter lift", "group": "Motion", "min": 0, "max": 0.3, "step": 0.01, "unit": "em", "default": 0.14, "motionRole": "intensity" }
+  },
+  "i18n": {
+    "ar": {
+      "wordmark": "نورث",
+      "tagline": "استوديو مستقل للبراندات اللي بتتحرك.",
+      "col1Title": "المنتج",
+      "col1Links": "المميزات, الأسعار, التحديثات, الخطة الجاية",
+      "col2Title": "الشركة",
+      "col2Links": "عنّا, الوظايف, الصحافة, تواصل معانا",
+      "col3Title": "مصادر",
+      "col3Links": "المدونة, أدلة, مركز المساعدة, حالة الخدمة",
+      "newsletterTitle": "إيميل واحد في الشهر. من غير دوشة.",
+      "emailPlaceholder": "بريدك الإلكتروني",
+      "subscribeLabel": "اشترك",
+      "subscribedText": "شكرًا، اتسجلت.",
+      "copyright": "© 2026 نورث. كل الحقوق محفوظة.",
+      "legalLinks": "الخصوصية, الشروط, الكوكيز",
+      "backToTop": "ارجع لفوق"
+    }
+  }
+}

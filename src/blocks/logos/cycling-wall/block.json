@@ -1,0 +1,32 @@
+{
+  "name": "Cycling Logo Wall",
+  "description": "Logo cloud on a hairline grid where cells swap brands one at a time or in a diagonal wave, each logo rising out of a blur, while a cursor spotlight lights up the grid lines.",
+  "kind": "section",
+  "tags": ["logos", "social proof", "clients", "trust", "grid", "dark"],
+  "motion": ["blur rise swap", "diagonal wave", "grid-line spotlight", "hover focus", "pause off-screen"],
+  "dependencies": ["framer-motion"],
+  "status": "stable",
+  "added": "2026-10-25",
+  "options": {
+    "eyebrow":    { "type": "text", "label": "Eyebrow", "group": "Content", "default": "Trusted by builders" },
+    "headline":   { "type": "text", "label": "Headline", "group": "Content", "default": "Teams that ship fast run on us." },
+    "stat":       { "type": "text", "label": "Stat line", "group": "Content", "default": "4,000+ companies, 62 countries" },
+    "logos":      { "type": "textarea", "label": "Brand names (comma separated)", "group": "Content", "hint": "Each name becomes a generated wordmark.", "default": "Northwind, Lumen, Atlas, Kinetic, Orbit, Fable, Prism, Nova, Halo, Vertex, Quanta, Ember, Drift, Polar, Cobalt, Juniper" },
+    "columns":    { "type": "range", "label": "Columns", "group": "Layout", "min": 3, "max": 6, "step": 1, "default": 4 },
+    "rows":       { "type": "range", "label": "Rows", "group": "Layout", "min": 1, "max": 3, "step": 1, "default": 2 },
+    "pattern":    { "type": "select", "label": "Swap pattern", "group": "Motion", "values": ["random", "wave"], "default": "random" },
+    "background": { "type": "color", "label": "Background", "group": "Colors", "default": "#0B0D14", "token": "background" },
+    "cell":       { "type": "color", "label": "Cell", "group": "Colors", "default": "#10131C", "token": "surface" },
+    "text":       { "type": "color", "label": "Text", "group": "Colors", "default": "#EEF0F6", "token": "text" },
+    "accent":     { "type": "color", "label": "Accent", "group": "Colors", "default": "#7CF3C4", "token": "primary" },
+    "interval":   { "type": "range", "label": "Swap every", "group": "Motion", "min": 0.8, "max": 5, "step": 0.1, "unit": "s", "default": 2, "motionRole": "duration" }
+  },
+  "i18n": {
+    "ar": {
+      "eyebrow": "بيثقوا فينا",
+      "headline": "الفرق اللي بتشتغل بسرعة بتعتمد علينا.",
+      "stat": "+4,000 شركة في 62 دولة",
+      "logos": "نورث ويند, لومن, أطلس, كاينتك, أوربت, فابل, بريزم, نوفا, هالو, فيرتكس, كوانتا, إمبر, دريفت, بولار, كوبالت, جونيبر"
+    }
+  }
+}

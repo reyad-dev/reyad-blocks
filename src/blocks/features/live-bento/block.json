@@ -1,0 +1,52 @@
+{
+  "name": "Live Bento",
+  "description": "Feature bento where every tile is a working mini-demo: a scrubbable live chart, a speed gauge, a switch-driven automation flow, a pinging globe, a one-click security scan and orbiting integrations.",
+  "kind": "section",
+  "tags": ["features", "bento", "saas", "product", "dark", "interactive"],
+  "motion": ["morphing chart path", "pointer scrub tooltip", "count-down gauge", "flowing dashed pipeline", "radar sweep scan", "counter-rotating orbit", "cursor border glow"],
+  "dependencies": ["framer-motion"],
+  "status": "stable",
+  "added": "2026-10-25",
+  "options": {
+    "eyebrow":     { "type": "text", "label": "Eyebrow", "group": "Content", "default": "Platform" },
+    "headline":    { "type": "text", "label": "Headline", "group": "Content", "default": "Everything your team needs, already in motion." },
+    "subheadline": { "type": "textarea", "label": "Subheadline", "group": "Content", "default": "Every tile below is live. Hover, scrub and click to see how it behaves." },
+    "t1": { "type": "text", "label": "Tile 1 title", "group": "Cards", "default": "Real-time analytics" },
+    "d1": { "type": "text", "label": "Tile 1 text", "group": "Cards", "default": "Scrub the chart to read any moment." },
+    "t2": { "type": "text", "label": "Tile 2 title", "group": "Cards", "default": "Blazing fast" },
+    "d2": { "type": "text", "label": "Tile 2 text", "group": "Cards", "default": "Median response time, measured at the edge." },
+    "t3": { "type": "text", "label": "Tile 3 title", "group": "Cards", "default": "Automations" },
+    "d3": { "type": "text", "label": "Tile 3 text", "group": "Cards", "default": "Flip the switch and watch work flow." },
+    "t4": { "type": "text", "label": "Tile 4 title", "group": "Cards", "default": "Global by default" },
+    "d4": { "type": "text", "label": "Tile 4 text", "group": "Cards", "default": "Served from 300+ cities." },
+    "t5": { "type": "text", "label": "Tile 5 title", "group": "Cards", "default": "Secure by design" },
+    "d5": { "type": "text", "label": "Tile 5 text", "group": "Cards", "default": "One click runs a full audit." },
+    "t6": { "type": "text", "label": "Tile 6 title", "group": "Cards", "default": "Plays well with your stack" },
+    "d6": { "type": "text", "label": "Tile 6 text", "group": "Cards", "default": "Connect the tools your team already loves, in minutes." },
+    "background":  { "type": "color", "label": "Background", "group": "Colors", "default": "#0C0E14", "token": "background" },
+    "surface":     { "type": "color", "label": "Tile surface", "group": "Colors", "default": "#141720", "token": "surface" },
+    "text":        { "type": "color", "label": "Text", "group": "Colors", "default": "#EEF0F6", "token": "text" },
+    "accent":      { "type": "color", "label": "Accent", "group": "Colors", "default": "#7C5CFF", "token": "primary" },
+    "accent2":     { "type": "color", "label": "Accent 2", "group": "Colors", "default": "#2EE6A6", "token": "secondary" },
+    "refreshSeconds": { "type": "range", "label": "Chart refresh", "group": "Motion", "min": 1.5, "max": 8, "step": 0.5, "unit": "s", "default": 3, "motionRole": "duration" }
+  },
+  "i18n": {
+    "ar": {
+      "eyebrow": "المنصة",
+      "headline": "كل اللي فريقك محتاجه، شغّال ومتحرك من دلوقتي.",
+      "subheadline": "كل مربع تحت شغّال بجد. مرّر واسحب واضغط وشوف بيتصرف إزاي.",
+      "t1": "تحليلات لحظية",
+      "d1": "اسحب على الرسم واقرا أي لحظة.",
+      "t2": "سرعة رهيبة",
+      "d2": "متوسط زمن الاستجابة من أقرب سيرفر ليك.",
+      "t3": "أتمتة",
+      "d3": "شغّل المفتاح وشوف الشغل ماشي لوحده.",
+      "t4": "عالمي من الأول",
+      "d4": "شغّال من أكتر من 300 مدينة.",
+      "t5": "أمان من الأساس",
+      "d5": "ضغطة واحدة بتعمل فحص كامل.",
+      "t6": "بيتوافق مع أدواتك",
+      "d6": "اربط الأدوات اللي فريقك بيحبها في دقايق."
+    }
+  }
+}

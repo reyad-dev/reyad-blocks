@@ -134,13 +134,63 @@ Local test of a subfolder build on Windows Git Bash needs `MSYS_NO_PATHCONV=1`, 
 | hero/particle-bloom | section | canvas particle word, pointer repulsion field, click burst | React | ✅ |
 | hero/xray-lens | section | clip-path lens over a pixel-aligned blueprint layer, idle orbit, full toggle | React | ✅ |
 | hero/orbit-carousel | section | tilted 3D card ring, drag inertia, hover slow-down, depth shading | React | ✅ |
+| hero/launch-countdown | section | 3D split-flap digits, rotating rays, waitlist morph | React | ✅ |
+| hero/showcase-columns | section | counter-scrolling card columns, hover ease, drawn underline | React | ✅ |
+| features/live-bento | section | live micro-demos in every tile | React | ✅ |
+| features/hotspot-explorer | section | spring spotlight, hotspots, auto-tour | React | ✅ |
+| features/process-steps | section | SVG shape morph, rolling number, timer tabs | React | ✅ |
+| features/compare-slider | section | spring clip before/after, teaching sweep | React | ✅ |
+| features/product-customizer | section | liquid color pour, finish/size/engraving | React | ✅ |
+| features/gallery-lightbox | section | shared-element lightbox, filter reflow, swipe | React | ✅ |
+| cta/quote-builder | section | odometer total, selection ring, line-item reflow | React | ✅ |
+| stats/scroll-counters | section | count-up or scroll-scrubbed wave, bars, badges | React | ✅ |
+| faq/spring-accordion | section | spring accordion, search highlight | React | ✅ |
+| footer/giant-wordmark | section | fitted wordmark, letter lift wave, spotlight fill | React | ✅ |
 | buttons/hold-confirm | component | press-and-hold fill + ring, tension shake, confetti | React | ✅ |
 | buttons/signature-set | component | 6 exports: beam, shimmer, push, glow track, arrow fill, text roll | React | ✅ |
 | cards/holo-foil | component | 3D tilt, angle-driven foil/glare, idle sway, spring flip | React | ✅ |
 | text/flip-rotator | component | staggered 3D letter flip, spring width morph, countdown underline | React | ✅ |
 | navigation/morph-navbar | component | scroll shrink/hide, shared-layout hover, pill-to-panel menu | React | ✅ |
+| logos/cycling-wall | section | blur-rise logo swap (random or diagonal wave), grid-line spotlight | React | ✅ |
+| testimonials/marquee-wall | section | counter-scrolling review columns, eased hover stop, marker sweep | React | ✅ |
+| pricing/compare-table | section | gliding plan column, rolling prices, drawn checks, differences filter | React | ✅ |
+| cursor/morph-cursor | component | spring ring + comet trail, snap-to-target, label bubble, text caret | React | ✅ |
 
 ## 8. Status
+
+### Roadmap blocks II (2026-10-25)
+
+Library: **39 blocks**. Four roadmap blocks added; new categories `logos` (after hero) and `cursor` (after cards) in `CATEGORY_ORDER`.
+
+| id | reusable exports | notes |
+|---|---|---|
+| logos/cycling-wall | Wordmark | No images: glyph + type treatment hashed from each name. Swaps pause on hover and off-screen; wall is `aria-hidden` with an sr-only brand list. |
+| testimonials/marquee-wall | ReviewCard, parseReviews | Reviews as `Name \| Role \| Quote` lines, `*phrase*` = highlight; Arabic copy covers all quotes. Pause toggle (WCAG 2.2.2). |
+| pricing/compare-table | RollingNumber, parseRows | Real `<table>`; one measured highlight animates left/width. Narrow: plan picker + `table-auto` (fixed layout starved the single visible column). |
+| cursor/morph-cursor | MorphCursor | Opt-in via `data-cursor-snap`, `data-cursor="Label"`, `data-cursor-text`. Fine pointers only; layers anchored to physical left so RTL lines up. |
+
+- Verification: 39-block validation, Astro check (0 errors), static build. Headless Chrome (CDP): cursor snap outline + label bubble, pricing yearly roll ($24→$20), hover glide to plan 3, differences filter 13→10 rows, 420px pricing column width, no console errors.
+
+### Generic rewrite + roadmap blocks (2026-10-25)
+
+Library: **35 blocks**. Nine niche blocks were replaced by generic ones, and three roadmap blocks were added (new categories `stats`, `faq`, `footer` in `CATEGORY_ORDER`). The home page "New in the studio" collection now features particle-bloom, xray-lens and orbit-carousel.
+
+| replaces | new id | reusable exports / notes |
+|---|---|---|
+| hero/holographic-portal | hero/launch-countdown | FlipDigit, useCountdown. Empty `targetDate` = rolling 12-day demo. |
+| hero/dual-marquee-expo | hero/showcase-columns | Columns loop on motion values; hover eases speed. |
+| features/expo-services-bento | features/live-bento | Six working micro-demos (chart scrub, gauge, switch flow, globe, scan, orbit). |
+| features/venue-command-center | features/hotspot-explorer | `imageUrl` + `positions` make it work for any screenshot/product. |
+| features/turnkey-execution-timeline | features/process-steps | 72-point polar shapes so SVG paths morph cleanly. |
+| cta/exhibition-configurator | cta/quote-builder | RollingNumber. Services/add-ons as `name:price` text. |
+| features/blueprint-reveal | features/compare-slider | CompareSlider. Transparent native range = drag + touch + keys. |
+| features/material-light-lab | features/product-customizer | Liquid color pour, finish sheens, size spring, live engraving. |
+| features/spatial-project-reel | features/gallery-lightbox | Shared-element lightbox, filter reflow, swipe. |
+| roadmap | faq/spring-accordion | SpringAccordion. Search filters + highlights; state keyed by question. |
+| roadmap | stats/scroll-counters | `trigger`: inview count-up or scroll-scrubbed. |
+| roadmap | footer/giant-wordmark | Wordmark measured and fitted to width (capped at 24% of width); per-letter offset spotlight. |
+
+- Verification: 35-block validation, Astro check (0 errors) and static build. Headless Chrome checks at 1400/420px and Arabic: lightbox open/next, color pour + finish + size + engraving, FAQ search highlight, footer lift/spotlight, flip digits, no console errors. Fixed during review: oversized customizer SVG, wrapping gallery chips, truncated showcase titles, jagged bento chart, footer lift clipping and oversized short wordmarks.
 
 ### Motion signature additions (2026-10-24)
 
@@ -179,39 +229,8 @@ Eight additions bring the library to **24 blocks**, including **10 components**.
 - New components use a restrained shared dark palette and compact demonstrations of controls and states. The original library layout and original block source files remain intact.
 - Verification: 24-block contract validation, Astro type checking (zero errors) and static build pass. Browser tests cover button loading/success/reset, invalid/valid forms and password visibility, searchable select/empty state/Escape, native checkbox/switch keyboard toggles, dropdown actions and trigger dismissal, LTR/RTL tab arrows, modal Tab wrapping/Escape/focus restoration/confirmation and toast expiry/focus pause/stack cap/manual dismissal. All eight new stages fit a 320px Arabic viewport without internal horizontal overflow. An audit confirms all 51 files from the preceding 16 blocks remain byte-for-byte unchanged; the restored gallery, header, Studio Dock and preceding playground grid fix also match their restored baseline. Preview image: `docs/screenshots/core-components-preview.jpg`.
 
-### Spatial signature collection (2026-10-22)
-
-Three original architectural blocks bring the library to **16 blocks**. A dedicated collection above the existing gallery makes them immediately discoverable without duplicate previews. Search and tag filters cover the collection.
-
-| id | signature interaction | studio support |
-|---|---|---|
-| features/spatial-project-reel | three distinct SVG architectural worlds, cinematic switching, expandable concept dossiers | color/text tokens, motion duration, Arabic main copy |
-| features/blueprint-reveal | aligned drawing/material comparison, native keyboard slider, inspectable notes and reset | color/text tokens, starting split, annotations, motion duration, Arabic main copy |
-| features/material-light-lab | three material finishes, 2700–6500 K light study, light switch and local JSON specification export | color/text tokens, initial material/temperature, motion duration, Arabic main copy |
-
-- Direction: graphite `#080C12`, slate `#10151D`, champagne `#D6B98C`, silver blue `#A9C6D9`, pearl `#F3F2EE`. Inherited Onest / IBM Plex Sans Arabic typography. Large architectural scenes carry the design; controls remain restrained. Motion responds to selections, with no autoplay loops.
-- All three are self-contained React + Framer Motion blocks with configurable rebuilding prompts, page-builder/export support and shadcn registry entries. Artwork is local SVG/CSS. Fixed concept datasets and technical notes remain English.
-- A single explicit mobile column fixes the playground's implicit grid track overflowing at narrow widths.
-- Validation: 16-block contract validation, Astro checks and static build pass. Browser checks cover project navigation/details, keyboard comparison/reset/notes, material/light controls, save confirmation and Arabic previews. The automation download-event listener did not return a file path; the save handler and on-page confirmation were verified.
-
-### Dubai exhibition collection (2026-10-22)
-
-Six additional self-contained React blocks are available in the gallery, playground, page builder, ZIP exports and shadcn registry (13 blocks total):
-
-| id | signature interaction | studio support |
-|---|---|---|
-| hero/holographic-portal | 3D pavilion tilt, four HUD hotspots, orbit rings, configurable season countdown | brand/text tokens, loop duration, Arabic main copy |
-| hero/dual-marquee-expo | counter-scrolling event columns, live Dubai clock, event metrics, downloadable HTML capabilities deck | brand/text tokens, loop duration, Arabic main copy |
-| features/expo-services-bento | exploded blueprint, AV toggles, radar, NFC scan simulation, approval sequence | brand/text tokens, loop duration, Arabic main copy |
-| features/venue-command-center | five morphing floorplans, inspectable zones, laser scan, venue telemetry | brand/text tokens, loop duration, Arabic main copy |
-| features/turnkey-execution-timeline | five stage schematics, keyboard tabs, animated deliverable checklists | brand/text tokens, loop duration, Arabic main copy |
-| cta/exhibition-configurator | area/type/add-on/venue configuration, reactive SVG, estimates, validated brief download | brand/text tokens, loop duration, Arabic main copy |
-
-- English remains the default; fixed technical datasets stay English when the main copy switches to Arabic.
-- Venue figures, portfolio examples, approvals and scan telemetry are explicitly illustrative. Countdown date and allocation are configurable.
-- The static configurator downloads a JSON brief and does not transmit leads. A real agency submission needs a configured backend.
-- Each block includes an independent, parameterized rebuilding prompt. No remote image/font assets or additional runtime packages.
-- Verification: block validation, Astro type checking and static build; browser checks for portal hotspots/mobile preview, venue switching, keyboard timeline navigation, configuration estimates and brief confirmation.
+### Niche collections retired (2026-10-25)
+The Dubai exhibition collection (6 blocks) and the spatial/architecture collection (3 blocks) were removed: hard-coded venues, pavilions and exhibition copy made them unusable on other sites. Each idea was rebuilt as a generic block (see the table above). They remain recoverable from git history (commit 5aca194).
 
 ### Done ✅
 - **S1:** scaffold, block contract, registry, template engine, React exporter, gallery, playground, 7 blocks, scripts, skill, deploy configs.
@@ -228,7 +247,8 @@ Six additional self-contained React blocks are available in the gallery, playgro
 ### Next ⬜ (priority order)
 1. ⬜ **`text` token for dark blocks** (hero, bento and pricing hard-code white), then add light brand presets.
 2. ⬜ HTML variants for bento-spotlight, rolling-pricing, swipe-deck, velocity-marquee.
-3. 🟡 More blocks: ✅ navbar (morphing pill), ✅ cards (holographic tilt). Still todo: footer (giant interactive wordmark), FAQ (spring accordion), logo cloud, stats (scroll-scrubbed counters), gallery (shared-layout lightbox), cursor follower.
+3. 🟡 More blocks: ✅ navbar, ✅ holo card, ✅ footer wordmark, ✅ FAQ, ✅ stats counters, ✅ gallery lightbox, ✅ logo cloud, ✅ cursor follower, ✅ testimonials wall, ✅ pricing comparison table. Still todo: contact form, timeline, team grid, blog cards, 404/empty states.
+3b. ⬜ Polish pass on the 8 core primitives (action-states … toast-stack): they work but are visually plain.
 4. ⬜ Translate the hardcoded arrays (testimonial quotes, pricing features) into options so Arabic covers everything.
 5. ⬜ Builder: editing an item in the playground should update that item instead of adding a new one.
 6. ⬜ Dark mode for the site chrome.
@@ -243,6 +263,8 @@ Six additional self-contained React blocks are available in the gallery, playgro
 - Custom domain for better SEO.
 
 ## 9. Decisions log
+- 2026-10-25: List-like content (reviews, table rows, brand names) lives in one textarea with a simple line syntax (`a | b | c`, `# group`, `*highlight*`) so it is editable and translatable without new option types.
+- 2026-10-25: Blocks must be industry-neutral. Niche demos (exhibitions, architecture) were rebuilt as generic patterns; anything content-specific becomes an option (image URL, `name:price` lists, positions).
 - 2026-10-24: Prefer reusable named exports inside a demo block (e.g. six buttons in one `signature-set`) over one block per tiny variant. Dense decorative layers (blueprint, canvas) stay `aria-hidden`/`inert`, with real copy in one accessible layer.
 - 2026-10-23: Restore the pre-revision library UI and replace the six specialized component demos with eight common website primitives, following the owner's confirmed scope. Preserve original block sources and export reusable primitives separately from previews.
 - 2026-10-22: Add the six Dubai concepts as reusable library blocks, with the two hero concepts as alternatives. Preserve static hosting; generate real local deck/brief downloads and distinguish sample telemetry from verified live data.
@@ -263,6 +285,8 @@ Six additional self-contained React blocks are available in the gallery, playgro
 - `robots.txt` under a GitHub Pages project path (`/blocks-code/robots.txt`) isn't read by crawlers. Submit the sitemap in Google Search Console, or use a custom domain.
 
 ## 11. Session log
+- **2026-10-25 · Roadmap blocks II:** cycling logo wall, marquee testimonial wall, compare-table pricing, morph cursor; new `logos`/`cursor` categories; README rows; CDP checks desktop + 420px.
+- **2026-10-25 · Generic rewrite:** replaced 9 niche blocks with generic equivalents, added FAQ/stats/footer, new categories, repointed the featured collection, verified EN/AR desktop/mobile.
 - **2026-10-24 · Motion signature additions:** 3 heroes (particle-bloom, xray-lens, orbit-carousel), hold-confirm, signature-set (6 buttons), holo-foil card, flip-rotator, morph-navbar; README rows; CDP browser verification EN/AR, desktop/mobile.
 - **2026-10-23 · Core components correction:** reverted the last revision's changes to existing UI, archived its six specialized demos and added eight frequently reused website primitives with native behavior and reusable exports.
 - **2026-10-22 · Spatial collection:** added three original architecture/material blocks, a featured gallery collection and a narrow-playground grid correction.

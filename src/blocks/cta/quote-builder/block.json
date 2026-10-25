@@ -1,0 +1,51 @@
+{
+  "name": "Quote Builder",
+  "description": "Instant estimate calculator: a shared-layout service picker, a gradient quantity slider, tick-drawing add-on chips and a rush switch feed a summary whose total rolls like an odometer.",
+  "kind": "section",
+  "tags": ["cta", "pricing", "calculator", "estimate", "form", "light", "agency", "saas"],
+  "motion": ["odometer digits", "shared-layout selection ring", "spring slider fill", "path-drawn checks", "line-item reflow"],
+  "dependencies": ["framer-motion"],
+  "status": "stable",
+  "added": "2026-10-25",
+  "options": {
+    "eyebrow":      { "type": "text", "label": "Eyebrow", "group": "Content", "default": "Instant estimate" },
+    "headline":     { "type": "text", "label": "Headline", "group": "Content", "default": "Build your quote in thirty seconds." },
+    "subheadline":  { "type": "textarea", "label": "Subheadline", "group": "Content", "default": "Pick what you need. The price updates as you go, with no surprises later." },
+    "serviceLabel": { "type": "text", "label": "Step 1 label", "group": "Prices", "default": "Choose a service" },
+    "services":     { "type": "text", "label": "Services (name:price, …)", "group": "Prices", "default": "Landing page:1500, Website:4000, Web app:9000" },
+    "unitLabel":    { "type": "text", "label": "Quantity label", "group": "Prices", "default": "Pages" },
+    "unitPrice":    { "type": "range", "label": "Price per unit", "group": "Prices", "min": 0, "max": 2000, "step": 10, "default": 250 },
+    "unitMax":      { "type": "range", "label": "Max quantity", "group": "Prices", "min": 5, "max": 200, "step": 1, "default": 30 },
+    "addonsLabel":  { "type": "text", "label": "Step 3 label", "group": "Prices", "default": "Add extras" },
+    "addons":       { "type": "text", "label": "Add-ons (name:price, …)", "group": "Prices", "default": "Copywriting:600, SEO setup:400, Analytics:300, Maintenance:900" },
+    "rushLabel":    { "type": "text", "label": "Rush label", "group": "Prices", "default": "Rush delivery (+25%)" },
+    "currency":     { "type": "text", "label": "Currency symbol", "group": "Prices", "default": "$" },
+    "totalLabel":   { "type": "text", "label": "Total label", "group": "Content", "default": "Estimated total" },
+    "ctaLabel":     { "type": "text", "label": "Button label", "group": "Content", "default": "Send me this quote" },
+    "successText":  { "type": "text", "label": "Success message", "group": "Content", "default": "Quote saved. We will reply within one business day." },
+    "note":         { "type": "text", "label": "Small print", "group": "Content", "default": "Final price is confirmed after a short call." },
+    "background":   { "type": "color", "label": "Background", "group": "Colors", "default": "#F4F2FB" },
+    "surface":      { "type": "color", "label": "Card surface", "group": "Colors", "default": "#FFFFFF" },
+    "text":         { "type": "color", "label": "Text", "group": "Colors", "default": "#16131F" },
+    "accent":       { "type": "color", "label": "Accent", "group": "Colors", "default": "#6A4CFF", "token": "primary" },
+    "accent2":      { "type": "color", "label": "Accent 2", "group": "Colors", "default": "#FFB020", "token": "secondary" },
+    "spring":       { "type": "range", "label": "Digit spring stiffness", "group": "Motion", "min": 60, "max": 500, "step": 10, "default": 220, "motionRole": "intensity" }
+  },
+  "i18n": {
+    "ar": {
+      "eyebrow": "تسعير فوري",
+      "headline": "اعمل عرض السعر بتاعك في تلاتين ثانية.",
+      "subheadline": "اختار اللي محتاجه، والسعر بيتحدث معاك أول بأول، من غير مفاجآت بعدين.",
+      "serviceLabel": "اختار الخدمة",
+      "services": "صفحة هبوط:1500, موقع كامل:4000, تطبيق ويب:9000",
+      "unitLabel": "صفحات",
+      "addonsLabel": "إضافات",
+      "addons": "كتابة محتوى:600, تهيئة SEO:400, تحليلات:300, صيانة:900",
+      "rushLabel": "تسليم مستعجل (+25%)",
+      "totalLabel": "الإجمالي التقريبي",
+      "ctaLabel": "ابعتلي العرض ده",
+      "successText": "اتحفظ العرض. هنرد عليك خلال يوم عمل.",
+      "note": "السعر النهائي بيتأكد بعد مكالمة قصيرة."
+    }
+  }
+}

@@ -58,6 +58,22 @@ Blocks Code مكتبة مفتوحة المصدر فيها **أقسام (Sections
 | Holo Foil Card | كارت | كارت هولوجرافيك بيميل مع الماوس ويتقلب |
 | Flip Word Rotator | نص | كلمة بتتغير وحروفها بتتقلب ثلاثي الأبعاد |
 | Morph Navbar | ناف بار | بيصغر مع السكرول، ويستخبى وانت نازل، وبيتحول لقائمة على الموبايل |
+| Launch Countdown | Hero | عداد تنازلي بأرقام بتتقلب، وقايمة انتظار |
+| Showcase Columns | Hero | أعمدة كروت بتتحرك عكس بعض وبتهدى مع الماوس |
+| Live Bento | Features | كل مربع فيه تجربة شغّالة بجد |
+| Hotspot Explorer | Features | جولة في المنتج بنقاط وإضاءة بتتنقل بينها |
+| Process Steps | Features | شكل بيتحول مع كل خطوة وأرقام بتلف |
+| Compare Slider | Features | مقارنة قبل وبعد بمقبض ناعم |
+| Product Customizer | Features | اللون بيتصب في المنتج زي السائل، وتشطيب وحجم وحفر اسم |
+| Gallery Lightbox | Features | فلترة ومعرض بيكبر من مكان الصورة |
+| Quote Builder | CTA | حاسبة عرض سعر بأرقام بتلف زي العداد |
+| Scroll Counters | Stats | أرقام بتعدّ لما تظهر أو مع السكرول |
+| Spring FAQ | FAQ | أسئلة بتتفتح بنعومة وبحث بيعلّم الكلمات |
+| Giant Wordmark Footer | Footer | اسم البراند عملاق بيتحرك ويلمع مع الماوس |
+| Cycling Logo Wall | Logos | لوجوهات بتتبدل وتطلع من الضباب، والماوس بينوّر خطوط الشبكة |
+| Marquee Testimonial Wall | Testimonials | أعمدة آراء بتتحرك عكس بعض، وماركر بيعلّم أهم جملة |
+| Compare Table Pricing | Pricing | عمود الباقة بيتزحلق مع الماوس، والأسعار بتلف، وفلتر للفروق بس |
+| Morph Cursor | مؤشر | المؤشر بيحضن الزراير، ويتحول لكلمة فوق الصور، ولخط كتابة فوق النص |
 
 ## إزاي تشغله
 

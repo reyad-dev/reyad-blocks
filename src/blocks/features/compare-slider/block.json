@@ -1,0 +1,36 @@
+{
+  "name": "Compare Slider",
+  "description": "Before/after comparison where a spring-smoothed handle clips the finished version over the original, teaches itself with a one-time sweep and works with drag, touch and arrow keys.",
+  "kind": "section",
+  "tags": ["features", "before-after", "comparison", "showcase", "portfolio", "dark"],
+  "motion": ["spring clip reveal", "teaching sweep", "handle grow on drag", "edge-aware labels", "rise-in frame"],
+  "dependencies": ["framer-motion"],
+  "status": "stable",
+  "added": "2026-10-25",
+  "options": {
+    "eyebrow":     { "type": "text", "label": "Eyebrow", "group": "Content", "default": "Before & after" },
+    "headline":    { "type": "text", "label": "Headline", "group": "Content", "default": "See the difference, not just the description." },
+    "subheadline": { "type": "textarea", "label": "Subheadline", "group": "Content", "default": "Drag the handle, or focus it and use the arrow keys." },
+    "beforeLabel": { "type": "text", "label": "Before label", "group": "Content", "default": "Before" },
+    "afterLabel":  { "type": "text", "label": "After label", "group": "Content", "default": "After" },
+    "sliderLabel": { "type": "text", "label": "Slider accessible label", "group": "Content", "default": "Compare before and after" },
+    "beforeUrl":   { "type": "text", "label": "Before image URL (optional)", "group": "Layout", "default": "", "hint": "16:10. Empty uses the built-in wireframe." },
+    "afterUrl":    { "type": "text", "label": "After image URL (optional)", "group": "Layout", "default": "", "hint": "16:10. Empty uses the built-in finished design." },
+    "start":       { "type": "range", "label": "Starting split", "group": "Layout", "min": 10, "max": 90, "step": 1, "unit": "%", "default": 50 },
+    "hint":        { "type": "toggle", "label": "Teaching sweep", "group": "Motion", "default": true },
+    "background":  { "type": "color", "label": "Background", "group": "Colors", "default": "#0F1115", "token": "background" },
+    "text":        { "type": "color", "label": "Text & handle", "group": "Colors", "default": "#F3F4F7", "token": "text" },
+    "accent":      { "type": "color", "label": "Accent", "group": "Colors", "default": "#FF4D8D", "token": "primary" },
+    "accent2":     { "type": "color", "label": "Accent 2", "group": "Colors", "default": "#7B5CFF", "token": "secondary" }
+  },
+  "i18n": {
+    "ar": {
+      "eyebrow": "قبل وبعد",
+      "headline": "شوف الفرق بعينك، مش بالكلام.",
+      "subheadline": "اسحب المقبض، أو اختاره واستخدم الأسهم.",
+      "beforeLabel": "قبل",
+      "afterLabel": "بعد",
+      "sliderLabel": "قارن بين قبل وبعد"
+    }
+  }
+}

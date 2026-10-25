@@ -40,7 +40,7 @@ const prompts = import.meta.glob<string>("/src/blocks/*/*/prompt.md", { eager: t
 const templates = import.meta.glob<string>("/src/blocks/*/*/code/*", { eager: true, query: "?raw", import: "default" });
 
 /** Category display order; unknown categories are appended alphabetically. */
-export const CATEGORY_ORDER = ["hero", "features", "pricing", "testimonials", "cta", "buttons", "text", "cards", "inputs", "forms", "navigation", "overlays", "feedback"];
+export const CATEGORY_ORDER = ["hero", "logos", "features", "stats", "pricing", "testimonials", "faq", "cta", "footer", "buttons", "text", "cards", "cursor", "inputs", "forms", "navigation", "overlays", "feedback"];
 
 function load(): BlockData[] {
   const blocks: BlockData[] = [];

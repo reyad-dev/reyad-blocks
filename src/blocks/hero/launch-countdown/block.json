@@ -1,0 +1,42 @@
+{
+  "name": "Launch Countdown",
+  "description": "Launch hero with a split-flap countdown whose digits physically flip, slow rotating light rays and a waitlist form that morphs into a confirmation.",
+  "kind": "section",
+  "tags": ["hero", "launch", "countdown", "waitlist", "coming-soon", "event", "sale"],
+  "motion": ["3D split-flap digits", "rotating light rays", "pulsing separators", "form-to-success morph"],
+  "dependencies": ["framer-motion"],
+  "status": "stable",
+  "added": "2026-10-25",
+  "options": {
+    "eyebrow":          { "type": "text", "label": "Eyebrow", "group": "Content", "default": "Launching soon" },
+    "headline":         { "type": "text", "label": "Headline", "group": "Content", "default": "Something big is almost here." },
+    "subheadline":      { "type": "textarea", "label": "Subheadline", "group": "Content", "default": "Join the waitlist and be the first to know when the doors open." },
+    "targetDate":       { "type": "text", "label": "Target date (ISO)", "group": "Content", "default": "", "hint": "e.g. 2027-03-01T10:00:00+02:00. Empty = rolling 12-day demo." },
+    "daysLabel":        { "type": "text", "label": "Days label", "group": "Content", "default": "Days" },
+    "hoursLabel":       { "type": "text", "label": "Hours label", "group": "Content", "default": "Hours" },
+    "minutesLabel":     { "type": "text", "label": "Minutes label", "group": "Content", "default": "Minutes" },
+    "secondsLabel":     { "type": "text", "label": "Seconds label", "group": "Content", "default": "Seconds" },
+    "emailPlaceholder": { "type": "text", "label": "Email placeholder", "group": "Content", "default": "you@company.com" },
+    "ctaLabel":         { "type": "text", "label": "Button label", "group": "Content", "default": "Notify me" },
+    "successText":      { "type": "text", "label": "Success message", "group": "Content", "default": "You're on the list. See you at launch." },
+    "background":       { "type": "color", "label": "Background", "group": "Colors", "default": "#0B0B0F", "token": "background" },
+    "text":             { "type": "color", "label": "Text", "group": "Colors", "default": "#F7F7F2", "token": "text" },
+    "accent":           { "type": "color", "label": "Accent", "group": "Colors", "default": "#FF5C35", "token": "primary" },
+    "flap":             { "type": "color", "label": "Flap card", "group": "Colors", "default": "#18181F", "token": "surface" },
+    "raysSeconds":      { "type": "range", "label": "Light rays turn", "group": "Motion", "min": 15, "max": 120, "step": 5, "unit": "s", "default": 60, "motionRole": "duration" }
+  },
+  "i18n": {
+    "ar": {
+      "eyebrow": "قريبًا جدًا",
+      "headline": "حاجة كبيرة على وصول.",
+      "subheadline": "سجّل في قايمة الانتظار وكن أول واحد يعرف أول ما نفتح.",
+      "daysLabel": "يوم",
+      "hoursLabel": "ساعة",
+      "minutesLabel": "دقيقة",
+      "secondsLabel": "ثانية",
+      "emailPlaceholder": "بريدك الإلكتروني",
+      "ctaLabel": "بلّغني",
+      "successText": "اتسجلت خلاص. نشوفك يوم الإطلاق."
+    }
+  }
+}
