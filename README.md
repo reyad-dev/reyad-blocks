@@ -2,7 +2,7 @@
 
 <img src="public/og.png" alt="ReyadBlocks: animated UI blocks with an AI prompt and the real code for each one" width="100%" />
 
-# ReyadBlocks — Animated React UI Components, Tailwind CSS Blocks & AI Prompts
+# ReyadBlocks | Animated React UI Components, Tailwind CSS Blocks & AI Prompts
 
 **ReyadBlocks**, created by **Mohamed Reyad (@reyad-dev)**, is a library of animated UI blocks for React, Tailwind CSS and Framer Motion, with a ready AI prompt and the real code for every component.
 
