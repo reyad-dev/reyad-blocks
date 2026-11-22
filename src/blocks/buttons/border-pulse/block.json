@@ -1,0 +1,27 @@
+{
+  "name": "Bottom Border Stroke Pulse",
+  "description": "Tactile button with a pulsing bottom border stroke and ambient downward glow reflection in the site's signature cobalt theme.",
+  "kind": "component",
+  "tags": ["button", "cta", "hover", "border", "pulse", "glow", "essential"],
+  "motion": ["bottom stroke laser sweep", "breathing glow pulse", "hover light bloom"],
+  "dependencies": ["framer-motion"],
+  "status": "stable",
+  "added": "2026-11-22",
+  "options": {
+    "label":        { "type": "text",  "label": "Primary label",   "group": "Content", "default": "Deploy to production" },
+    "secondLabel":  { "type": "text",  "label": "Second label",    "group": "Content", "default": "Get access" },
+    "thirdLabel":   { "type": "text",  "label": "Third label",     "group": "Content", "default": "Explore docs" },
+    "stage":        { "type": "color", "label": "Stage",           "group": "Colors",  "default": "#0c0f1f", "token": "background" },
+    "surface":      { "type": "color", "label": "Button surface",  "group": "Colors",  "default": "#161b2e", "token": "surface" },
+    "text":         { "type": "color", "label": "Text",            "group": "Colors",  "default": "#e7eaf0", "token": "text" },
+    "accent":       { "type": "color", "label": "Pulse accent",    "group": "Colors",  "default": "#2f4bff", "token": "primary" },
+    "duration":     { "type": "range", "label": "Pulse speed",     "group": "Motion",  "min": 1, "max": 5, "step": 0.1, "unit": "s", "default": 2.4, "motionRole": "duration" }
+  },
+  "i18n": {
+    "ar": {
+      "label": "نشر للإنتاج",
+      "secondLabel": "احصل على وصول",
+      "thirdLabel": "تصفح التوثيق"
+    }
+  }
+}

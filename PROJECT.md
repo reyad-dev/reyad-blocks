@@ -123,14 +123,9 @@ Local test of a subfolder build on Windows Git Bash needs `MSYS_NO_PATHCONV=1`, 
 | cta/velocity-marquee | section | scroll-velocity marquee + skew | React | ✅ |
 | buttons/liquid-magnet | component | magnetic, liquid fill, ripple | React, HTML | ✅ |
 | text/decode-scramble | component | character decode | React, HTML | ✅ |
-| buttons/action-states | component | loading/success label replacement | React | yes |
 | inputs/floating-field | component | floating labels and focus treatment | React | yes |
 | inputs/search-select | component | searchable popover and rotating chevron | React | yes |
 | forms/choice-controls | component | checkbox tick and switch thumb | React | yes |
-| navigation/sliding-tabs | component | shared pill or underline | React | yes |
-| navigation/action-dropdown | component | action menu reveal | React | yes |
-| overlays/confirm-dialog | component | native modal reveal | React | yes |
-| feedback/toast-stack | component | toast entrance, dismissal and reflow | React | yes |
 | hero/particle-bloom | section | canvas particle word, pointer repulsion field, click burst | React | ✅ |
 | hero/xray-lens | section | clip-path lens over a pixel-aligned blueprint layer, idle orbit, full toggle | React | ✅ |
 | hero/orbit-carousel | section | tilted 3D card ring, drag inertia, hover slow-down, depth shading | React | ✅ |
@@ -155,6 +150,9 @@ Local test of a subfolder build on Windows Git Bash needs `MSYS_NO_PATHCONV=1`, 
 | testimonials/marquee-wall | section | counter-scrolling review columns, eased hover stop, marker sweep | React | ✅ |
 | pricing/compare-table | section | gliding plan column, rolling prices, drawn checks, differences filter | React | ✅ |
 | cursor/morph-cursor | component | spring ring + comet trail, snap-to-target, label bubble, text caret | React | ✅ |
+| buttons/border-pulse | component | bottom stroke laser sweep, breathing glow pulse | React | ✅ |
+| hero/reelmark | section | curved video carousel, cylindrical card projection | React | ✅ |
+| features/scroll-expand | section | scroll-driven clip-path expand, media scale zoom | React | ✅ |
 
 ## 8. Status
 
@@ -215,14 +213,9 @@ Eight additions bring the library to **24 blocks**, including **10 components**.
 
 | id | reusable exports | behavior |
 |---|---|---|
-| buttons/action-states | Button | primary/outline/ghost, sizes, disabled/loading/success, native attributes and refs |
 | inputs/floating-field | FloatingField | native text/email/password, labels, validation, password visibility, controlled/uncontrolled input |
 | inputs/search-select | SearchSelect | controlled values, local search, keyboard listbox, empty state and optional form name |
 | forms/choice-controls | Checkbox, Switch | native form inputs, keyboard interaction, controlled/uncontrolled state and disabled support |
-| navigation/sliding-tabs | Tabs | controlled panels, pill/underline variants, roving focus and RTL arrows |
-| navigation/action-dropdown | DropdownMenu | caller-owned action callbacks, enabled-item keyboard navigation and dismissal |
-| overlays/confirm-dialog | ConfirmDialog | native modal top layer, explicit Tab wrapping, cancellation and confirmation callbacks |
-| feedback/toast-stack | ToastStack, ToastMessage | controlled notifications, status/alert announcements, manual/automatic dismissal and pause on focus/hover |
 
 - All additions include editable English/Arabic copy, color/motion tokens, self-contained source, separate demo exports and rebuilding prompts. Existing registry, code/prompt export and page-builder discovery handle them automatically. No new dependencies or remote assets.
 - Demo operations are local previews: button states do not save data; input validation sends nothing; the confirmation deletes nothing; menus report selection and toasts preview messages. Applications connect their own callbacks.
@@ -248,7 +241,7 @@ The Dubai exhibition collection (6 blocks) and the spatial/architecture collecti
 1. ⬜ **`text` token for dark blocks** (hero, bento and pricing hard-code white), then add light brand presets.
 2. ⬜ HTML variants for bento-spotlight, rolling-pricing, swipe-deck, velocity-marquee.
 3. 🟡 More blocks: ✅ navbar, ✅ holo card, ✅ footer wordmark, ✅ FAQ, ✅ stats counters, ✅ gallery lightbox, ✅ logo cloud, ✅ cursor follower, ✅ testimonials wall, ✅ pricing comparison table. Still todo: contact form, timeline, team grid, blog cards, 404/empty states.
-3b. ⬜ Polish pass on the 8 core primitives (action-states … toast-stack): they work but are visually plain.
+3b. ⬜ Polish pass on the remaining core primitives (inputs and form controls): they work but are visually plain.
 4. ⬜ Translate the hardcoded arrays (testimonial quotes, pricing features) into options so Arabic covers everything.
 5. ⬜ Builder: editing an item in the playground should update that item instead of adding a new one.
 6. ⬜ Dark mode for the site chrome.

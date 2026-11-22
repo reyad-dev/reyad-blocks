@@ -1,0 +1,29 @@
+{
+  "name": "Reelmark Video Hero",
+  "description": "Soft mint creator marketplace hero with an arched 10-card curved video carousel, drag momentum, and hand-drawn annotations.",
+  "kind": "section",
+  "tags": ["hero", "landing", "video", "carousel", "marketplace", "interactive"],
+  "motion": ["curved video carousel", "drag momentum", "cylindrical card projection", "doodle stroke animation", "staggered entrance"],
+  "dependencies": ["framer-motion"],
+  "status": "stable",
+  "added": "2026-11-22",
+  "options": {
+    "badge":       { "type": "text",     "label": "Badge text",    "group": "Content", "default": "Trusted by 120,000+ indie makers" },
+    "headline":    { "type": "text",     "label": "Headline",      "group": "Content", "default": "Captivate Crowds with Snackable Reels" },
+    "subline":     { "type": "textarea", "label": "Subline",       "group": "Content", "default": "Grow your brand with short, snappy product clips by our handpicked video makers. Our crew is ready to lift your next launch higher." },
+    "ctaLabel":    { "type": "text",     "label": "Button label",  "group": "Content", "default": "Make a Reel" },
+    "background":  { "type": "color",    "label": "Background",    "group": "Colors",  "default": "#F5F8EF", "token": "background" },
+    "accent":      { "type": "color",    "label": "Forest accent", "group": "Colors",  "default": "#08482D", "token": "primary" },
+    "mint":        { "type": "color",    "label": "Mint tint",     "group": "Colors",  "default": "#DAE7C7", "token": "secondary" },
+    "text":        { "type": "color",    "label": "Text ink",      "group": "Colors",  "default": "#101410", "token": "text" },
+    "speed":       { "type": "range",    "label": "Drift speed",   "group": "Motion",  "min": 10, "max": 100, "step": 5, "unit": "px/s", "default": 45, "motionRole": "duration" }
+  },
+  "i18n": {
+    "ar": {
+      "badge": "موثوق به من قِبل أكثر من 120,000 صانع محتوى",
+      "headline": "اخطف الأنظار بريلز ومقاطع سريعة التأثير",
+      "subline": "طوّر علامتك التجارية بفيديوهات قصيرة وجذابة من أمهر صُنّاع الفيديو المختارين بعناية. فريقنا جاهز لتحليق إطلاقك القادم.",
+      "ctaLabel": "اصنع ريلز الآن"
+    }
+  }
+}
