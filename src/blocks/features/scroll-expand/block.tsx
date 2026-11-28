@@ -115,7 +115,9 @@ export function ScrollExpand({
     enabled,
   };
 
+  const progressRef = useRef(0);
   const applyProgress = useCallback((p: number) => {
+    progressRef.current = p;
     const frame = frameRef.current;
     const media = mediaRef.current;
     if (!frame || !media) return;
@@ -154,6 +156,9 @@ export function ScrollExpand({
       overlayRef.current.style.transform = `translate3d(0, ${18 * (1 - inn)}px, 0)`;
     }
   }, []);
+
+  // Re-draw the current frame when visual props change (live playground edits), not only on scroll.
+  useEffect(() => applyProgress(progressRef.current), [applyProgress, startWidth, startHeight, startRadius, endRadius, mediaZoom, overlayScrim]);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -356,17 +361,18 @@ export default function ScrollExpandDemo(props: Partial<typeof defaults>) {
   return (
     <MotionConfig reducedMotion="user">
       <section
-        className="@container relative w-full overflow-hidden p-4 sm:p-8"
+        className="@container relative w-full overflow-hidden"
         style={{ background: o.background, color: o.text }}
       >
+        <div className="p-4 @2xl:p-8">
         {/* Intro Label */}
         <div className="mx-auto mb-6 max-w-4xl text-center">
           <span
             className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-xs uppercase tracking-wider"
             style={{
-              background: "rgba(47, 75, 255, 0.12)",
+              background: `${o.accent}1F`,
               color: o.accent,
-              border: "1px solid rgba(47, 75, 255, 0.25)",
+              border: `1px solid ${o.accent}40`,
             }}
           >
             <span className="size-1.5 rounded-full bg-current animate-pulse" />
@@ -393,10 +399,10 @@ export default function ScrollExpandDemo(props: Partial<typeof defaults>) {
             useWindowScroll={false}
           >
             <div className="max-w-xl space-y-4">
-              <h2 className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+              <h2 className="text-3xl font-extrabold tracking-tight text-white @2xl:text-5xl">
                 {o.headline}
               </h2>
-              <p className="text-base leading-relaxed text-white/80 sm:text-lg">
+              <p className="text-base leading-relaxed text-white/80 @2xl:text-lg">
                 {o.subline}
               </p>
               <div className="pt-2">
@@ -413,6 +419,7 @@ export default function ScrollExpandDemo(props: Partial<typeof defaults>) {
               </div>
             </div>
           </ScrollExpand>
+        </div>
         </div>
       </section>
     </MotionConfig>

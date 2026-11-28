@@ -49,12 +49,12 @@ export default function FloatingFieldDemo(props: Partial<typeof defaults>) {
   const [tried, setTried] = useState(false);
   const [done, setDone] = useState(false);
   const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-  return <MotionConfig reducedMotion="user"><div className="@container grid min-h-[380px] grid-cols-1 place-items-center px-6 py-9 @sm:px-10" style={{ background: o.stage, color: o.text }}>
+  return <MotionConfig reducedMotion="user"><div className="@container" style={{ background: o.stage, color: o.text }}><div className="grid min-h-[380px] grid-cols-1 place-items-center px-6 py-9 @sm:px-10">
     <form noValidate className="w-full max-w-[340px] space-y-4" onSubmit={(e) => { e.preventDefault(); setTried(true); setDone(validEmail && password.length >= 8); }}>
       <FloatingField type="email" name="email" autoComplete="email" required label={o.emailLabel} hint={o.hint} value={email} onChange={(e) => { setEmail(e.target.value); setDone(false); }} disabled={o.disabled} accent={o.accent} surface={o.surface} ink={o.text} duration={o.duration} error={tried && !validEmail ? o.error : undefined} />
       <FloatingField type="password" name="password" autoComplete="current-password" required minLength={8} label={o.passwordLabel} value={password} onChange={(e) => { setPassword(e.target.value); setDone(false); }} disabled={o.disabled} accent={o.accent} surface={o.surface} ink={o.text} duration={o.duration} revealLabel={o.reveal} concealLabel={o.conceal} error={tried && password.length < 8 ? o.error : undefined} />
       <motion.button whileTap={{ scale: 0.98 }} type="submit" disabled={o.disabled} className="flex h-11 w-full items-center justify-center gap-2 rounded-xl text-[13px] font-medium text-[#111A31] disabled:opacity-40" style={{ background: o.accent }}>{done && <Check size={15} aria-hidden="true" />}{o.submitLabel}</motion.button>
       <p role="status" className="min-h-5 text-center text-[11px] leading-relaxed opacity-65">{done ? o.valid : ""}</p>
     </form>
-  </div></MotionConfig>;
+  </div></div></MotionConfig>;
 }

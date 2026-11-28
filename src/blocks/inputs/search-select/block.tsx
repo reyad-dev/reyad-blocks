@@ -65,7 +65,7 @@ export default function SearchSelectDemo(props: Partial<typeof defaults>) {
   const [value, setValue] = useState("");
   const items = useMemo(() => o.choices.split("\n").map((label) => label.trim()).filter(Boolean).map((label, i) => ({ value: String(i), label })), [o.choices]);
   useEffect(() => { if (value && !items.some((i) => i.value === value)) setValue(""); }, [items, value]);
-  return <MotionConfig reducedMotion="user"><div className="@container min-h-[420px] px-6 py-10 @sm:px-10" style={{ background: o.stage, color: o.text }}>
+  return <MotionConfig reducedMotion="user"><div className="@container" style={{ background: o.stage, color: o.text }}><div className="min-h-[420px] px-6 py-10 @sm:px-10">
     <div className="mx-auto w-full max-w-[340px] pt-2"><SearchSelect label={o.label} items={items} value={value} onValueChange={setValue} placeholder={o.placeholder} searchLabel={o.searchLabel} emptyLabel={o.empty} disabled={o.disabled} accent={o.accent} surface={o.surface} ink={o.text} duration={o.duration} /><p className="mt-4 text-[11px] leading-relaxed opacity-60" role="status">{value ? `${o.selectedLabel}: ${items.find((i) => i.value === value)?.label ?? ""}` : o.hint}</p></div>
-  </div></MotionConfig>;
+  </div></div></MotionConfig>;
 }

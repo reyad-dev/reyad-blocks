@@ -213,7 +213,8 @@ export default function SignatureButtonsDemo(props: Partial<typeof defaults>) {
   ];
   return (
     <MotionConfig reducedMotion="user">
-      <div className="@container px-5 py-10 @lg:px-10" style={{ background: o.stage, color: o.text }}>
+      <div className="@container" style={{ background: o.stage, color: o.text }}>
+        <div className="px-5 py-10 @lg:px-10">
         <div className="mx-auto grid max-w-4xl grid-cols-1 gap-px overflow-hidden rounded-3xl @lg:grid-cols-2 @3xl:grid-cols-3" style={{ background: `${o.text}12` }}>
           {cells.map((cell, i) => (
             <motion.div
@@ -228,6 +229,7 @@ export default function SignatureButtonsDemo(props: Partial<typeof defaults>) {
               <span className="absolute bottom-3 start-4 font-mono text-[10px] tracking-wide opacity-35">{cell.name}</span>
             </motion.div>
           ))}
+        </div>
         </div>
       </div>
     </MotionConfig>

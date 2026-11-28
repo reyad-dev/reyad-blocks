@@ -57,7 +57,7 @@ export default function ChoiceControls(props: Partial<typeof defaults>) {
   const o = { ...defaults, ...props };
   const [agreed, setAgreed] = useState(false);
   const [notifications, setNotifications] = useState(true);
-  return <MotionConfig reducedMotion="user"><div className="@container grid min-h-[380px] grid-cols-1 place-items-center px-6 py-10 @sm:px-10" style={{ background: o.stage, color: o.text }}>
+  return <MotionConfig reducedMotion="user"><div className="@container" style={{ background: o.stage, color: o.text }}><div className="grid min-h-[380px] grid-cols-1 place-items-center px-6 py-10 @sm:px-10">
     <div className="w-full max-w-[350px] space-y-7"><Checkbox label={o.checkboxLabel} hint={o.checkboxHint} checked={agreed} onChange={(e) => setAgreed(e.target.checked)} disabled={o.disabled} accent={o.accent} ink={o.text} duration={o.duration} /><div className="h-px" style={{ background: o.surface }} aria-hidden="true" /><Switch label={o.switchLabel} hint={o.switchHint} checked={notifications} onChange={(e) => setNotifications(e.target.checked)} disabled={o.disabled} accent={o.accent} ink={o.text} duration={o.duration} /><p className="text-[11px] opacity-60" role="status">{o.switchLabel}: {notifications ? o.onLabel : o.offLabel}</p></div>
-  </div></MotionConfig>;
+  </div></div></MotionConfig>;
 }

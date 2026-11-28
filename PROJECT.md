@@ -151,10 +151,19 @@ Local test of a subfolder build on Windows Git Bash needs `MSYS_NO_PATHCONV=1`, 
 | pricing/compare-table | section | gliding plan column, rolling prices, drawn checks, differences filter | React | ✅ |
 | cursor/morph-cursor | component | spring ring + comet trail, snap-to-target, label bubble, text caret | React | ✅ |
 | buttons/border-pulse | component | bottom stroke laser sweep, breathing glow pulse | React | ✅ |
-| hero/reelmark | section | curved video carousel, cylindrical card projection | React | ✅ |
+| hero/reelmark | section | curved video carousel (DOM-driven, pauses off-screen), cylindrical card projection; exports ReelmarkNav, ReelCarousel | React | ✅ |
 | features/scroll-expand | section | scroll-driven clip-path expand, media scale zoom | React | ✅ |
 
 ## 8. Status
+
+### Isolation + lazy loading pass (2026-11-28)
+
+- **Stage is a sealed box:** `isolate` + `contain: layout paint` on the preview frame, so a block's `fixed`/`sticky` layers and z-index stacks resolve against the preview, never the site header. Clicks on a block's `#…` links are cancelled at the frame (capture), so demo nav links never re-hash or scroll the host page.
+- **Lazy gallery:** `Stage lazy` mounts a block ~600px before it enters the viewport and unmounts it once it is ~1600px away (keeps the measured height, no layout jump). Used by the gallery and the page builder; the playground stays eager. Gallery islands hydrate with `client:visible={{ rootMargin: "400px" }}`. Measured: 1 block running on first load (was all visible ones forever), max 4 after scrolling the whole page.
+- **hero/reelmark rewrite:** split into `ReelmarkNav` (own top bar, new `showNav` toggle + `brand` option), `ReelCarousel` and the hero. Removed the global `<style>` (`@import` + `.font-handwriting/.font-headline` classes leaked into the site); fonts now load via React 19 hoisted `<link precedence>` and apply inline. Viewport breakpoints → container queries; hard-coded text colors now follow `text`. Carousel writes transforms to the DOM from one rAF loop (no React render per frame) and pauses loop + videos off-screen; videos `preload="none"`.
+- **features/scroll-expand:** viewport breakpoints → container queries; badge follows `accent`; visual option edits now redraw immediately instead of waiting for a scroll.
+- **Container-query bug in 6 blocks:** responsive classes sat on the `@container` element itself, which never matches its own query (signature-set, velocity-marquee, choice-controls, floating-field, search-select, scroll-expand). Moved to an inner element.
+- Verification: 37-block validation, Astro check 0 errors, static build. Headless Chrome: lazy mount counts, reelmark hash link leaves URL unchanged, no leaked `<style>`, site header still `sticky`, 420px no horizontal overflow, no console errors.
 
 ### Roadmap blocks II (2026-10-25)
 
@@ -256,6 +265,7 @@ The Dubai exhibition collection (6 blocks) and the spatial/architecture collecti
 - Custom domain for better SEO.
 
 ## 9. Decisions log
+- 2026-11-28: Previews are sealed (`contain: layout paint`, `isolate`, `#` links cancelled) and gallery blocks mount only near the viewport. Blocks must never inject global CSS (`<style>`, global class names); fonts load via a hoisted `<link precedence>` and apply inline.
 - 2026-10-25: List-like content (reviews, table rows, brand names) lives in one textarea with a simple line syntax (`a | b | c`, `# group`, `*highlight*`) so it is editable and translatable without new option types.
 - 2026-10-25: Blocks must be industry-neutral. Niche demos (exhibitions, architecture) were rebuilt as generic patterns; anything content-specific becomes an option (image URL, `name:price` lists, positions).
 - 2026-10-24: Prefer reusable named exports inside a demo block (e.g. six buttons in one `signature-set`) over one block per tiny variant. Dense decorative layers (blueprint, canvas) stay `aria-hidden`/`inert`, with real copy in one accessible layer.
@@ -278,6 +288,7 @@ The Dubai exhibition collection (6 blocks) and the spatial/architecture collecti
 - `robots.txt` under a GitHub Pages project path (`/blocks-code/robots.txt`) isn't read by crawlers. Submit the sitemap in Google Search Console, or use a custom domain.
 
 ## 11. Session log
+- **2026-11-28 · Isolation + lazy loading:** sealed Stage (contain + hash-link guard), lazy mount/unmount gallery, reelmark split + de-globalized, container-query fixes in 6 blocks.
 - **2026-10-25 · Roadmap blocks II:** cycling logo wall, marquee testimonial wall, compare-table pricing, morph cursor; new `logos`/`cursor` categories; README rows; CDP checks desktop + 420px.
 - **2026-10-25 · Generic rewrite:** replaced 9 niche blocks with generic equivalents, added FAQ/stats/footer, new categories, repointed the featured collection, verified EN/AR desktop/mobile.
 - **2026-10-24 · Motion signature additions:** 3 heroes (particle-bloom, xray-lens, orbit-carousel), hold-confirm, signature-set (6 buttons), holo-foil card, flip-rotator, morph-navbar; README rows; CDP browser verification EN/AR, desktop/mobile.

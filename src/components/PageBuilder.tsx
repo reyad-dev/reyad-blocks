@@ -155,7 +155,7 @@ export default function PageBuilder({ blocks, libraryHref, blockHref }: { blocks
           <AnimatePresence initial={false}>
             {list.map((r) => (
               <motion.div key={r.item.uid} layout initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}>
-                <Stage componentPath={r.block.componentPath} values={r.values} lang={studio.lang} />
+                <Stage lazy componentPath={r.block.componentPath} values={r.values} lang={studio.lang} />
               </motion.div>
             ))}
           </AnimatePresence>

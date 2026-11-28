@@ -37,12 +37,12 @@ export default function VelocityMarquee(props: Partial<Opts>) {
   const o = { ...defaults, ...props };
   return (
     <MotionConfig reducedMotion="user">
-      <section className="@container overflow-hidden py-20 @3xl:py-28" style={{ background: o.background, color: o.ink }}>
-        <div className="space-y-2 @3xl:space-y-4">
+      <section className="@container overflow-hidden" style={{ background: o.background, color: o.ink }}>
+        <div className="space-y-2 pt-20 @3xl:space-y-4 @3xl:pt-28">
           <Row o={o} text={o.rowOne} velocity={-o.speed} />
           <Row o={o} text={o.rowTwo} velocity={o.speed} outlined={o.outline} />
         </div>
-        <div className="mx-auto mt-14 flex max-w-5xl flex-col items-center gap-6 px-6 text-center @3xl:mt-20 @3xl:flex-row @3xl:justify-between @3xl:text-left">
+        <div className="mx-auto mt-14 flex max-w-5xl flex-col items-center gap-6 px-6 pb-20 text-center @3xl:mt-20 @3xl:flex-row @3xl:justify-between @3xl:pb-28 @3xl:text-start">
           <p className="max-w-md text-xl font-medium leading-snug @3xl:text-2xl">{o.ctaText}</p>
           <motion.a
             href="#"

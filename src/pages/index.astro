@@ -88,7 +88,7 @@ const itemList = {
       <div data-cat class="space-y-16">
         {signatureBlocks.map((b) => (
           <div data-block data-search={searchText(b)} data-tags={[b.category, ...b.meta.tags].join("|")}>
-            <BlockShowcase client:visible block={b} href={`${base}/blocks/${b.id}/`} />
+            <BlockShowcase client:visible={{ rootMargin: "400px" }} block={b} href={`${base}/blocks/${b.id}/`} />
           </div>
         ))}
       </div>
@@ -113,7 +113,7 @@ const itemList = {
                 <div class={g.kind === "component" ? "grid gap-14 lg:grid-cols-2" : "space-y-20"}>
                   {list.map((b) => (
                     <div data-block data-search={searchText(b)} data-tags={[b.category, ...b.meta.tags].join("|")}>
-                      <BlockShowcase client:visible block={b} href={`${base}/blocks/${b.id}/`} />
+                      <BlockShowcase client:visible={{ rootMargin: "400px" }} block={b} href={`${base}/blocks/${b.id}/`} />
                     </div>
                   ))}
                 </div>
