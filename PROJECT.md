@@ -52,11 +52,11 @@ defaults (block.json) → lang (i18n.ar) → brand tokens (option.token) → mot
 ```
 PROJECT.md · CLAUDE.md · README.md (EN, SEO) · README.ar.md (AR) · CONTRIBUTING.md · LICENSE (MIT, Reyad)
 .claude/skills/add-block/       procedure for adding blocks / variants
-.github/workflows/              deploy-github-pages.yml · deploy-cpanel.yml
+.github/workflows/              azure-static-web-apps.yml · deploy-cpanel.yml
 .github/ISSUE_TEMPLATE/         block-request.yml
 docs/screenshots/               README images
 astro.config.mjs                SITE_URL / BASE_PATH env, sitemap (excludes /builder, /og)
-public/                         favicon.svg · og.png (1200×630) · .htaccess
+public/                         favicon.svg · og.png (1200×630) · .htaccess · staticwebapp.config.json
 src/
   blocks/<category>/<slug>/     block.json · block.tsx · prompt.md · code/<stem>.<ext>
   lib/
@@ -99,7 +99,8 @@ scripts/ new-block.mjs · validate-blocks.mjs
 
 | Host | How |
 |---|---|
-| **GitHub Pages** (live) | The workflow runs on push to `main` and sets `BASE_PATH=/<repo>` and `SITE_URL`. Pages source is "GitHub Actions". |
+| **Azure Static Web Apps** | `.github/workflows/azure-static-web-apps.yml` builds with Node 24 + `SITE_URL` (`https://blocks.reyad.site`) and uploads `dist/` via `skip_app_build: true` using secret `AZURE_STATIC_WEB_APPS_API_TOKEN_VICTORIOUS_SKY_0E5087100`. `public/staticwebapp.config.json` configures `/_astro/*` immutable caching and `/404.html`. |
+| **GitHub Pages** | Removed `.github/workflows/deploy-github-pages.yml` in commit `15054fb` (recoverable from git history if needed). |
 | **Vercel** | Import the repo and set the `SITE_URL` env. |
 | **Cloudflare** | Pages preset Astro, or `npx wrangler deploy` (`wrangler.jsonc`). |
 | **cPanel** | Upload `dist/*`, or run the FTP workflow (secrets `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`, optional `FTP_DIR`). |
@@ -274,6 +275,7 @@ The Dubai exhibition collection (6 blocks) and the spatial/architecture collecti
 - Custom domain for better SEO.
 
 ## 9. Decisions log
+- 2026-11-29: Azure Static Web Apps deploys prebuilt `dist/` via `skip_app_build: true` so the Node 24 build (`npm run validate && astro check && astro build` with `SITE_URL`) runs directly on the GitHub Actions runner instead of Oryx. `public/staticwebapp.config.json` handles `/_astro/*` cache headers and `/404.html`.
 - 2026-11-29: The header carries a named category strip (labels in `CATEGORY_LABELS`, `Base.astro`). New categories need a friendly label there. Any CSS grid that can hold code or wide content gets an explicit `grid-cols-1` and `min-w-0` items. Decorative layers that overlap controls must be `pointer-events-none`.
 - 2026-11-28: Previews are sealed (`contain: layout paint`, `isolate`, `#` links cancelled) and gallery blocks mount only near the viewport. Blocks must never inject global CSS (`<style>`, global class names); fonts load via a hoisted `<link precedence>` and apply inline.
 - 2026-10-25: List-like content (reviews, table rows, brand names) lives in one textarea with a simple line syntax (`a | b | c`, `# group`, `*highlight*`) so it is editable and translatable without new option types.
@@ -298,6 +300,7 @@ The Dubai exhibition collection (6 blocks) and the spatial/architecture collecti
 - `robots.txt` under a GitHub Pages project path (`/blocks-code/robots.txt`) isn't read by crawlers. Submit the sitemap in Google Search Console, or use a custom domain.
 
 ## 11. Session log
+- **2026-11-29 · Azure Static Web Apps CI/CD:** added `.github/workflows/azure-static-web-apps.yml` (Node 24 build + `skip_app_build: true` upload) and `public/staticwebapp.config.json`, configured GitHub secret `AZURE_STATIC_WEB_APPS_API_TOKEN_VICTORIOUS_SKY_0E5087100` and repo variable `SITE_URL=https://blocks.reyad.site`.
 - **2026-11-29 · Mobile + header categories:** fixed orbit-carousel arrows (glow overlay), mobile prompt/code drawer blow-out, bento equalizer overflow; named category strip with scroll-spy in the header; tighter lazy-mount margins.
 - **2026-11-28 · Isolation + lazy loading:** sealed Stage (contain + hash-link guard), lazy mount/unmount gallery, reelmark split + de-globalized, container-query fixes in 6 blocks.
 - **2026-10-25 · Roadmap blocks II:** cycling logo wall, marquee testimonial wall, compare-table pricing, morph cursor; new `logos`/`cursor` categories; README rows; CDP checks desktop + 420px.
