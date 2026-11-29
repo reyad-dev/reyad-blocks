@@ -36,7 +36,7 @@ export default function BlockShowcase({ block, href }: { block: BlockData; href:
   );
 
   return (
-    <article>
+    <article className="min-w-0">
       <div className="overflow-hidden rounded-[28px] bg-plate shadow-[0_30px_80px_-40px_rgb(22_27_46/0.55)] ring-1 ring-ink/10">
         <Stage lazy componentPath={block.componentPath} values={values} lang={studio.lang} />
       </div>

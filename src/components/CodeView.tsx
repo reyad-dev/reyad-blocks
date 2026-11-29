@@ -32,10 +32,10 @@ export default function CodeView({ code, lang, filename, copyLabel = "Copy" }: P
   };
 
   return (
-    <div className="overflow-hidden rounded-2xl bg-plate text-white">
+    <div className="w-full min-w-0 max-w-full overflow-hidden rounded-2xl bg-plate text-white">
       <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-2.5">
         <span className="truncate font-mono text-xs text-white/50">{filename}</span>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
             onClick={download}
@@ -48,7 +48,7 @@ export default function CodeView({ code, lang, filename, copyLabel = "Copy" }: P
           <CopyButton text={code} label={copyLabel} dark />
         </div>
       </div>
-      <div className="code-view max-h-[560px] overflow-auto">
+      <div className={`code-view max-h-[min(560px,60dvh)] overflow-auto overscroll-contain ${lang === "markdown" ? "code-wrap" : ""}`}>
         {html ? (
           <div dangerouslySetInnerHTML={{ __html: html }} />
         ) : (

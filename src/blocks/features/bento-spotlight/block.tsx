@@ -36,7 +36,7 @@ export default function BentoSpotlight(props: Partial<Opts>) {
             <h2 className="text-3xl font-semibold tracking-tight text-white @3xl:text-5xl">{o.title}</h2>
             <p className="mt-4 text-base text-white/60 @3xl:text-lg">{o.intro}</p>
           </div>
-          <div className="grid gap-4 @2xl:grid-cols-2 @4xl:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 @2xl:grid-cols-2 @4xl:grid-cols-3">
             <Card o={o} className="@2xl:col-span-2" title={o.cardOneTitle} text={o.cardOneText}>
               <Orbit o={o} />
             </Card>
@@ -188,14 +188,14 @@ function StackCycle({ o }: { o: Opts }) {
 function Equalizer({ o }: { o: Opts }) {
   const bars = Array.from({ length: 28 }, (_, i) => i);
   return (
-    <div aria-hidden className="flex h-28 w-full max-w-md items-end justify-center gap-1.5">
+    <div aria-hidden className="flex h-28 w-full max-w-md items-end justify-center gap-1 @md:gap-1.5">
       {bars.map((i) => {
         const seed = Math.sin(i * 12.9898) * 43758.5453;
         const r = seed - Math.floor(seed);
         return (
           <motion.span
             key={i}
-            className="w-2 origin-bottom rounded-full"
+            className="min-w-0 max-w-2 flex-1 origin-bottom rounded-full"
             style={{ height: "100%", background: `linear-gradient(to top, ${o.accent}, ${o.accent2})` }}
             animate={{ scaleY: [0.15 + r * 0.2, 0.5 + r * 0.5, 0.2, 0.8 * r + 0.2, 0.15 + r * 0.2] }}
             transition={{ duration: 1.6 + r * 1.4, repeat: Infinity, ease: "easeInOut" }}

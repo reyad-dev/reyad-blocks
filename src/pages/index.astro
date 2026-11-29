@@ -77,7 +77,7 @@ const itemList = {
       No block matches that search yet. Clear the search or pick another tag.
     </p>
 
-    <section id="signature" data-group class="scroll-mt-20 border-t border-line pb-16 pt-10">
+    <section id="signature" data-group class="scroll-mt-28 border-t border-line pb-16 pt-10">
       <div class="mb-10 grid gap-5 lg:grid-cols-[1fr_24rem] lg:items-end">
         <div>
           <div class="mb-4 flex items-center gap-3 text-sm text-ink-soft"><span class="size-2 rounded-full bg-cobalt" aria-hidden="true"></span>New in the studio</div>
@@ -87,7 +87,7 @@ const itemList = {
       </div>
       <div data-cat class="space-y-16">
         {signatureBlocks.map((b) => (
-          <div data-block data-search={searchText(b)} data-tags={[b.category, ...b.meta.tags].join("|")}>
+          <div class="min-w-0" data-block data-search={searchText(b)} data-tags={[b.category, ...b.meta.tags].join("|")}>
             <BlockShowcase client:visible={{ rootMargin: "400px" }} block={b} href={`${base}/blocks/${b.id}/`} />
           </div>
         ))}
@@ -100,19 +100,19 @@ const itemList = {
         const cats = byCategory(g.kind);
         if (!cats.length) return null;
         return (
-          <section id={g.id} data-group class="scroll-mt-20 border-t border-line pb-8 pt-12">
+          <section id={g.id} data-group class="scroll-mt-28 border-t border-line pb-8 pt-12">
             <div class="mb-12 flex flex-wrap items-baseline justify-between gap-4">
               <h2 class="font-display text-3xl font-semibold tracking-tight sm:text-4xl">{g.title}</h2>
               <p class="max-w-md text-ink-soft">{g.intro}</p>
             </div>
             {cats.map(([cat, list]) => (
-              <div id={`cat-${cat}`} data-cat class="mb-20 scroll-mt-24">
+              <div id={`cat-${cat}`} data-cat class="mb-20 scroll-mt-32">
                 <h3 class="mb-6 text-sm font-medium text-ink-soft">
                   {label(cat)} <span class="text-ink-soft/60">{list.length}</span>
                 </h3>
-                <div class={g.kind === "component" ? "grid gap-14 lg:grid-cols-2" : "space-y-20"}>
+                <div class={g.kind === "component" ? "grid grid-cols-1 gap-14 lg:grid-cols-2" : "space-y-20"}>
                   {list.map((b) => (
-                    <div data-block data-search={searchText(b)} data-tags={[b.category, ...b.meta.tags].join("|")}>
+                    <div class="min-w-0" data-block data-search={searchText(b)} data-tags={[b.category, ...b.meta.tags].join("|")}>
                       <BlockShowcase client:visible={{ rootMargin: "400px" }} block={b} href={`${base}/blocks/${b.id}/`} />
                     </div>
                   ))}

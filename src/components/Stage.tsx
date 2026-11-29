@@ -19,8 +19,8 @@ interface Props {
 }
 
 /** Distance from the viewport at which a lazy block mounts / unmounts. */
-const MOUNT_MARGIN = "600px 0px";
-const UNMOUNT_MARGIN = "1600px 0px";
+const MOUNT_MARGIN = "500px 0px";
+const UNMOUNT_MARGIN = "1000px 0px";
 
 export default function Stage({ componentPath, values, width = "100%", replayKey = 0, lang = "en", lazy = false }: Props) {
   const frame = useRef<HTMLDivElement>(null);

@@ -73,3 +73,16 @@
   background: white;
   border: 2px solid var(--color-cobalt);
 }
+
+/* Prompts are prose: wrap them instead of scrolling sideways. */
+.code-wrap pre {
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 640px) {
+  .code-view pre {
+    padding: 1rem;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+}

@@ -221,7 +221,7 @@ function Ring({ items, o, onFacing }: { items: string[]; o: Opts; onFacing: (i: 
         style={{ perspective: 1100, height: Math.round(460 * Math.max(scale, 0.62)) }}
       >
         <div
-          className="absolute left-1/2 top-[86%] h-24 w-[70%] -translate-x-1/2 rounded-[50%] blur-2xl"
+          className="pointer-events-none absolute left-1/2 top-[86%] h-24 w-[70%] -translate-x-1/2 rounded-[50%] blur-2xl"
           style={{ background: `radial-gradient(closest-side, ${o.secondary}55, transparent)` }}
         />
         <motion.div
@@ -238,7 +238,7 @@ function Ring({ items, o, onFacing }: { items: string[]; o: Opts; onFacing: (i: 
           </motion.div>
         </motion.div>
       </div>
-      <div className="mt-1 flex items-center justify-center gap-2">
+      <div className="relative z-10 mt-1 flex items-center justify-center gap-2">
         {([-1, 1] as const).map((dir) => (
           <button
             key={dir}

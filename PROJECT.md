@@ -156,6 +156,15 @@ Local test of a subfolder build on Windows Git Bash needs `MSYS_NO_PATHCONV=1`, 
 
 ## 8. Status
 
+### Mobile + header category pass (2026-11-29)
+
+- **hero/orbit-carousel arrows fixed:** the blurred floor glow (`top-[86%] h-24`) hung below the stage and sat on top of the Prev/Next buttons, so real clicks hit the glow. Glow is now `pointer-events-none`; the button row is `relative z-10`.
+- **Prompt/Code drawer on mobile:** the component gallery grid had no explicit column, so the `auto` track grew to the longest code line (article measured 2848px on a phone). Grids are `grid-cols-1` + `min-w-0` items (gallery, page builder). CodeView height is `min(560px, 60dvh)`, prompts (markdown) wrap instead of scrolling sideways, smaller padding/font under 640px.
+- **Header category strip:** second header row lists every category by name (Hero sections, Logo clouds, Features… | Buttons, Text effects, Cards…) with counts, grouped under Sections / Components; horizontally scrollable on phones; scroll-spy highlights the category in view and centers its chip. Anchor `scroll-mt` and sticky sidebars moved down for the taller header.
+- **features/bento-spotlight:** 28 equalizer bars forced a 386px minimum width; bars now flex/shrink and the grid is `grid-cols-1`.
+- **Lazy loading:** mount margin 500px, unmount 1000px (was 600/1600). Measured on a phone-width window: 1 block mounted on load, 2–3 at rest anywhere on the page.
+- Verification: all 37 blocks scanned at 454px and 360px preview width with no text escaping the frame; no page-level horizontal scroll; real mouse click on the orbit arrows moves the ring; no console errors; `npm run build` passes.
+
 ### Isolation + lazy loading pass (2026-11-28)
 
 - **Stage is a sealed box:** `isolate` + `contain: layout paint` on the preview frame, so a block's `fixed`/`sticky` layers and z-index stacks resolve against the preview, never the site header. Clicks on a block's `#…` links are cancelled at the frame (capture), so demo nav links never re-hash or scroll the host page.
@@ -265,6 +274,7 @@ The Dubai exhibition collection (6 blocks) and the spatial/architecture collecti
 - Custom domain for better SEO.
 
 ## 9. Decisions log
+- 2026-11-29: The header carries a named category strip (labels in `CATEGORY_LABELS`, `Base.astro`). New categories need a friendly label there. Any CSS grid that can hold code or wide content gets an explicit `grid-cols-1` and `min-w-0` items. Decorative layers that overlap controls must be `pointer-events-none`.
 - 2026-11-28: Previews are sealed (`contain: layout paint`, `isolate`, `#` links cancelled) and gallery blocks mount only near the viewport. Blocks must never inject global CSS (`<style>`, global class names); fonts load via a hoisted `<link precedence>` and apply inline.
 - 2026-10-25: List-like content (reviews, table rows, brand names) lives in one textarea with a simple line syntax (`a | b | c`, `# group`, `*highlight*`) so it is editable and translatable without new option types.
 - 2026-10-25: Blocks must be industry-neutral. Niche demos (exhibitions, architecture) were rebuilt as generic patterns; anything content-specific becomes an option (image URL, `name:price` lists, positions).
@@ -288,6 +298,7 @@ The Dubai exhibition collection (6 blocks) and the spatial/architecture collecti
 - `robots.txt` under a GitHub Pages project path (`/blocks-code/robots.txt`) isn't read by crawlers. Submit the sitemap in Google Search Console, or use a custom domain.
 
 ## 11. Session log
+- **2026-11-29 · Mobile + header categories:** fixed orbit-carousel arrows (glow overlay), mobile prompt/code drawer blow-out, bento equalizer overflow; named category strip with scroll-spy in the header; tighter lazy-mount margins.
 - **2026-11-28 · Isolation + lazy loading:** sealed Stage (contain + hash-link guard), lazy mount/unmount gallery, reelmark split + de-globalized, container-query fixes in 6 blocks.
 - **2026-10-25 · Roadmap blocks II:** cycling logo wall, marquee testimonial wall, compare-table pricing, morph cursor; new `logos`/`cursor` categories; README rows; CDP checks desktop + 420px.
 - **2026-10-25 · Generic rewrite:** replaced 9 niche blocks with generic equivalents, added FAQ/stats/footer, new categories, repointed the featured collection, verified EN/AR desktop/mobile.

@@ -146,7 +146,7 @@ export default function Playground({ block }: { block: BlockData }) {
         </section>
       </div>
 
-      <aside className="lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:self-start lg:overflow-y-auto">
+      <aside className="lg:sticky lg:top-32 lg:max-h-[calc(100dvh-9rem)] lg:self-start lg:overflow-y-auto">
         <div className="rounded-3xl border border-line bg-white/70 p-6 backdrop-blur">
           <p className="mb-6 text-sm text-ink-soft">
             Changes apply to the preview, the prompt and the code at once.

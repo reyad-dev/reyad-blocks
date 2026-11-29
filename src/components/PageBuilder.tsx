@@ -127,8 +127,8 @@ export default function PageBuilder({ blocks, libraryHref, blockHref }: { blocks
   }
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[300px_minmax(0,1fr)]">
-      <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
+    <div className="grid grid-cols-1 gap-8 lg:grid-cols-[300px_minmax(0,1fr)]">
+      <aside className="min-w-0 space-y-4 lg:sticky lg:top-32 lg:self-start">
         <div className="rounded-3xl border border-line bg-white/70 p-4">
           <div className="mb-3 flex items-center justify-between px-2">
             <p className="text-sm font-medium">{list.length} sections</p>

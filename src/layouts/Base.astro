@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import StudioDock from "../components/StudioDock";
 import { SITE } from "../lib/site";
+import { blocks } from "../lib/registry";
 
 interface Props {
   title?: string;
@@ -15,6 +16,19 @@ const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name}: ${SITE.tag
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(`${base}/og.png`, Astro.site).href;
+
+// Header category strip: every category by name, grouped by kind, in gallery order.
+const CATEGORY_LABELS: Record<string, string> = {
+  hero: "Hero sections", logos: "Logo clouds", features: "Features", stats: "Stats", pricing: "Pricing",
+  testimonials: "Testimonials", faq: "FAQ", cta: "Call to action", footer: "Footers", buttons: "Buttons",
+  text: "Text effects", cards: "Cards", cursor: "Cursors", inputs: "Inputs", forms: "Form controls", navigation: "Navbars",
+};
+const catLabel = (c: string) => CATEGORY_LABELS[c] ?? c.charAt(0).toUpperCase() + c.slice(1);
+const navGroups = (["section", "component"] as const).map((kind) => {
+  const counts = new Map<string, number>();
+  for (const b of blocks.filter((b) => b.meta.kind === kind)) counts.set(b.category, (counts.get(b.category) ?? 0) + 1);
+  return { title: kind === "section" ? "Sections" : "Components", anchor: kind === "section" ? "sections" : "components", cats: [...counts] };
+});
 
 const siteSchema = {
   "@context": "https://schema.org",
@@ -75,11 +89,34 @@ const siteSchema = {
           <span class="font-display text-[15px] font-semibold tracking-tight">{SITE.name}</span>
         </a>
         <div class="flex items-center gap-1 text-sm text-ink-soft">
-          <a href={`${base}/#sections`} class="hidden rounded-full px-3 py-1.5 hover:bg-paper-2 hover:text-ink sm:inline">Sections</a>
-          <a href={`${base}/#components`} class="hidden rounded-full px-3 py-1.5 hover:bg-paper-2 hover:text-ink sm:inline">Components</a>
           <a href={`${base}/builder/`} class="rounded-full px-3 py-1.5 hover:bg-paper-2 hover:text-ink">Page builder</a>
           <a href={SITE.repo} class="rounded-full px-3 py-1.5 hover:bg-paper-2 hover:text-ink" rel="noopener">GitHub</a>
         </div>
+      </nav>
+      <nav aria-label="Categories" class="mx-auto max-w-[1400px]">
+        <ul data-cat-strip class="flex items-center gap-1.5 overflow-x-auto px-4 pb-2.5 [scrollbar-width:none] sm:px-8 [&::-webkit-scrollbar]:hidden">
+          {
+            navGroups.map((g, gi) => (
+              <Fragment>
+                <li class:list={["shrink-0 pe-1", gi > 0 && "ms-2 border-s border-line ps-3"]}>
+                  <a href={`${base}/#${g.anchor}`} class="font-display text-[11px] font-semibold uppercase tracking-[0.14em] text-ink hover:text-cobalt">{g.title}</a>
+                </li>
+                {g.cats.map(([cat, n]) => (
+                  <li class="shrink-0">
+                    <a
+                      href={`${base}/#cat-${cat}`}
+                      data-cat-link={cat}
+                      class="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full border border-line/80 bg-white/50 px-3 text-[13px] text-ink-soft transition-colors hover:border-ink hover:text-ink aria-[current=true]:border-ink aria-[current=true]:bg-ink aria-[current=true]:text-white"
+                    >
+                      {catLabel(cat)}
+                      <span class="text-[11px] opacity-60">{n}</span>
+                    </a>
+                  </li>
+                ))}
+              </Fragment>
+            ))
+          }
+        </ul>
       </nav>
     </header>
     <div id="main">
@@ -92,6 +129,36 @@ const siteSchema = {
         <a href={SITE.repo} class="hover:text-ink" rel="noopener">Open source on GitHub</a>
       </p>
     </footer>
+    <script>
+      // Highlight the category in view and keep its chip visible inside the strip.
+      const strip = document.querySelector<HTMLElement>("[data-cat-strip]");
+      const links = new Map([...document.querySelectorAll<HTMLAnchorElement>("[data-cat-link]")].map((a) => [a.dataset.catLink!, a]));
+      const targets = [...links.keys()].map((c) => document.getElementById(`cat-${c}`)).filter((t): t is HTMLElement => !!t);
+      if (strip && targets.length && "IntersectionObserver" in window) {
+        let current = "";
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              const cat = e.target.id.slice(4);
+              if (!e.isIntersecting && cat === current) {
+                // Left the active category with no other one in view (e.g. back at the top).
+                links.get(current)?.removeAttribute("aria-current");
+                current = "";
+                if (scrollY < 200) strip.scrollTo({ left: 0, behavior: "smooth" });
+              }
+              if (!e.isIntersecting || cat === current) continue;
+              links.get(current)?.removeAttribute("aria-current");
+              current = cat;
+              const a = links.get(cat)!;
+              a.setAttribute("aria-current", "true");
+              strip.scrollTo({ left: a.offsetLeft - strip.clientWidth / 2 + a.offsetWidth / 2, behavior: "smooth" });
+            }
+          },
+          { rootMargin: "-40% 0px -55% 0px" },
+        );
+        targets.forEach((t) => io.observe(t));
+      }
+    </script>
     <StudioDock client:idle builderHref={`${base}/builder/`} />
   </body>
 </html>
