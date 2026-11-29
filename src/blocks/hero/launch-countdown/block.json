@@ -8,17 +8,17 @@
   "status": "stable",
   "added": "2026-10-25",
   "options": {
-    "eyebrow":          { "type": "text", "label": "Eyebrow", "group": "Content", "default": "Launching soon" },
-    "headline":         { "type": "text", "label": "Headline", "group": "Content", "default": "Something big is almost here." },
-    "subheadline":      { "type": "textarea", "label": "Subheadline", "group": "Content", "default": "Join the waitlist and be the first to know when the doors open." },
+    "eyebrow":          { "type": "text", "label": "Eyebrow", "group": "Content", "default": "Reyad weekend guide" },
+    "headline":         { "type": "text", "label": "Headline", "group": "Content", "default": "A new Reyad weekend guide is on the way" },
+    "subheadline":      { "type": "textarea", "label": "Subheadline", "group": "Content", "default": "Get notified when the guide to walks, museums, and coffee stops is ready." },
     "targetDate":       { "type": "text", "label": "Target date (ISO)", "group": "Content", "default": "", "hint": "e.g. 2027-03-01T10:00:00+02:00. Empty = rolling 12-day demo." },
     "daysLabel":        { "type": "text", "label": "Days label", "group": "Content", "default": "Days" },
     "hoursLabel":       { "type": "text", "label": "Hours label", "group": "Content", "default": "Hours" },
     "minutesLabel":     { "type": "text", "label": "Minutes label", "group": "Content", "default": "Minutes" },
     "secondsLabel":     { "type": "text", "label": "Seconds label", "group": "Content", "default": "Seconds" },
-    "emailPlaceholder": { "type": "text", "label": "Email placeholder", "group": "Content", "default": "you@company.com" },
+    "emailPlaceholder": { "type": "text", "label": "Email placeholder", "group": "Content", "default": "you@example.com" },
     "ctaLabel":         { "type": "text", "label": "Button label", "group": "Content", "default": "Notify me" },
-    "successText":      { "type": "text", "label": "Success message", "group": "Content", "default": "You're on the list. See you at launch." },
+    "successText":      { "type": "text", "label": "Success message", "group": "Content", "default": "You’re on the guide’s launch list." },
     "background":       { "type": "color", "label": "Background", "group": "Colors", "default": "#0B0B0F", "token": "background" },
     "text":             { "type": "color", "label": "Text", "group": "Colors", "default": "#F7F7F2", "token": "text" },
     "accent":           { "type": "color", "label": "Accent", "group": "Colors", "default": "#FF5C35", "token": "primary" },
@@ -27,16 +27,16 @@
   },
   "i18n": {
     "ar": {
-      "eyebrow": "قريبًا جدًا",
-      "headline": "حاجة كبيرة على وصول.",
-      "subheadline": "سجّل في قايمة الانتظار وكن أول واحد يعرف أول ما نفتح.",
+      "eyebrow": "دليل عطلة نهاية الأسبوع في الرياض",
+      "headline": "دليل جديد لعطلة نهاية الأسبوع في الرياض قريبًا",
+      "subheadline": "اعرف متى يصدر دليل جولات المشي والمتاحف ومحطات القهوة.",
       "daysLabel": "يوم",
       "hoursLabel": "ساعة",
       "minutesLabel": "دقيقة",
       "secondsLabel": "ثانية",
-      "emailPlaceholder": "بريدك الإلكتروني",
-      "ctaLabel": "بلّغني",
-      "successText": "اتسجلت خلاص. نشوفك يوم الإطلاق."
+      "emailPlaceholder": "you@example.com",
+      "ctaLabel": "نبّهني عند الإصدار",
+      "successText": "تم تسجيلك في قائمة الإشعار بإصدار الدليل."
     }
   }
 }

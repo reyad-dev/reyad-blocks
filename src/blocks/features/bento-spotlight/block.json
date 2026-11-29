@@ -8,16 +8,16 @@
   "status": "stable",
   "added": "2026-10-21",
   "options": {
-    "title":          { "type": "text", "label": "Title", "group": "Content", "default": "Everything moves with intent" },
-    "intro":          { "type": "textarea", "label": "Intro", "group": "Content", "default": "Four reasons the work feels finished the moment you paste it in." },
-    "cardOneTitle":   { "type": "text", "label": "Card 1 title", "group": "Cards", "default": "Live preview" },
-    "cardOneText":    { "type": "text", "label": "Card 1 text", "group": "Cards", "default": "Every tweak renders instantly, at any screen width." },
-    "cardTwoTitle":   { "type": "text", "label": "Card 2 title", "group": "Cards", "default": "Prompt-ready" },
-    "cardTwoText":    { "type": "text", "label": "Card 2 text", "group": "Cards", "default": "Specs your AI agent can follow line by line." },
-    "cardThreeTitle": { "type": "text", "label": "Card 3 title", "group": "Cards", "default": "Any stack" },
-    "cardThreeText":  { "type": "text", "label": "Card 3 text", "group": "Cards", "default": "React today. Vue, Svelte or Flutter next." },
-    "cardFourTitle":  { "type": "text", "label": "Card 4 title", "group": "Cards", "default": "Motion presets" },
-    "cardFourText":   { "type": "text", "label": "Card 4 text", "group": "Cards", "default": "Springs and easings tuned so nothing feels robotic." },
+    "title":          { "type": "text", "label": "Title", "group": "Content", "default": "Four ways to explore Reyad" },
+    "intro":          { "type": "textarea", "label": "Intro", "group": "Content", "default": "Start with the part of the city you’re most curious about." },
+    "cardOneTitle":   { "type": "text", "label": "Card 1 title", "group": "Cards", "default": "Old Reyad" },
+    "cardOneText":    { "type": "text", "label": "Card 1 text", "group": "Cards", "default": "Walk between Al Masmak Palace and Souq Al Zal." },
+    "cardTwoTitle":   { "type": "text", "label": "Card 2 title", "group": "Cards", "default": "Art and culture" },
+    "cardTwoText":    { "type": "text", "label": "Card 2 text", "group": "Cards", "default": "Make time for museums, galleries, and traditional architecture." },
+    "cardThreeTitle": { "type": "text", "label": "Card 3 title", "group": "Cards", "default": "Coffee stops" },
+    "cardThreeText":  { "type": "text", "label": "Card 3 text", "group": "Cards", "default": "Pause for Saudi coffee and dates between visits." },
+    "cardFourTitle":  { "type": "text", "label": "Card 4 title", "group": "Cards", "default": "Skyline views" },
+    "cardFourText":   { "type": "text", "label": "Card 4 text", "group": "Cards", "default": "Take in the city’s towers after sunset." },
     "background":     { "type": "color", "label": "Background", "group": "Colors", "default": "#05060F", "token": "background" },
     "surface":        { "type": "color", "label": "Card surface", "group": "Colors", "default": "#0E1124", "token": "surface" },
     "accent":         { "type": "color", "label": "Accent", "group": "Colors", "default": "#7C6CFF", "token": "primary" },
@@ -29,16 +29,16 @@
   },
   "i18n": {
     "ar": {
-      "title": "كل حركة لها هدف",
-      "intro": "أربعة أسباب تخلّي الشغل يبان خلصان من أول ما تلصقه.",
-      "cardOneTitle": "معاينة لايف",
-      "cardOneText": "كل تعديل يظهر فورًا وعلى أي مقاس شاشة.",
-      "cardTwoTitle": "جاهز للبرومت",
-      "cardTwoText": "وصف دقيق يمشي عليه مساعدك سطر بسطر.",
-      "cardThreeTitle": "أي تقنية",
-      "cardThreeText": "React النهارده، و Vue أو Svelte أو Flutter بكرة.",
-      "cardFourTitle": "حركات مضبوطة",
-      "cardFourText": "Springs و easings متظبطة عشان مفيش حاجة تبان آلية."
+      "title": "أربع طرق لاستكشاف الرياض",
+      "intro": "ابدأ بالجانب الذي يثير فضولك في المدينة.",
+      "cardOneTitle": "الرياض القديمة",
+      "cardOneText": "تمشَّ بين قصر المصمك وسوق الزل.",
+      "cardTwoTitle": "الفن والثقافة",
+      "cardTwoText": "خصص وقتًا للمتاحف والمعارض والعمارة التقليدية.",
+      "cardThreeTitle": "محطات القهوة",
+      "cardThreeText": "خذ استراحة مع القهوة السعودية والتمر بين الزيارات.",
+      "cardFourTitle": "إطلالات على أفق الرياض",
+      "cardFourText": "استمتع بمنظر أبراج الرياض بعد الغروب."
     }
   }
 }

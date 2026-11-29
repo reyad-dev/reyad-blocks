@@ -8,10 +8,10 @@
   "status": "stable",
   "added": "2026-10-24",
   "options": {
-    "label":           { "type": "text", "label": "Label", "group": "Content", "default": "Hold to delete" },
-    "doneLabel":       { "type": "text", "label": "Done label", "group": "Content", "default": "Deleted" },
-    "secondLabel":     { "type": "text", "label": "Second label", "group": "Content", "default": "Hold to publish" },
-    "secondDoneLabel": { "type": "text", "label": "Second done label", "group": "Content", "default": "Published" },
+    "label":           { "type": "text", "label": "Label", "group": "Content", "default": "Hold to remove a stop" },
+    "doneLabel":       { "type": "text", "label": "Done label", "group": "Content", "default": "Stop removed" },
+    "secondLabel":     { "type": "text", "label": "Second label", "group": "Content", "default": "Hold to save the route" },
+    "secondDoneLabel": { "type": "text", "label": "Second done label", "group": "Content", "default": "Route saved" },
     "hint":            { "type": "text", "label": "Hint", "group": "Content", "default": "Press and hold to confirm" },
     "stage":           { "type": "color", "label": "Stage", "group": "Colors", "default": "#0C0D12", "token": "background" },
     "surface":         { "type": "color", "label": "Button surface", "group": "Colors", "default": "#1A1C25", "token": "surface" },
@@ -24,11 +24,11 @@
   },
   "i18n": {
     "ar": {
-      "label": "اضغط مطوّلًا للحذف",
-      "doneLabel": "اتحذف",
-      "secondLabel": "اضغط مطوّلًا للنشر",
-      "secondDoneLabel": "اتنشر",
-      "hint": "اضغط واستمر عشان تأكد"
+      "label": "اضغط مطوّلًا لإزالة المحطة",
+      "doneLabel": "تمت إزالة المحطة",
+      "secondLabel": "اضغط مطوّلًا لحفظ المسار",
+      "secondDoneLabel": "تم حفظ المسار",
+      "hint": "اضغط مطوّلًا للتأكيد"
     }
   }
 }

@@ -51,31 +51,31 @@
       "type": "text",
       "label": "Label",
       "group": "Content",
-      "default": "Country"
+      "default": "Reyad neighborhood"
     },
     "placeholder": {
       "type": "text",
       "label": "Placeholder",
       "group": "Content",
-      "default": "Choose a country"
+      "default": "Choose a neighborhood"
     },
     "searchLabel": {
       "type": "text",
       "label": "Search Label",
       "group": "Content",
-      "default": "Search countries"
+      "default": "Search neighborhoods"
     },
     "empty": {
       "type": "text",
       "label": "Empty",
       "group": "Content",
-      "default": "No countries found."
+      "default": "No neighborhoods found."
     },
     "choices": {
       "type": "textarea",
       "label": "Choices",
       "group": "Content",
-      "default": "Egypt\nSaudi Arabia\nUnited Arab Emirates\nUnited Kingdom\nUnited States"
+      "default": "Al Olaya\nAl Malaz\nAl Murabba\nAl Batha\nAl Sulaymaniyah"
     },
     "hint": {
       "type": "text",
@@ -109,11 +109,11 @@
   },
   "i18n": {
     "ar": {
-      "label": "الدولة",
-      "placeholder": "اختار الدولة",
-      "searchLabel": "ابحث عن دولة",
-      "empty": "مفيش دول بالاسم ده.",
-      "choices": "مصر\nالسعودية\nالإمارات العربية المتحدة\nالمملكة المتحدة\nالولايات المتحدة",
+      "label": "حي في الرياض",
+      "placeholder": "اختر حيًّا",
+      "searchLabel": "ابحث عن حي",
+      "empty": "لم نجد أحياء مطابقة.",
+      "choices": "العليا\nالملز\nالمربع\nالبطحاء\nالسليمانية",
       "hint": "ابحث أو استخدم الأسهم للاختيار.",
       "selectedLabel": "تم اختيار"
     }

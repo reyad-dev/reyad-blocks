@@ -3,9 +3,12 @@ import { AnimatePresence, motion, MotionConfig } from "framer-motion";
 
 // @options-start
 const defaults = {
-  title: "Pick a plan, change it anytime",
-  ctaLabel: "Get started",
-  currency: "$",
+  title: "Reyad Guide passes",
+  ctaLabel: "Choose a pass",
+  currency: "SAR ",
+  starterCopy: "City Guide | For a first look at Reyad. | Neighborhood guide, Three saved places, One walking route",
+  proCopy: "Weekend | For regular days out. | Unlimited saved places, Printable routes, Weekend suggestions",
+  scaleCopy: "Group | For planning with friends. | Everything in Weekend, Shared itineraries, Group route planning",
   starterPrice: 12,
   proPrice: 39,
   scalePrice: 129,
@@ -28,9 +31,9 @@ export default function RollingPricing(props: Partial<Opts>) {
   const [billing, setBilling] = useState<Billing>("monthly");
 
   const plans = [
-    { name: "Starter", price: o.starterPrice, blurb: "For side projects and first launches.", features: ["3 projects", "Core blocks", "Community support"] },
-    { name: "Pro", price: o.proPrice, blurb: "For freelancers shipping every week.", features: ["Unlimited projects", "All blocks and prompts", "Figma source", "Priority support"] },
-    { name: "Scale", price: o.scalePrice, blurb: "For teams with a design system to feed.", features: ["Everything in Pro", "Team seats", "Custom block requests", "Private registry"] },
+    { id: "Starter", price: o.starterPrice, copy: o.starterCopy },
+    { id: "Pro", price: o.proPrice, copy: o.proCopy },
+    { id: "Scale", price: o.scalePrice, copy: o.scaleCopy },
   ];
   const priceOf = (p: number) => (billing === "yearly" ? Math.round(p * (1 - o.yearlyDiscount / 100)) : p);
 
@@ -45,18 +48,19 @@ export default function RollingPricing(props: Partial<Opts>) {
 
           <div className="mt-14 grid items-stretch gap-5 @3xl:grid-cols-3">
             {plans.map((p, i) => {
-              const featured = p.name === o.featured;
+              const [name, blurb, features = ""] = p.copy.split("|").map((part) => part.trim());
+              const featured = p.id === o.featured;
               const body = (
                 <div className="flex h-full flex-col p-7" style={{ background: o.surface, borderRadius: Math.max(o.radius - 1.5, 0) }}>
                   <div className="flex items-center justify-between">
-                    <h3 className="text-lg font-medium text-white">{p.name}</h3>
+                    <h3 className="text-lg font-medium text-white">{name || p.id}</h3>
                     {featured && (
                       <span className="rounded-full px-2.5 py-1 text-xs font-medium text-black" style={{ background: `linear-gradient(90deg, ${o.accent}, ${o.accent2})` }}>
                         Most popular
                       </span>
                     )}
                   </div>
-                  <p className="mt-2 text-sm text-white/55">{p.blurb}</p>
+                  <p className="mt-2 text-sm text-white/55">{blurb}</p>
                   <div className="mt-8 flex items-end gap-1.5 text-white">
                     <span className="pb-1.5 text-2xl font-medium text-white/70">{o.currency.trim()}</span>
                     <RollingNumber value={priceOf(p.price)} className="text-6xl font-semibold tracking-tight" />
@@ -64,7 +68,7 @@ export default function RollingPricing(props: Partial<Opts>) {
                   </div>
                   <p className="mt-1 h-5 text-xs text-white/40">{billing === "yearly" ? "Billed yearly" : "Billed monthly"}</p>
                   <ul className="mt-7 flex-1 space-y-3">
-                    {p.features.map((f, fi) => (
+                    {features.split(",").map((feature) => feature.trim()).filter(Boolean).map((f, fi) => (
                       <motion.li
                         key={f}
                         initial={{ opacity: 0, x: -10 }}
@@ -95,7 +99,7 @@ export default function RollingPricing(props: Partial<Opts>) {
 
               return (
                 <motion.div
-                  key={p.name}
+                  key={p.id}
                   layout
                   initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}

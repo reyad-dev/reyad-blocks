@@ -8,13 +8,13 @@
   "status": "stable",
   "added": "2026-10-25",
   "options": {
-    "eyebrow":     { "type": "text", "label": "Eyebrow", "group": "Content", "default": "Wall of love" },
-    "headline":    { "type": "text", "label": "Headline", "group": "Content", "default": "Loved by the people who use it every day." },
+    "eyebrow":     { "type": "text", "label": "Eyebrow", "group": "Content", "default": "Sample visitor notes" },
+    "headline":    { "type": "text", "label": "Headline", "group": "Content", "default": "What people remember about Reyad" },
     "rating":      { "type": "text", "label": "Rating", "group": "Content", "default": "4.9" },
-    "ratingText":  { "type": "text", "label": "Rating caption", "group": "Content", "default": "average from 2,300+ reviews" },
+    "ratingText":  { "type": "text", "label": "Rating caption", "group": "Content", "default": "sample visitor rating" },
     "pauseLabel":  { "type": "text", "label": "Pause button", "group": "Content", "default": "Pause" },
     "playLabel":   { "type": "text", "label": "Play button", "group": "Content", "default": "Play" },
-    "quotes":      { "type": "textarea", "label": "Reviews (Name | Role | Quote, one per line)", "group": "Cards", "hint": "Wrap the key phrase in *asterisks* to highlight it.", "default": "Maya Chen | Head of Product, Lumen | We replaced three tools with this and *shipped our redesign two weeks early*. The team actually enjoys using it.\nOmar Haddad | Founder, Atlas | Setup took an afternoon. *Support answered in eleven minutes*, on a Sunday.\nSofia Rossi | Design Lead, Prism | It's the rare product that feels designed by people who *care about the details*.\nJames Okafor | CTO, Vertex | *Our deploys went from hourly to minutes.* Nothing else changed.\nLena Fischer | Marketing, Nova | The analytics finally answer the questions we actually ask. *Conversion is up 31%.*\nKenji Sato | Engineer, Orbit | Clean API, honest docs, *zero surprises in production*.\nAmara Diallo | Ops Manager, Halo | Onboarding the whole company took one week. *Nobody needed training.*\nLucas Moreau | Freelancer | I pay for it out of my own pocket. *That's the whole review.*\nPriya Nair | COO, Ember | We *cut our weekly reporting from a day to an hour*, and the numbers are finally trusted." },
+    "quotes":      { "type": "textarea", "label": "Reviews (Name | Role | Quote, one per line)", "group": "Cards", "hint": "Wrap the key phrase in *asterisks* to highlight it.", "default": "Noura Salem | Weekend visitor | We had time to *wander the lanes around Al Masmak* and stop for coffee.\nOmar Nasser | Museum visitor | The museum was the stop we planned. *The walk around it* was the one we kept talking about.\nLina Saad | Family outing | We picked *one neighborhood for the afternoon* and had time to explore it.\nFaisal Ali | City walker | *The skyline after dark* felt like a whole second city.\nMariam Fahad | First visit | The old market and a long coffee break made for *a good first morning*.\nYousef Saleh | Photography walk | The late light brought out *the color of the walls* in old Reyad.\nHana Mansour | Day trip | The guide gave us room to *take a break between stops*.\nReem Adel | Weekend visitor | I saved the museum for another day and spent *more time in Diriyah*.\nSami Khalid | Food outing | We went out for dinner and came back wanting to *learn more about Najdi cooking*." },
     "columns":     { "type": "range", "label": "Columns", "group": "Layout", "min": 2, "max": 4, "step": 1, "default": 3 },
     "background":  { "type": "color", "label": "Background", "group": "Colors", "default": "#F5F3EE" },
     "surface":     { "type": "color", "label": "Card", "group": "Colors", "default": "#FFFFFF" },
@@ -25,13 +25,13 @@
   },
   "i18n": {
     "ar": {
-      "eyebrow": "حائط الحب",
-      "headline": "محبوب من الناس اللي بتستخدمه كل يوم.",
+      "eyebrow": "أمثلة على انطباعات الزوار",
+      "headline": "لحظات تبقى في الذاكرة من الرياض",
       "rating": "4.9",
-      "ratingText": "متوسط أكتر من 2,300 تقييم",
+      "ratingText": "تقييم توضيحي للزوار",
       "pauseLabel": "إيقاف",
       "playLabel": "تشغيل",
-      "quotes": "مايا تشن | مديرة المنتج، لومن | بدّلنا تلات أدوات بيه و*سلّمنا الريديزاين قبل ميعاده بأسبوعين*. والفريق بجد مبسوط وهو بيستخدمه.\nعمر حداد | مؤسس، أطلس | الإعداد خد بعد الضهر بس. *الدعم رد في 11 دقيقة*، ويوم حد كمان.\nصوفيا روسي | قائدة التصميم، بريزم | من المنتجات النادرة اللي حاسس إن اللي عملها *بيهتم بالتفاصيل*.\nجيمس أوكافور | مدير التقنية، فيرتكس | *الديبلوي بقى بالدقايق بدل الساعات.* ومفيش حاجة تانية اتغيرت.\nلينا فيشر | تسويق، نوفا | التحليلات أخيرًا بتجاوب على الأسئلة اللي بنسألها فعلًا. *التحويل زاد 31%.*\nكينجي ساتو | مهندس، أوربت | API نضيفة، دوكس صريحة، و*مفيش مفاجآت في البرودكشن*.\nأمارا ديالو | مديرة العمليات، هالو | دخّلنا الشركة كلها في أسبوع. *ومحدش احتاج تدريب.*\nلوكاس مورو | فريلانسر | بدفع اشتراكه من جيبي. *ده التقييم كله.*\nبريا ناير | مديرة التشغيل، إمبر | *قللنا التقارير الأسبوعية من يوم لساعة*، والأرقام أخيرًا بقى موثوق فيها."
+      "quotes": "نورة سالم | زيارة في عطلة | أخذنا وقتنا في *المشي حول المصمك* وتوقفنا للقهوة.\nعمر ناصر | زيارة متحف | خططنا لزيارة المتحف، لكن *التمشية حوله* كانت أجمل مفاجأة.\nلينا سعد | طلعة عائلية | اخترنا *حيًّا واحدًا لفترة العصر* وأخذنا وقتنا في استكشافه.\nفيصل علي | جولة مشي | *أفق الرياض ليلًا* أعطى المدينة طابعًا مختلفًا.\nمريم فهد | أول زيارة | السوق القديم واستراحة القهوة كانا *بداية جميلة لليوم الأول*.\nيوسف صالح | جولة تصوير | ضوء آخر النهار أبرز *ألوان الجدران* في الرياض القديمة.\nهنا منصور | رحلة ليوم واحد | أعطانا الدليل وقتًا *للاستراحة بين المحطات*.\nريم عادل | زيارة في عطلة | أجلت زيارة المتحف وقضيت *وقتًا أطول في الدرعية*.\nسامي خالد | طلعة عشاء | خرجنا للعشاء وعدنا برغبة في *معرفة المزيد عن المطبخ النجدي*."
     }
   }
 }

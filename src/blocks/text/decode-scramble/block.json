@@ -8,7 +8,7 @@
   "status": "stable",
   "added": "2026-10-21",
   "options": {
-    "text":          { "type": "textarea", "label": "Text", "group": "Content", "default": "Motion is the new typography" },
+    "text":          { "type": "textarea", "label": "Text", "group": "Content", "default": "Reyad is worth a closer look" },
     "charset":       { "type": "select", "label": "Glyphs", "group": "Content", "values": ["letters", "binary", "symbols", "blocks"], "default": "symbols" },
     "font":          { "type": "select", "label": "Font style", "group": "Layout", "values": ["mono", "sans"], "default": "mono" },
     "size":          { "type": "range", "label": "Font size", "group": "Layout", "min": 20, "max": 120, "step": 2, "unit": "px", "default": 56 },
@@ -21,7 +21,7 @@
   },
   "i18n": {
     "ar": {
-      "text": "الحركة هي التايبوجرافي الجديدة"
+      "text": "الرياض تستحق نظرة أقرب"
     }
   }
 }

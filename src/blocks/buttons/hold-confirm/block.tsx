@@ -13,11 +13,11 @@ import {
 
 // @options-start
 const defaults = {
-  label: "Hold to delete",
-  doneLabel: "Deleted",
+  label: "Hold to remove a stop",
+  doneLabel: "Stop removed",
   hint: "Press and hold to confirm",
-  secondLabel: "Hold to publish",
-  secondDoneLabel: "Published",
+  secondLabel: "Hold to save the route",
+  secondDoneLabel: "Route saved",
   stage: "#0C0D12",
   surface: "#1A1C25",
   text: "#F3F4F8",

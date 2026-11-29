@@ -12,12 +12,12 @@ import {
 
 // @options-start
 const defaults = {
-  eyebrow: "Product design studio",
-  headline: "Beautiful on the surface. Precise underneath.",
-  subheadline: "Move the lens across the page to see the grid, measurements and structure behind every pixel.",
-  ctaLabel: "Start a project",
-  toggleLabel: "Blueprint view",
-  stat: "+128% engagement",
+  eyebrow: "Reyad route planner",
+  headline: "See how a Reyad route comes together",
+  subheadline: "Move the lens to see the layout behind this sample itinerary.",
+  ctaLabel: "Explore the itinerary",
+  toggleLabel: "Show route layout",
+  stat: "4 suggested stops",
   paper: "#F3EFE7",
   ink: "#16130F",
   accent: "#FF5B2E",

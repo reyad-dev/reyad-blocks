@@ -8,11 +8,11 @@
   "status": "stable",
   "added": "2026-10-21",
   "options": {
-    "rowOne":     { "type": "text", "label": "Row 1 text", "group": "Content", "default": "Design that moves" },
-    "rowTwo":     { "type": "text", "label": "Row 2 text", "group": "Content", "default": "Code that ships" },
+    "rowOne":     { "type": "text", "label": "Row 1 text", "group": "Content", "default": "Old streets and new views" },
+    "rowTwo":     { "type": "text", "label": "Row 2 text", "group": "Content", "default": "One more stop in Reyad" },
     "separator":  { "type": "select", "label": "Separator", "group": "Content", "values": ["✦", "●", "/", "→", "✺"], "default": "✦" },
-    "ctaText":    { "type": "text", "label": "CTA line", "group": "Content", "default": "Your next landing page is ten minutes away." },
-    "ctaLabel":   { "type": "text", "label": "Button label", "group": "Content", "default": "Browse the blocks" },
+    "ctaText":    { "type": "text", "label": "CTA line", "group": "Content", "default": "Pick a neighborhood for your next walk." },
+    "ctaLabel":   { "type": "text", "label": "Button label", "group": "Content", "default": "Explore the city" },
     "background": { "type": "color", "label": "Background", "group": "Colors", "default": "#D7FF3A", "token": "primary" },
     "ink":        { "type": "color", "label": "Text", "group": "Colors", "default": "#0A0A0A", "token": "background" },
     "outline":    { "type": "toggle", "label": "Outline row 2", "group": "Layout", "default": true },
@@ -21,10 +21,10 @@
   },
   "i18n": {
     "ar": {
-      "rowOne": "تصميم يتحرك",
-      "rowTwo": "كود يشتغل",
-      "ctaText": "صفحتك الجاية على بعد عشر دقايق.",
-      "ctaLabel": "تصفح البلوكس"
+      "rowOne": "شوارع قديمة وإطلالات جديدة",
+      "rowTwo": "محطة أخرى في الرياض",
+      "ctaText": "اختر حيًّا تتمشّى فيه في جولتك القادمة.",
+      "ctaLabel": "استكشف المدينة"
     }
   }
 }

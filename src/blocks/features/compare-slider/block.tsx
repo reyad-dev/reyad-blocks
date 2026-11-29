@@ -3,14 +3,18 @@ import { animate, motion, MotionConfig, useInView, useMotionTemplate, useReduced
 
 // @options-start
 const defaults = {
-  eyebrow: "Before & after",
-  headline: "See the difference, not just the description.",
-  subheadline: "Drag the handle, or focus it and use the arrow keys.",
-  beforeLabel: "Before",
-  afterLabel: "After",
+  eyebrow: "Designing the Reyad Guide",
+  headline: "From a wireframe to the Reyad Guide",
+  subheadline: "Drag the divider to compare two stages of the same page.",
+  beforeLabel: "Wireframe",
+  afterLabel: "Finished design",
   beforeUrl: "",
   afterUrl: "",
-  sliderLabel: "Compare before and after",
+  sliderLabel: "Compare the wireframe and final design for the Reyad Guide",
+  mockBrand: "Reyad Guide",
+  mockHeadline: "Find your next stop in Reyad",
+  mockLinks: "Places, Routes, About",
+  mockStat: "4 stops",
   start: 50,
   hint: true,
   background: "#0F1115",
@@ -137,12 +141,12 @@ function MockPage({ o, wire }: { o: Opts; wire: boolean }) {
         <div className="flex items-center gap-2">
           {block("size-5 rounded-md", o.accent)}
           <span className="text-[10px] font-bold @md:text-xs" style={{ color: ink }}>
-            {wire ? "LOGO" : "Brightside"}
+            {wire ? "▰" : o.mockBrand}
           </span>
         </div>
         <div className="hidden gap-4 @md:flex">
-          {["Product", "Pricing", "About"].map((l) => (
-            <span key={l} className="text-[10px] @lg:text-xs" style={{ color: wire ? "#A9AEB7" : "#14121CAA" }}>
+          {o.mockLinks.split(",").map((l, i) => (
+            <span key={i} className="text-[10px] @lg:text-xs" style={{ color: wire ? "#A9AEB7" : "#14121CAA" }}>
               {wire ? "———" : l}
             </span>
           ))}
@@ -152,7 +156,7 @@ function MockPage({ o, wire }: { o: Opts; wire: boolean }) {
       <div className="mt-[5%] grid flex-1 grid-cols-2 items-center gap-[5%]">
         <div>
           <p className="text-[clamp(14px,3.6cqw,40px)] font-bold leading-[1.05] tracking-tight" style={{ color: ink }}>
-            {wire ? "[ Headline goes here ]" : "Money that grows while you sleep."}
+            {wire ? "[ ··· ]" : o.mockHeadline}
           </p>
           <div className="mt-[6%] space-y-1.5">
             {block("h-2 w-[90%] rounded-full", "#14121C22")}
@@ -174,7 +178,7 @@ function MockPage({ o, wire }: { o: Opts; wire: boolean }) {
               <div className="absolute bottom-[10%] right-[10%] w-[62%] rounded-2xl bg-white p-[6%] shadow-xl">
                 <div className="h-1.5 w-1/2 rounded-full" style={{ background: "#14121C22" }} />
                 <p className="mt-2 text-[clamp(10px,2.2cqw,22px)] font-bold" style={{ color: "#14121C" }}>
-                  +$12,480
+                  {o.mockStat}
                 </p>
                 <svg viewBox="0 0 100 30" className="mt-1 w-full">
                   <path d="M0 26 C 20 22, 30 10, 50 14 S 80 4, 100 2" fill="none" stroke={o.accent2} strokeWidth="3" strokeLinecap="round" />

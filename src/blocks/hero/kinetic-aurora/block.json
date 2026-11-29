@@ -8,11 +8,11 @@
   "status": "stable",
   "added": "2026-10-21",
   "options": {
-    "headline":     { "type": "text", "label": "Headline", "group": "Content", "default": "Ship interfaces that feel alive" },
-    "subheadline":  { "type": "textarea", "label": "Subheadline", "group": "Content", "default": "Motion-first sections you can paste into any stack, or hand to your AI agent as a precise brief." },
-    "ctaLabel":     { "type": "text", "label": "Button label", "group": "Content", "default": "Start building" },
+    "headline":     { "type": "text", "label": "Headline", "group": "Content", "default": "Reyad, one neighborhood at a time" },
+    "subheadline":  { "type": "textarea", "label": "Subheadline", "group": "Content", "default": "Find historic streets, new galleries, and quiet coffee stops across the city." },
+    "ctaLabel":     { "type": "text", "label": "Button label", "group": "Content", "default": "Explore neighborhoods" },
     "showBadge":    { "type": "toggle", "label": "Show badge", "group": "Content", "default": true },
-    "badgeText":    { "type": "text", "label": "Badge text", "group": "Content", "default": "New: 40 motion blocks" },
+    "badgeText":    { "type": "text", "label": "Badge text", "group": "Content", "default": "Reyad Guide" },
     "align":        { "type": "select", "label": "Alignment", "group": "Layout", "values": ["center", "left"], "default": "center" },
     "background":   { "type": "color", "label": "Background", "group": "Colors", "default": "#070A1A", "token": "background" },
     "auroraA":      { "type": "color", "label": "Aurora A", "group": "Colors", "default": "#6D5BFF", "token": "primary" },
@@ -24,10 +24,10 @@
   },
   "i18n": {
     "ar": {
-      "headline": "واجهات تنبض بالحياة من أول نظرة",
-      "subheadline": "أقسام متحركة جاهزة تلصقها في أي مشروع، أو تسلّمها لمساعد الذكاء الاصطناعي كوصف دقيق.",
-      "ctaLabel": "ابدأ البناء",
-      "badgeText": "جديد: ٤٠ بلوك متحرك"
+      "headline": "الرياض، حيًّا بعد حيّ",
+      "subheadline": "اكتشف شوارع تاريخية ومعارض جديدة ومحطات هادئة للقهوة في الرياض.",
+      "ctaLabel": "استكشف الأحياء",
+      "badgeText": "دليل الرياض"
     }
   }
 }

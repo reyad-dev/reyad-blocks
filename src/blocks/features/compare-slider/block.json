@@ -8,12 +8,16 @@
   "status": "stable",
   "added": "2026-10-25",
   "options": {
-    "eyebrow":     { "type": "text", "label": "Eyebrow", "group": "Content", "default": "Before & after" },
-    "headline":    { "type": "text", "label": "Headline", "group": "Content", "default": "See the difference, not just the description." },
-    "subheadline": { "type": "textarea", "label": "Subheadline", "group": "Content", "default": "Drag the handle, or focus it and use the arrow keys." },
-    "beforeLabel": { "type": "text", "label": "Before label", "group": "Content", "default": "Before" },
-    "afterLabel":  { "type": "text", "label": "After label", "group": "Content", "default": "After" },
-    "sliderLabel": { "type": "text", "label": "Slider accessible label", "group": "Content", "default": "Compare before and after" },
+    "eyebrow":     { "type": "text", "label": "Eyebrow", "group": "Content", "default": "Designing the Reyad Guide" },
+    "headline":    { "type": "text", "label": "Headline", "group": "Content", "default": "From a wireframe to the Reyad Guide" },
+    "subheadline": { "type": "textarea", "label": "Subheadline", "group": "Content", "default": "Drag the divider to compare two stages of the same page." },
+    "beforeLabel": { "type": "text", "label": "Before label", "group": "Content", "default": "Wireframe" },
+    "afterLabel":  { "type": "text", "label": "After label", "group": "Content", "default": "Finished design" },
+    "sliderLabel": { "type": "text", "label": "Slider accessible label", "group": "Content", "default": "Compare the wireframe and final design for the Reyad Guide" },
+    "mockBrand":   { "type": "text", "label": "Mock page brand", "group": "Content", "default": "Reyad Guide" },
+    "mockHeadline": { "type": "text", "label": "Mock page headline", "group": "Content", "default": "Find your next stop in Reyad" },
+    "mockLinks":   { "type": "text", "label": "Mock page links (comma separated)", "group": "Content", "default": "Places, Routes, About" },
+    "mockStat":    { "type": "text", "label": "Mock page stat", "group": "Content", "default": "4 stops" },
     "beforeUrl":   { "type": "text", "label": "Before image URL (optional)", "group": "Layout", "default": "", "hint": "16:10. Empty uses the built-in wireframe." },
     "afterUrl":    { "type": "text", "label": "After image URL (optional)", "group": "Layout", "default": "", "hint": "16:10. Empty uses the built-in finished design." },
     "start":       { "type": "range", "label": "Starting split", "group": "Layout", "min": 10, "max": 90, "step": 1, "unit": "%", "default": 50 },
@@ -25,12 +29,16 @@
   },
   "i18n": {
     "ar": {
-      "eyebrow": "قبل وبعد",
-      "headline": "شوف الفرق بعينك، مش بالكلام.",
-      "subheadline": "اسحب المقبض، أو اختاره واستخدم الأسهم.",
-      "beforeLabel": "قبل",
-      "afterLabel": "بعد",
-      "sliderLabel": "قارن بين قبل وبعد"
+      "eyebrow": "تصميم دليل الرياض",
+      "headline": "من المخطط الأولي إلى تصميم دليل الرياض",
+      "subheadline": "حرّك الفاصل للمقارنة بين مرحلتين من تصميم الصفحة نفسها.",
+      "beforeLabel": "المخطط الأولي",
+      "afterLabel": "التصميم النهائي",
+      "sliderLabel": "قارن بين المخطط الأولي والتصميم النهائي لدليل الرياض",
+      "mockBrand": "دليل الرياض",
+      "mockHeadline": "اكتشف محطتك المقبلة في الرياض",
+      "mockLinks": "الأماكن, المسارات, عن الدليل",
+      "mockStat": "٤ محطات"
     }
   }
 }

@@ -5,7 +5,7 @@ import { AlertCircle, Check, Eye, EyeOff } from "lucide-react";
 // @options-start
 const defaults = {
   stage: "#101623", surface: "#1A2334", text: "#EDF2FD", accent: "#A3B8FF",
-  emailLabel: "Email address", passwordLabel: "Password", hint: "Use the email you signed up with.", error: "Enter a valid email and at least 8 password characters.", submitLabel: "Continue", valid: "Form validated. No data was sent.", reveal: "Show password", conceal: "Hide password", disabled: false, duration: 0.2,
+  emailLabel: "Email address", passwordLabel: "Password", hint: "Use the email for your Reyad Guide account.", error: "Enter a valid email and at least 8 password characters.", submitLabel: "Sign in to Reyad Guide", valid: "Form validated. No data was sent.", reveal: "Show password", conceal: "Hide password", disabled: false, duration: 0.2,
 };
 // @options-end
 

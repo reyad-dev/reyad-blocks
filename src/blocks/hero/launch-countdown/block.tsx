@@ -3,17 +3,17 @@ import { AnimatePresence, motion, MotionConfig } from "framer-motion";
 
 // @options-start
 const defaults = {
-  eyebrow: "Launching soon",
-  headline: "Something big is almost here.",
-  subheadline: "Join the waitlist and be the first to know when the doors open.",
+  eyebrow: "Reyad weekend guide",
+  headline: "A new Reyad weekend guide is on the way",
+  subheadline: "Get notified when the guide to walks, museums, and coffee stops is ready.",
   targetDate: "",
   daysLabel: "Days",
   hoursLabel: "Hours",
   minutesLabel: "Minutes",
   secondsLabel: "Seconds",
-  emailPlaceholder: "you@company.com",
+  emailPlaceholder: "you@example.com",
   ctaLabel: "Notify me",
-  successText: "You're on the list. See you at launch.",
+  successText: "You’re on the guide’s launch list.",
   background: "#0B0B0F",
   text: "#F7F7F2",
   accent: "#FF5C35",

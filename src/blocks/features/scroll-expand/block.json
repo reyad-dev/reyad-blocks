@@ -8,9 +8,9 @@
   "status": "stable",
   "added": "2026-11-22",
   "options": {
-    "title":       { "type": "text",     "label": "Initial title",     "group": "Content", "default": "Built to scale" },
-    "headline":    { "type": "text",     "label": "Revealed headline", "group": "Content", "default": "Every pixel, everywhere" },
-    "subline":     { "type": "textarea", "label": "Revealed subline",  "group": "Content", "default": "The frame opens up as you scroll and hands the whole stage to your media." },
+    "title":       { "type": "text",     "label": "Initial title",     "group": "Content", "default": "Reyad up close" },
+    "headline":    { "type": "text",     "label": "Revealed headline", "group": "Content", "default": "A wider view of Reyad" },
+    "subline":     { "type": "textarea", "label": "Revealed subline",  "group": "Content", "default": "Follow the frame into a closer look at the city’s changing skyline." },
     "scrollHint":  { "type": "text",     "label": "Scroll hint",        "group": "Content", "default": "Scroll inside the frame" },
     "startWidth":  { "type": "range",    "label": "Start width (%)",   "group": "Layout",  "min": 20, "max": 80, "step": 1, "unit": "%", "default": 42 },
     "startHeight": { "type": "range",    "label": "Start height (%)",  "group": "Layout",  "min": 20, "max": 90, "step": 1, "unit": "%", "default": 58 },
@@ -22,9 +22,9 @@
   },
   "i18n": {
     "ar": {
-      "title": "مصمم للنمو والتوسع",
-      "headline": "كل بكسل في مكانه المثالي",
-      "subline": "الإطار يتسع بسلاسة مع التمرير ليعطي المساحة الكاملة للوسائط والتصميم.",
+      "title": "الرياض عن قرب",
+      "headline": "إطلالة أوسع على الرياض",
+      "subline": "تابع اتساع الإطار لتأخذ نظرة أقرب إلى أفق الرياض المتغيّر.",
       "scrollHint": "مرر داخل الإطار للتوسيع"
     }
   }

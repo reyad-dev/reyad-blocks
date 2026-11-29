@@ -8,11 +8,11 @@
   "status": "stable",
   "added": "2026-10-24",
   "options": {
-    "word":         { "type": "text", "label": "Particle word", "group": "Content", "default": "MOTION", "hint": "Short words (3–8 letters) read best." },
-    "eyebrow":      { "type": "text", "label": "Eyebrow", "group": "Content", "default": "Interactive particle type" },
-    "subheadline":  { "type": "textarea", "label": "Subheadline", "group": "Content", "default": "Thousands of particles assemble your word, part around the cursor and bloom back together when you click." },
-    "ctaPrimary":   { "type": "text", "label": "Primary button", "group": "Content", "default": "Start building" },
-    "ctaSecondary": { "type": "text", "label": "Secondary button", "group": "Content", "default": "See how it works" },
+    "word":         { "type": "text", "label": "Particle word", "group": "Content", "default": "Reyad", "hint": "Short words (3–8 letters) read best." },
+    "eyebrow":      { "type": "text", "label": "Eyebrow", "group": "Content", "default": "The Reyad Guide" },
+    "subheadline":  { "type": "textarea", "label": "Subheadline", "group": "Content", "default": "Make time for the old city, its museums, and a coffee stop along the way." },
+    "ctaPrimary":   { "type": "text", "label": "Primary button", "group": "Content", "default": "Explore Reyad" },
+    "ctaSecondary": { "type": "text", "label": "Secondary button", "group": "Content", "default": "Plan a route" },
     "hint":         { "type": "text", "label": "Interaction hint", "group": "Content", "default": "Move to disturb · Click to bloom" },
     "background":   { "type": "color", "label": "Background", "group": "Colors", "default": "#05060F", "token": "background" },
     "primary":      { "type": "color", "label": "Particles start", "group": "Colors", "default": "#7C6CFF", "token": "primary" },
@@ -25,11 +25,11 @@
   },
   "i18n": {
     "ar": {
-      "word": "حركة",
-      "eyebrow": "حروف من جزيئات تفاعلية",
-      "subheadline": "آلاف الجزيئات بتتجمع وتكتب كلمتك، تبعد عن الماوس، ولما تدوس ترجع تتجمع من تاني.",
-      "ctaPrimary": "ابدأ البناء",
-      "ctaSecondary": "شوف بيشتغل إزاي",
+      "word": "الرياض",
+      "eyebrow": "دليل الرياض",
+      "subheadline": "خصص وقتًا للمدينة القديمة ومتاحفها، وخذ استراحة للقهوة في الطريق.",
+      "ctaPrimary": "استكشف الرياض",
+      "ctaSecondary": "خطّط لمسار",
       "hint": "حرّك الماوس للتشتيت · اضغط للتجميع"
     }
   }

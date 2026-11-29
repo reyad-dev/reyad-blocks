@@ -3,6 +3,7 @@ import "../styles/global.css";
 import StudioDock from "../components/StudioDock";
 import { SITE } from "../lib/site";
 import { blocks } from "../lib/registry";
+import { categoryLabel, galleryGroups } from "../lib/gallery";
 
 interface Props {
   title?: string;
@@ -10,25 +11,21 @@ interface Props {
   /** Extra JSON-LD objects for this page. */
   schema?: Record<string, unknown>[];
   noindex?: boolean;
+  galleryView?: string;
 }
-const { title, description = SITE.description, schema = [], noindex = false } = Astro.props;
+const { title, description = SITE.description, schema = [], noindex = false, galleryView } = Astro.props;
 const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name}: ${SITE.tagline}`;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(`${base}/og.png`, Astro.site).href;
 
 // Header category strip: every category by name, grouped by kind, in gallery order.
-const CATEGORY_LABELS: Record<string, string> = {
-  hero: "Hero sections", logos: "Logo clouds", features: "Features", stats: "Stats", pricing: "Pricing",
-  testimonials: "Testimonials", faq: "FAQ", cta: "Call to action", footer: "Footers", buttons: "Buttons",
-  text: "Text effects", cards: "Cards", cursor: "Cursors", inputs: "Inputs", forms: "Form controls", navigation: "Navbars",
-};
-const catLabel = (c: string) => CATEGORY_LABELS[c] ?? c.charAt(0).toUpperCase() + c.slice(1);
-const navGroups = (["section", "component"] as const).map((kind) => {
+const navGroups = galleryGroups.map((group) => {
   const counts = new Map<string, number>();
-  for (const b of blocks.filter((b) => b.meta.kind === kind)) counts.set(b.category, (counts.get(b.category) ?? 0) + 1);
-  return { title: kind === "section" ? "Sections" : "Components", anchor: kind === "section" ? "sections" : "components", cats: [...counts] };
+  for (const b of blocks.filter((b) => b.meta.kind === group.kind)) counts.set(b.category, (counts.get(b.category) ?? 0) + 1);
+  return { ...group, cats: [...counts] };
 });
+const browseHref = (view: string) => `${base}/browse/${view}/`;
 
 const siteSchema = {
   "@context": "https://schema.org",
@@ -94,21 +91,23 @@ const siteSchema = {
         </div>
       </nav>
       <nav aria-label="Categories" class="mx-auto max-w-[1400px]">
-        <ul data-cat-strip class="flex items-center gap-1.5 overflow-x-auto px-4 pb-2.5 [scrollbar-width:none] sm:px-8 [&::-webkit-scrollbar]:hidden">
+        <ul data-cat-strip data-gallery-view={galleryView} class="flex items-center gap-1.5 overflow-x-auto px-4 pb-2.5 [scrollbar-width:none] sm:px-8 [&::-webkit-scrollbar]:hidden">
+          <li class="shrink-0 pe-2"><a href={`${base}/`} class="text-[13px] font-medium text-ink-soft hover:text-ink">All blocks</a></li>
           {
             navGroups.map((g, gi) => (
               <Fragment>
                 <li class:list={["shrink-0 pe-1", gi > 0 && "ms-2 border-s border-line ps-3"]}>
-                  <a href={`${base}/#${g.anchor}`} class="font-display text-[11px] font-semibold uppercase tracking-[0.14em] text-ink hover:text-cobalt">{g.title}</a>
+                  <a href={browseHref(g.id)} aria-current={galleryView === g.id ? "page" : undefined} class="font-display text-[11px] font-semibold uppercase tracking-[0.14em] text-ink hover:text-cobalt aria-[current=page]:text-cobalt">{g.title}</a>
                 </li>
                 {g.cats.map(([cat, n]) => (
                   <li class="shrink-0">
                     <a
-                      href={`${base}/#cat-${cat}`}
+                      href={browseHref(cat)}
                       data-cat-link={cat}
-                      class="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full border border-line/80 bg-white/50 px-3 text-[13px] text-ink-soft transition-colors hover:border-ink hover:text-ink aria-[current=true]:border-ink aria-[current=true]:bg-ink aria-[current=true]:text-white"
+                      aria-current={galleryView === cat ? "page" : undefined}
+                      class="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full border border-line/80 bg-white/50 px-3 text-[13px] text-ink-soft transition-colors hover:border-ink hover:text-ink aria-[current=true]:border-ink aria-[current=true]:bg-ink aria-[current=true]:text-white aria-[current=page]:border-ink aria-[current=page]:bg-ink aria-[current=page]:text-white"
                     >
-                      {catLabel(cat)}
+                      {categoryLabel(cat)}
                       <span class="text-[11px] opacity-60">{n}</span>
                     </a>
                   </li>
@@ -134,7 +133,14 @@ const siteSchema = {
       const strip = document.querySelector<HTMLElement>("[data-cat-strip]");
       const links = new Map([...document.querySelectorAll<HTMLAnchorElement>("[data-cat-link]")].map((a) => [a.dataset.catLink!, a]));
       const targets = [...links.keys()].map((c) => document.getElementById(`cat-${c}`)).filter((t): t is HTMLElement => !!t);
-      if (strip && targets.length && "IntersectionObserver" in window) {
+      const centerLink = (a: HTMLAnchorElement, behavior: ScrollBehavior = "instant") => {
+        if (!strip) return;
+        const offset = a.getBoundingClientRect().left - strip.getBoundingClientRect().left;
+        strip.scrollTo({ left: strip.scrollLeft + offset - (strip.clientWidth - a.offsetWidth) / 2, behavior });
+      };
+      const selected = strip?.querySelector<HTMLAnchorElement>('[aria-current="page"]');
+      if (selected) centerLink(selected);
+      if (strip && !strip.dataset.galleryView && targets.length && "IntersectionObserver" in window) {
         let current = "";
         const io = new IntersectionObserver(
           (entries) => {
@@ -151,7 +157,7 @@ const siteSchema = {
               current = cat;
               const a = links.get(cat)!;
               a.setAttribute("aria-current", "true");
-              strip.scrollTo({ left: a.offsetLeft - strip.clientWidth / 2 + a.offsetWidth / 2, behavior: "smooth" });
+              centerLink(a, "smooth");
             }
           },
           { rootMargin: "-40% 0px -55% 0px" },

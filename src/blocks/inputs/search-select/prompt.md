@@ -30,7 +30,7 @@ A 340px-wide select near the top of a 420px-minimum stage, with room below for i
 Use container queries, logical spacing, inherited typography and responsive widths. Fit a 320px-wide container. Use native elements for their real behavior. Do not fetch images, fonts, remote data or extra packages.
 
 ## Interaction
-Use the editable newline-separated choices as a local country picker, assigning stable positional values within the preview. Filter case-insensitively. Arrow keys wrap; Home/End jump; Enter selects; Escape dismisses and restores trigger focus; Tab dismisses naturally. Pointer selection and outside-click dismissal work. Show an empty state and a receipt for the selected item. Disable closes any open popup.
+Use the editable newline-separated choices as a neighborhood picker, assigning stable positional values within the preview. Filter case-insensitively. Arrow keys wrap; Home/End jump; Enter selects; Escape dismisses and restores trigger focus; Tab dismisses naturally. Pointer selection and outside-click dismissal work. Show an empty state and a receipt for the selected item. Disable closes any open popup.
 
 ## Motion
 Reveal the popup with opacity and a 5px movement at the configured duration; rotate the chevron 180 degrees. Scroll the highlighted option into view. Reduced motion removes transforms.

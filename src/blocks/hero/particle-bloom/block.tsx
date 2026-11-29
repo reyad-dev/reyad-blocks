@@ -3,11 +3,11 @@ import { motion, MotionConfig, useMotionValue, useReducedMotion, useSpring } fro
 
 // @options-start
 const defaults = {
-  word: "MOTION",
-  eyebrow: "Interactive particle type",
-  subheadline: "Thousands of particles assemble your word, part around the cursor and bloom back together when you click.",
-  ctaPrimary: "Start building",
-  ctaSecondary: "See how it works",
+  word: "Reyad",
+  eyebrow: "The Reyad Guide",
+  subheadline: "Make time for the old city, its museums, and a coffee stop along the way.",
+  ctaPrimary: "Explore Reyad",
+  ctaSecondary: "Plan a route",
   hint: "Move to disturb · Click to bloom",
   background: "#05060F",
   primary: "#7C6CFF",

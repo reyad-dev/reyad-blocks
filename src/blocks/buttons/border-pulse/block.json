@@ -8,9 +8,9 @@
   "status": "stable",
   "added": "2026-11-22",
   "options": {
-    "label":        { "type": "text",  "label": "Primary label",   "group": "Content", "default": "Deploy to production" },
-    "secondLabel":  { "type": "text",  "label": "Second label",    "group": "Content", "default": "Get access" },
-    "thirdLabel":   { "type": "text",  "label": "Third label",     "group": "Content", "default": "Explore docs" },
+    "label":        { "type": "text",  "label": "Primary label",   "group": "Content", "default": "Plan your Reyad visit" },
+    "secondLabel":  { "type": "text",  "label": "Second label",    "group": "Content", "default": "Save this place" },
+    "thirdLabel":   { "type": "text",  "label": "Third label",     "group": "Content", "default": "Explore the guide" },
     "stage":        { "type": "color", "label": "Stage",           "group": "Colors",  "default": "#0c0f1f", "token": "background" },
     "surface":      { "type": "color", "label": "Button surface",  "group": "Colors",  "default": "#161b2e", "token": "surface" },
     "text":         { "type": "color", "label": "Text",            "group": "Colors",  "default": "#e7eaf0", "token": "text" },
@@ -19,9 +19,9 @@
   },
   "i18n": {
     "ar": {
-      "label": "نشر للإنتاج",
-      "secondLabel": "احصل على وصول",
-      "thirdLabel": "تصفح التوثيق"
+      "label": "خطّط لزيارتك للرياض",
+      "secondLabel": "احفظ المكان",
+      "thirdLabel": "تصفّح الدليل"
     }
   }
 }

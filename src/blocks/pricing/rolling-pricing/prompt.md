@@ -10,10 +10,10 @@ A dark three-plan pricing section. A monthly/yearly switch has a white pill that
 
 ## Content (use verbatim)
 - Title (h2, centered): "{{=title}}"
-- Plans: Starter ({{=currency}}{{=starterPrice}}/mo), Pro ({{=currency}}{{=proPrice}}/mo), Scale ({{=currency}}{{=scalePrice}}/mo)
-  - Starter: "For side projects and first launches." Features: 3 projects · Core blocks · Community support
-  - Pro: "For freelancers shipping every week." Features: Unlimited projects · All blocks and prompts · Figma source · Priority support
-  - Scale: "For teams with a design system to feed." Features: Everything in Pro · Team seats · Custom block requests · Private registry
+- Each plan uses `name | description | comma-separated features`. Keep Starter, Pro, and Scale as internal identifiers.
+  - Starter ({{=currency}}{{=starterPrice}}/mo): {{=starterCopy}}
+  - Pro ({{=currency}}{{=proPrice}}/mo): {{=proCopy}}
+  - Scale ({{=currency}}{{=scalePrice}}/mo): {{=scaleCopy}}
 - Button on every card: "{{=ctaLabel}}"
 - Featured plan: **{{=featured}}**. It gets a "Most popular" gradient chip, gradient check icons and a gradient button.
 

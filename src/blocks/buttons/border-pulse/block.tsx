@@ -3,9 +3,9 @@ import { motion, MotionConfig, useReducedMotion, type HTMLMotionProps } from "fr
 
 // @options-start
 const defaults = {
-  label: "Deploy to production",
-  secondLabel: "Get access",
-  thirdLabel: "Explore docs",
+  label: "Plan your Reyad visit",
+  secondLabel: "Save this place",
+  thirdLabel: "Explore the guide",
   stage: "#0c0f1f",
   surface: "#161b2e",
   text: "#e7eaf0",
@@ -272,7 +272,6 @@ export default function BorderPulseDemo(props: Partial<typeof defaults>) {
               {...shared}
               variant="sweep"
               icon={RocketIcon}
-              badge="v2.0"
             >
               {o.label}
             </BottomBorderPulseButton>

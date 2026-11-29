@@ -3,7 +3,7 @@ import { useInView, useReducedMotion } from "framer-motion";
 
 // @options-start
 const defaults = {
-  text: "Motion is the new typography",
+  text: "Reyad is worth a closer look",
   charset: "symbols",
   font: "mono",
   size: 56,

@@ -8,12 +8,12 @@
   "status": "stable",
   "added": "2026-10-24",
   "options": {
-    "title":       { "type": "text", "label": "Title", "group": "Content", "default": "Founders Club" },
-    "tier":        { "type": "text", "label": "Tier", "group": "Content", "default": "Holographic tier" },
-    "holderLabel": { "type": "text", "label": "Holder label", "group": "Content", "default": "Member" },
-    "holder":      { "type": "text", "label": "Holder name", "group": "Content", "default": "Alex Rivera" },
-    "serial":      { "type": "text", "label": "Serial", "group": "Content", "default": "No. 0042 / 1000" },
-    "backText":    { "type": "textarea", "label": "Back text", "group": "Content", "default": "Scan at the door. Valid for every 2026 drop." },
+    "title":       { "type": "text", "label": "Title", "group": "Content", "default": "Reyad Guide" },
+    "tier":        { "type": "text", "label": "Tier", "group": "Content", "default": "City explorer pass" },
+    "holderLabel": { "type": "text", "label": "Holder label", "group": "Content", "default": "Pass holder" },
+    "holder":      { "type": "text", "label": "Holder name", "group": "Content", "default": "Noura Salem" },
+    "serial":      { "type": "text", "label": "Serial", "group": "Content", "default": "RG 0042" },
+    "backText":    { "type": "textarea", "label": "Back text", "group": "Content", "default": "A keepsake for your walks, museum visits, and coffee stops around Reyad." },
     "flipHint":    { "type": "text", "label": "Flip hint", "group": "Content", "default": "Click the card to flip it" },
     "stage":       { "type": "color", "label": "Stage", "group": "Colors", "default": "#0B0A12", "token": "background" },
     "base":        { "type": "color", "label": "Card base", "group": "Colors", "default": "#15131F", "token": "surface" },
@@ -26,12 +26,12 @@
   },
   "i18n": {
     "ar": {
-      "title": "نادي المؤسسين",
-      "tier": "الفئة الهولوجرافيك",
-      "holderLabel": "العضو",
-      "holder": "أحمد سامي",
-      "serial": "رقم 0042 / 1000",
-      "backText": "امسحه على الباب. صالح لكل إصدارات 2026.",
+      "title": "دليل الرياض",
+      "tier": "بطاقة مستكشف المدينة",
+      "holderLabel": "حامل البطاقة",
+      "holder": "نورة السالم",
+      "serial": "RG 0042",
+      "backText": "تذكار لجولاتك وزيارات المتاحف ومحطات القهوة في الرياض.",
       "flipHint": "اضغط على الكارت عشان تقلبه"
     }
   }

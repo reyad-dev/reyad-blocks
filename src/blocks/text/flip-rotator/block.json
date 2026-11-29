@@ -8,9 +8,9 @@
   "status": "stable",
   "added": "2026-10-24",
   "options": {
-    "prefix":          { "type": "text", "label": "Before the word", "group": "Content", "default": "We build" },
-    "words":           { "type": "text", "label": "Rotating words (comma separated)", "group": "Content", "default": "websites, products, brands, stories" },
-    "suffix":          { "type": "text", "label": "After the word", "group": "Content", "default": "that feel alive." },
+    "prefix":          { "type": "text", "label": "Before the word", "group": "Content", "default": "Explore Reyad through" },
+    "words":           { "type": "text", "label": "Rotating words (comma separated)", "group": "Content", "default": "old streets, local galleries, coffee stops, skyline views" },
+    "suffix":          { "type": "text", "label": "After the word", "group": "Content", "default": "at your own pace." },
     "pauseLabel":      { "type": "text", "label": "Pause label", "group": "Content", "default": "Pause" },
     "playLabel":       { "type": "text", "label": "Play label", "group": "Content", "default": "Play" },
     "stage":           { "type": "color", "label": "Stage", "group": "Colors", "default": "#F2EFE8" },
@@ -23,9 +23,9 @@
   },
   "i18n": {
     "ar": {
-      "prefix": "إحنا بنبني",
-      "words": "مواقع, منتجات, براندات, حكايات",
-      "suffix": "تحس إنها عايشة.",
+      "prefix": "اكتشف الرياض من خلال",
+      "words": "الشوارع القديمة, المعارض المحلية, محطات القهوة, إطلالات المدينة",
+      "suffix": "على مهلك.",
       "pauseLabel": "إيقاف",
       "playLabel": "تشغيل"
     }

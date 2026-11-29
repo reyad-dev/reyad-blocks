@@ -3,13 +3,13 @@ import { motion, MotionConfig, useAnimationFrame, useMotionValue, useReducedMoti
 
 // @options-start
 const defaults = {
-  eyebrow: "Wall of love",
-  headline: "Loved by the people who use it every day.",
+  eyebrow: "Sample visitor notes",
+  headline: "What people remember about Reyad",
   rating: "4.9",
-  ratingText: "average from 2,300+ reviews",
+  ratingText: "sample visitor rating",
   pauseLabel: "Pause",
   playLabel: "Play",
-  quotes: "Maya Chen | Head of Product, Lumen | We replaced three tools with this and *shipped our redesign two weeks early*. The team actually enjoys using it.\nOmar Haddad | Founder, Atlas | Setup took an afternoon. *Support answered in eleven minutes*, on a Sunday.\nSofia Rossi | Design Lead, Prism | It's the rare product that feels designed by people who *care about the details*.\nJames Okafor | CTO, Vertex | *Our deploys went from hourly to minutes.* Nothing else changed.\nLena Fischer | Marketing, Nova | The analytics finally answer the questions we actually ask. *Conversion is up 31%.*\nKenji Sato | Engineer, Orbit | Clean API, honest docs, *zero surprises in production*.\nAmara Diallo | Ops Manager, Halo | Onboarding the whole company took one week. *Nobody needed training.*\nLucas Moreau | Freelancer | I pay for it out of my own pocket. *That's the whole review.*\nPriya Nair | COO, Ember | We *cut our weekly reporting from a day to an hour*, and the numbers are finally trusted.",
+  quotes: "Noura Salem | Weekend visitor | We had time to *wander the lanes around Al Masmak* and stop for coffee.\nOmar Nasser | Museum visitor | The museum was the stop we planned. *The walk around it* was the one we kept talking about.\nLina Saad | Family outing | We picked *one neighborhood for the afternoon* and had time to explore it.\nFaisal Ali | City walker | *The skyline after dark* felt like a whole second city.\nMariam Fahad | First visit | The old market and a long coffee break made for *a good first morning*.\nYousef Saleh | Photography walk | The late light brought out *the color of the walls* in old Reyad.\nHana Mansour | Day trip | The guide gave us room to *take a break between stops*.\nReem Adel | Weekend visitor | I saved the museum for another day and spent *more time in Diriyah*.\nSami Khalid | Food outing | We went out for dinner and came back wanting to *learn more about Najdi cooking*.",
   columns: 3,
   background: "#F5F3EE",
   surface: "#FFFFFF",

@@ -3,11 +3,16 @@ import { motion, MotionConfig, useReducedMotion } from "framer-motion";
 
 // @options-start
 const defaults = {
-  brand: "Reelmark",
-  badge: "Trusted by 120,000+ indie makers",
-  headline: "Captivate Crowds with Snackable Reels",
-  subline: "Grow your brand with short, snappy product clips by our handpicked video makers. Our crew is ready to lift your next launch higher.",
-  ctaLabel: "Make a Reel",
+  brand: "Reyad Guide",
+  badge: "Video guide preview",
+  headline: "A closer look at Reyad",
+  subline: "Find ideas for a day out in Reyad, from the old streets to the skyline after sunset.",
+  ctaLabel: "Explore the guide",
+  navLinks: "Districts, Landmarks, Culture, Dining",
+  loginLabel: "Log in",
+  signupLabel: "Sign up",
+  carouselNote: "Drag to explore",
+  guideNote: "Plan a visit",
   showNav: true,
   background: "#F5F8EF",
   accent: "#08482D",
@@ -44,10 +49,10 @@ function project(index: number, offset: number) {
   };
 }
 
-type NavProps = { brand: string; links?: { label: string; href: string }[]; accent: string; text: string; onLogin?: () => void; onSignup?: () => void };
+type NavProps = { brand: string; links?: { label: string; href: string }[]; accent: string; text: string; loginLabel?: string; signupLabel?: string; onLogin?: () => void; onSignup?: () => void };
 
 /** The hero's own top bar. Standalone: it never reads or touches the host page's header. */
-export function ReelmarkNav({ brand, links = NAV_LINKS, accent, text, onLogin, onSignup }: NavProps) {
+export function ReelmarkNav({ brand, links = NAV_LINKS, accent, text, loginLabel = defaults.loginLabel, signupLabel = defaults.signupLabel, onLogin, onSignup }: NavProps) {
   return (
     <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 pt-7 @2xl:px-12">
       <a href="#" className="flex items-center gap-2.5" aria-label={brand}>
@@ -68,10 +73,10 @@ export function ReelmarkNav({ brand, links = NAV_LINKS, accent, text, onLogin, o
       </nav>
       <div className="flex items-center gap-2 @md:gap-3">
         <button type="button" onClick={onLogin} className="hidden rounded-full bg-white px-5 py-2 text-sm font-semibold shadow-sm transition-transform hover:bg-neutral-50 active:scale-95 @md:block" style={{ color: text }}>
-          Log in
+          {loginLabel}
         </button>
         <button type="button" onClick={onSignup} className="rounded-full px-5 py-2 text-sm font-semibold text-white shadow-sm transition-transform active:scale-95" style={{ background: accent }}>
-          Sign up
+          {signupLabel}
         </button>
       </div>
     </div>
@@ -208,12 +213,13 @@ function Headline({ text, color }: { text: string; color: string }) {
 
 export default function ReelmarkHero(props: Partial<typeof defaults>) {
   const o = { ...defaults, ...props };
+  const links = o.navLinks.split(",").map((label) => label.trim()).filter(Boolean).map((label, i) => ({ label, href: `#place-${i + 1}` }));
 
   return (
     <MotionConfig reducedMotion="user">
       <link rel="stylesheet" href={FONTS_HREF} precedence="default" />
       <section className="@container relative w-full select-none overflow-hidden" style={{ background: o.background, color: o.text }}>
-        {o.showNav && <ReelmarkNav brand={o.brand} accent={o.accent} text={o.text} />}
+        {o.showNav && <ReelmarkNav brand={o.brand} links={links} accent={o.accent} text={o.text} loginLabel={o.loginLabel} signupLabel={o.signupLabel} />}
 
         <div className="relative mx-auto max-w-5xl px-6 pt-12 text-center @2xl:pt-16">
           <motion.div
@@ -235,9 +241,7 @@ export default function ReelmarkHero(props: Partial<typeof defaults>) {
 
           <div aria-hidden className="pointer-events-none absolute end-4 top-24 hidden rotate-[14deg] @5xl:block" style={{ color: o.accent }}>
             <span className="block text-2xl font-bold leading-tight" style={{ fontFamily: HAND }}>
-              Be seen
-              <br />
-              with clips
+              {o.carouselNote}
             </span>
             <svg width="68" height="80" viewBox="0 0 68 80" fill="none" className="mt-1 -translate-x-2 rtl:-scale-x-100" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M12 4C30 20 54 42 42 68M42 68L30 58M42 68L54 59" />
@@ -266,7 +270,7 @@ export default function ReelmarkHero(props: Partial<typeof defaults>) {
           </div>
           <div aria-hidden className="pointer-events-none absolute left-1/2 top-4 hidden -translate-x-44 rotate-[-12deg] items-center gap-2 @2xl:flex" style={{ color: o.accent }}>
             <span className="text-2xl font-bold" style={{ fontFamily: HAND }}>
-              Zero cost
+              {o.guideNote}
             </span>
             <svg width="42" height="28" viewBox="0 0 42 28" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M4 14C14 6 28 8 36 18M36 18L26 18M36 18L35 8" />

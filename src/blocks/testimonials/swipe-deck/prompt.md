@@ -11,11 +11,11 @@ Testimonials presented as a physical stack of cards. You can drag or fling the t
 ## Content (use verbatim)
 - Title (h2): "{{=title}}"
 - Intro: "{{=intro}}"
-- Quotes (name, role, quote):
-  1. Mariam Haddad, Indie maker: "I pasted the prompt into my agent and got the exact section from the preview on the first try."
-  2. Omar Fathy, Freelance designer: "The motion feels hand-tuned. Clients notice it before they notice anything else."
-  3. Lina Park, Growth lead at Driftly: "We replaced half our landing page in an afternoon and the bounce rate dropped the same week."
-  4. Youssef Amin, Full-stack developer: "Finally a library that gives me the brief as well as the code. My agent stopped guessing."
+- Example notes (name | role | quote):
+  1. {{=quote1}}
+  2. {{=quote2}}
+  3. {{=quote3}}
+  4. {{=quote4}}
 
 ## Layout
 - Two columns at ≥768px (text 1fr, deck 1.1fr), stacked on mobile.

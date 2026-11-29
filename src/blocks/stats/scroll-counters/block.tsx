@@ -3,12 +3,12 @@ import { animate, motion, MotionConfig, useInView, useMotionValue, useReducedMot
 
 // @options-start
 const defaults = {
-  eyebrow: "By the numbers",
-  headline: "Small team. Serious results.",
-  stat1: "120|M+|Messages delivered every month|+38% this year",
-  stat2: "99.98|%|Uptime over the last twelve months|Industry leading",
-  stat3: "4.9|/5|Average rating from 3,000+ reviews|Top rated",
-  stat4: "42|ms|Median response time worldwide|2× faster",
+  eyebrow: "Sample itinerary",
+  headline: "A Reyad weekend in numbers",
+  stat1: "4||Landmarks|From old Reyad to the skyline",
+  stat2: "3||Neighborhoods|Room for an unplanned stop",
+  stat3: "2||Walking routes|Take them at your own pace",
+  stat4: "1||Coffee break|Saudi coffee and dates",
   trigger: "inview",
   background: "#0B0B12",
   text: "#F4F4F8",

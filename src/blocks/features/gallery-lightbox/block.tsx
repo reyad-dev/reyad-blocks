@@ -3,9 +3,9 @@ import { AnimatePresence, LayoutGroup, motion, MotionConfig } from "framer-motio
 
 // @options-start
 const defaults = {
-  eyebrow: "Selected work",
-  headline: "A gallery that opens like a door.",
-  items: "Aurora|Brand, Monolith|Product, Tidal|Campaign, Ember|Brand, Lattice|Product, Drift|Campaign, Solace|Product, Vesper|Brand",
+  eyebrow: "Reyad places gallery",
+  headline: "Eight stops around Reyad",
+  items: "Al Masmak|Heritage, Souq Al Zal|Heritage, At-Turaif|Heritage, National Museum|Culture, Saudi coffee|Dining, Kingdom Centre|Skyline, Wadi Hanifah|Outdoors, Reyad at night|Skyline",
   allLabel: "All",
   imageUrls: "",
   closeLabel: "Close",

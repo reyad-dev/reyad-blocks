@@ -3,9 +3,9 @@ import { AnimatePresence, motion, MotionConfig } from "framer-motion";
 
 // @options-start
 const defaults = {
-  prefix: "We build",
-  words: "websites, products, brands, stories",
-  suffix: "that feel alive.",
+  prefix: "Explore Reyad through",
+  words: "old streets, local galleries, coffee stops, skyline views",
+  suffix: "at your own pace.",
   pauseLabel: "Pause",
   playLabel: "Play",
   stage: "#F2EFE8",

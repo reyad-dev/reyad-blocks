@@ -1,0 +1,163 @@
+---
+import BlockShowcase from "./BlockShowcase";
+import KineticTitle from "./KineticTitle";
+import { blocks } from "../lib/registry";
+import { categoryLabel, galleryGroups } from "../lib/gallery";
+
+interface Props { view?: string }
+const { view } = Astro.props;
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const group = galleryGroups.find((g) => g.id === view);
+const visibleBlocks = !view ? blocks : blocks.filter((b) => group ? b.meta.kind === group.kind : b.category === view);
+const groups = group ? [group] : galleryGroups;
+const CategoryHeading = group ? "h2" : "h3";
+const showSignature = !view || view === "sections";
+const signatureIds = ["hero/particle-bloom", "hero/xray-lens", "hero/orbit-carousel"];
+const signatureBlocks = signatureIds.map((id) => blocks.find((b) => b.id === id)!);
+
+const byCategory = (kind: string) => {
+  const map = new Map<string, typeof blocks>();
+  for (const b of visibleBlocks) {
+    if (b.meta.kind !== kind || (showSignature && signatureIds.includes(b.id))) continue;
+    const category = map.get(b.category) ?? [];
+    category.push(b);
+    map.set(b.category, category);
+  }
+  return [...map];
+};
+const searchText = (b: (typeof blocks)[number]) =>
+  [b.meta.name, b.meta.description, b.category, ...b.meta.tags, ...b.meta.motion].join(" ").toLowerCase();
+const tagCounts = new Map<string, number>();
+for (const b of visibleBlocks) for (const t of new Set([b.category, ...b.meta.tags])) tagCounts.set(t, (tagCounts.get(t) ?? 0) + 1);
+const filterTags = [...tagCounts].sort((a, b) => b[1] - a[1]).slice(0, 12).map(([t]) => t);
+---
+
+  <main class="mx-auto max-w-[1400px] px-4 sm:px-8">
+    <section class:list={["pb-14 pt-14", !view && "sm:pb-20 sm:pt-20"]}>
+      {view ? (
+        <h1 class="font-display text-4xl font-semibold tracking-tight sm:text-5xl">{group?.title ?? categoryLabel(view)}</h1>
+      ) : <KineticTitle client:load text="Blocks that move" />}
+      <div class:list={[view ? "mt-6" : "mt-10", "grid gap-8 lg:grid-cols-[minmax(0,34rem)_1fr] lg:items-end"]}>
+        {view ? (
+          <p class="text-lg leading-relaxed text-ink-soft">{group?.intro ?? `${visibleBlocks.length} ${visibleBlocks.length === 1 ? "block" : "blocks"}`}</p>
+        ) : <p class="text-lg leading-relaxed text-ink-soft">
+          Animated UI sections and components for React, Tailwind CSS and Framer Motion. Each one comes with a prompt your AI agent can follow and the
+          code itself, and both update live while you tweak colors, copy and motion.
+        </p>}
+        <div class="space-y-3 lg:justify-self-end">
+          <label class="relative block lg:w-[26rem]">
+            <span class="sr-only">Search blocks</span>
+            <svg class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink-soft" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"
+              ><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.6"></circle><path d="m11 11 3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg
+            >
+            <input
+              id="block-search"
+              type="search"
+              placeholder="Search blocks, motion, tags…   /"
+              autocomplete="off"
+              class="h-12 w-full rounded-full border border-line bg-white/80 pl-11 pr-4 text-sm text-ink placeholder:text-ink-soft/70"
+            />
+          </label>
+          <div class="flex flex-wrap gap-1.5 lg:justify-end" role="group" aria-label="Filter by tag">
+            {
+              filterTags.map((t) => (
+                <button type="button" data-tag={t} aria-pressed="false" class="rounded-full border border-line px-3 py-1 text-xs text-ink-soft transition-colors hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white">
+                  {t}
+                </button>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p id="search-empty" hidden class="mb-16 rounded-3xl border border-dashed border-line p-10 text-center text-ink-soft">
+      No block matches that search yet. Clear the search or pick another tag.
+    </p>
+
+    {showSignature && <section id="signature" data-group class="scroll-mt-28 border-t border-line pb-16 pt-10">
+      <div class="mb-10 grid gap-5 lg:grid-cols-[1fr_24rem] lg:items-end">
+        <div>
+          <div class="mb-4 flex items-center gap-3 text-sm text-ink-soft"><span class="size-2 rounded-full bg-cobalt" aria-hidden="true"></span>New in the studio</div>
+          <h2 class="font-display text-3xl font-semibold tracking-tight sm:text-4xl">The motion collection</h2>
+        </div>
+        <p class="leading-relaxed text-ink-soft">Type made of particles. A lens that shows how the page is built. A ring of work you can throw.</p>
+      </div>
+      <div data-cat class="space-y-16">
+        {signatureBlocks.map((b) => (
+          <div class="min-w-0" data-block data-search={searchText(b)} data-tags={[b.category, ...b.meta.tags].join("|")}>
+            <BlockShowcase client:visible={{ rootMargin: "400px" }} block={b} href={`${base}/blocks/${b.id}/`} />
+          </div>
+        ))}
+      </div>
+    </section>}
+
+
+    {
+      groups.map((g) => {
+        const cats = byCategory(g.kind);
+        if (!cats.length) return null;
+        return (
+          <section id={g.id} data-group class="scroll-mt-28 border-t border-line pb-8 pt-12">
+            {!view && <div class="mb-12 flex flex-wrap items-baseline justify-between gap-4">
+              <h2 class="font-display text-3xl font-semibold tracking-tight sm:text-4xl">{g.title}</h2>
+              <p class="max-w-md text-ink-soft">{g.intro}</p>
+            </div>}
+            {cats.map(([cat, list]) => (
+              <div id={`cat-${cat}`} data-cat class="mb-20 scroll-mt-32">
+                {(!view || group) && <CategoryHeading class="mb-6 text-sm font-medium text-ink-soft">
+                  {categoryLabel(cat)} <span class="text-ink-soft/60">{list.length}</span>
+                </CategoryHeading>}
+                <div class={g.kind === "component" ? "grid grid-cols-1 gap-14 lg:grid-cols-2" : "space-y-20"}>
+                  {list.map((b) => (
+                    <div class:list={["min-w-0", b.id === "navigation/morph-navbar" && "lg:col-span-2"]} data-block data-search={searchText(b)} data-tags={[b.category, ...b.meta.tags].join("|")}>
+                      <BlockShowcase client:visible={{ rootMargin: "400px" }} block={b} href={`${base}/blocks/${b.id}/`} />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </section>
+        );
+      })
+    }
+  </main>
+
+<script>
+  const input = document.getElementById("block-search") as HTMLInputElement;
+  const tagButtons = [...document.querySelectorAll<HTMLButtonElement>("[data-tag]")];
+  const items = [...document.querySelectorAll<HTMLElement>("[data-block]")];
+  const empty = document.getElementById("search-empty")!;
+  const active = new Set<string>();
+
+  function apply() {
+    const q = input.value.trim().toLowerCase();
+    let shown = 0;
+    for (const el of items) {
+      const tags = el.dataset.tags!.split("|");
+      const ok = (!q || q.split(/\s+/).every((w) => el.dataset.search!.includes(w))) && [...active].every((t) => tags.includes(t));
+      el.hidden = !ok;
+      if (ok) shown++;
+    }
+    document.querySelectorAll<HTMLElement>("[data-cat]").forEach((c) => (c.hidden = !c.querySelector("[data-block]:not([hidden])")));
+    document.querySelectorAll<HTMLElement>("[data-group]").forEach((g) => (g.hidden = !g.querySelector("[data-cat]:not([hidden])")));
+    empty.hidden = shown > 0;
+  }
+
+  input.addEventListener("input", apply);
+  tagButtons.forEach((b) =>
+    b.addEventListener("click", () => {
+      const t = b.dataset.tag!;
+      active.has(t) ? active.delete(t) : active.add(t);
+      b.setAttribute("aria-pressed", String(active.has(t)));
+      apply();
+    }),
+  );
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "/" && document.activeElement?.tagName !== "INPUT" && document.activeElement?.tagName !== "TEXTAREA") {
+      e.preventDefault();
+      input.focus();
+    }
+  });
+</script>

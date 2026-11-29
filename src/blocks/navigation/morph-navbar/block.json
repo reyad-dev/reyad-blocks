@@ -8,11 +8,12 @@
   "status": "stable",
   "added": "2026-10-24",
   "options": {
-    "brand":     { "type": "text", "label": "Brand", "group": "Content", "default": "Northwind" },
-    "links":     { "type": "text", "label": "Links (comma separated)", "group": "Content", "default": "Work, Services, Studio, Journal" },
-    "ctaLabel":  { "type": "text", "label": "Button label", "group": "Content", "default": "Let's talk" },
+    "brand":     { "type": "text", "label": "Brand", "group": "Content", "default": "Reyad Guide" },
+    "links":     { "type": "text", "label": "Links (comma separated)", "group": "Content", "default": "Districts, Landmarks, Culture, Dining" },
+    "ctaLabel":  { "type": "text", "label": "Button label", "group": "Content", "default": "Explore Reyad" },
     "menuLabel": { "type": "text", "label": "Menu button label", "group": "Content", "default": "Menu" },
-    "pageTitle": { "type": "text", "label": "Demo page title", "group": "Content", "default": "Scroll this preview to watch the bar morph." },
+    "pageTitle": { "type": "text", "label": "Demo page title", "group": "Content", "default": "Get to know Reyad" },
+    "pageDescription": { "type": "text", "label": "Demo page description", "group": "Content", "default": "Explore the city's neighborhoods, landmarks, cultural spaces, and places to eat." },
     "stage":     { "type": "color", "label": "Page", "group": "Colors", "default": "#0E0F14", "token": "background" },
     "bar":       { "type": "color", "label": "Bar", "group": "Colors", "default": "#1A1C24", "token": "surface" },
     "text":      { "type": "color", "label": "Text", "group": "Colors", "default": "#F4F5F8", "token": "text" },
@@ -21,11 +22,12 @@
   },
   "i18n": {
     "ar": {
-      "brand": "نورثويند",
-      "links": "أعمالنا, خدماتنا, الاستوديو, المدونة",
-      "ctaLabel": "يلا نتكلم",
+      "brand": "دليل الرياض",
+      "links": "الأحياء, المعالم, الثقافة, المطاعم",
+      "ctaLabel": "استكشف الرياض",
       "menuLabel": "القائمة",
-      "pageTitle": "انزل في المعاينة دي وشوف الشريط بيتشكل إزاي."
+      "pageTitle": "تعرّف على الرياض",
+      "pageDescription": "اكتشف أحياء المدينة ومعالمها ومساحاتها الثقافية وأماكن تناول الطعام فيها."
     }
   }
 }

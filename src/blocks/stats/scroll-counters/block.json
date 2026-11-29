@@ -8,12 +8,12 @@
   "status": "stable",
   "added": "2026-10-25",
   "options": {
-    "eyebrow":  { "type": "text", "label": "Eyebrow", "group": "Content", "default": "By the numbers" },
-    "headline": { "type": "text", "label": "Headline", "group": "Content", "default": "Small team. Serious results." },
-    "stat1": { "type": "text", "label": "Stat 1 (value|suffix|label|badge)", "group": "Cards", "default": "120|M+|Messages delivered every month|+38% this year" },
-    "stat2": { "type": "text", "label": "Stat 2", "group": "Cards", "default": "99.98|%|Uptime over the last twelve months|Industry leading" },
-    "stat3": { "type": "text", "label": "Stat 3", "group": "Cards", "default": "4.9|/5|Average rating from 3,000+ reviews|Top rated" },
-    "stat4": { "type": "text", "label": "Stat 4", "group": "Cards", "default": "42|ms|Median response time worldwide|2× faster" },
+    "eyebrow":  { "type": "text", "label": "Eyebrow", "group": "Content", "default": "Sample itinerary" },
+    "headline": { "type": "text", "label": "Headline", "group": "Content", "default": "A Reyad weekend in numbers" },
+    "stat1": { "type": "text", "label": "Stat 1 (value|suffix|label|badge)", "group": "Cards", "default": "4||Landmarks|From old Reyad to the skyline" },
+    "stat2": { "type": "text", "label": "Stat 2", "group": "Cards", "default": "3||Neighborhoods|Room for an unplanned stop" },
+    "stat3": { "type": "text", "label": "Stat 3", "group": "Cards", "default": "2||Walking routes|Take them at your own pace" },
+    "stat4": { "type": "text", "label": "Stat 4", "group": "Cards", "default": "1||Coffee break|Saudi coffee and dates" },
     "trigger": { "type": "select", "label": "Counting trigger", "group": "Motion", "values": ["inview", "scroll"], "default": "inview" },
     "background": { "type": "color", "label": "Background", "group": "Colors", "default": "#0B0B12", "token": "background" },
     "text":       { "type": "color", "label": "Text", "group": "Colors", "default": "#F4F4F8", "token": "text" },
@@ -23,12 +23,12 @@
   },
   "i18n": {
     "ar": {
-      "eyebrow": "بالأرقام",
-      "headline": "فريق صغير. ونتايج كبيرة.",
-      "stat1": "120|M+|رسالة بتتبعت كل شهر|+38% السنة دي",
-      "stat2": "99.98|%|نسبة التشغيل في آخر 12 شهر|الأفضل في المجال",
-      "stat3": "4.9|/5|متوسط التقييم من أكتر من 3,000 مراجعة|الأعلى تقييمًا",
-      "stat4": "42|ms|متوسط زمن الاستجابة حول العالم|أسرع مرتين"
+      "eyebrow": "خطة جولة توضيحية",
+      "headline": "عطلة في الرياض بالأرقام",
+      "stat1": "4||معالم|من الرياض القديمة إلى أفق المدينة",
+      "stat2": "3||أحياء|مع وقت لمحطة عفوية",
+      "stat3": "2||مسارات مشي|خذ وقتك في كل جولة",
+      "stat4": "1||استراحة قهوة|قهوة سعودية وتمر"
     }
   }
 }

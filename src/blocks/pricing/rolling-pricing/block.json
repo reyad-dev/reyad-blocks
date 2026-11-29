@@ -8,9 +8,12 @@
   "status": "stable",
   "added": "2026-10-21",
   "options": {
-    "title":          { "type": "text", "label": "Title", "group": "Content", "default": "Pick a plan, change it anytime" },
-    "ctaLabel":       { "type": "text", "label": "Button label", "group": "Content", "default": "Get started" },
-    "currency":       { "type": "select", "label": "Currency", "group": "Prices", "values": ["$", "€", "£", "SAR ", "EGP "], "default": "$" },
+    "title":          { "type": "text", "label": "Title", "group": "Content", "default": "Reyad Guide passes" },
+    "ctaLabel":       { "type": "text", "label": "Button label", "group": "Content", "default": "Choose a pass" },
+    "currency":       { "type": "select", "label": "Currency", "group": "Prices", "values": ["$", "€", "£", "SAR ", "EGP "], "default": "SAR " },
+    "starterCopy":    { "type": "text", "label": "Starter (name | description | features, separated by commas)", "group": "Content", "default": "City Guide | For a first look at Reyad. | Neighborhood guide, Three saved places, One walking route" },
+    "proCopy":        { "type": "text", "label": "Pro (name | description | features, separated by commas)", "group": "Content", "default": "Weekend | For regular days out. | Unlimited saved places, Printable routes, Weekend suggestions" },
+    "scaleCopy":      { "type": "text", "label": "Scale (name | description | features, separated by commas)", "group": "Content", "default": "Group | For planning with friends. | Everything in Weekend, Shared itineraries, Group route planning" },
     "starterPrice":   { "type": "range", "label": "Starter / month", "group": "Prices", "min": 0, "max": 99, "step": 1, "default": 12 },
     "proPrice":       { "type": "range", "label": "Pro / month", "group": "Prices", "min": 5, "max": 299, "step": 1, "default": 39 },
     "scalePrice":     { "type": "range", "label": "Scale / month", "group": "Prices", "min": 10, "max": 999, "step": 1, "default": 129 },
@@ -25,8 +28,11 @@
   },
   "i18n": {
     "ar": {
-      "title": "اختار باقتك وغيّرها وقت ما تحب",
-      "ctaLabel": "ابدأ دلوقتي"
+      "title": "باقات دليل الرياض",
+      "ctaLabel": "اختر باقة",
+      "starterCopy": "دليل المدينة | للتعرّف على الرياض. | دليل الأحياء, ثلاثة أماكن محفوظة, مسار مشي واحد",
+      "proCopy": "عطلة نهاية الأسبوع | للطلعات المتكررة. | أماكن محفوظة بلا حد, مسارات قابلة للطباعة, أفكار للعطلة",
+      "scaleCopy": "المجموعات | للتخطيط مع الأصدقاء. | كل مزايا باقة عطلة نهاية الأسبوع, خطط مشتركة, تخطيط مسارات للمجموعات"
     }
   }
 }

@@ -8,7 +8,7 @@
   "status": "stable",
   "added": "2026-10-21",
   "options": {
-    "label":     { "type": "text", "label": "Label", "group": "Content", "default": "Hover me" },
+    "label":     { "type": "text", "label": "Label", "group": "Content", "default": "Discover Reyad" },
     "shape":     { "type": "select", "label": "Shape", "group": "Layout", "values": ["pill", "rounded", "sharp"], "default": "pill" },
     "size":      { "type": "select", "label": "Size", "group": "Layout", "values": ["sm", "md", "lg"], "default": "lg" },
     "stage":     { "type": "color", "label": "Stage background", "group": "Colors", "default": "#0B0D17", "token": "background" },
@@ -21,7 +21,7 @@
   },
   "i18n": {
     "ar": {
-      "label": "مرّر الماوس"
+      "label": "اكتشف الرياض"
     }
   }
 }

@@ -3,12 +3,12 @@ import { motion, MotionConfig, useMotionValue, useReducedMotion, useSpring, type
 
 // @options-start
 const defaults = {
-  headline: "Move your cursor around.",
-  body: "Hover this paragraph and the cursor narrows into a caret. Buttons get a magnetic outline, media gets a label.",
-  viewLabel: "View",
-  dragLabel: "Drag",
-  primaryLabel: "Get started",
-  secondaryLabel: "Read docs",
+  headline: "Find your next stop in Reyad",
+  body: "Start among the old streets of central Reyad, then slow down for coffee or stay out for skyline views.",
+  viewLabel: "View place",
+  dragLabel: "Explore",
+  primaryLabel: "Explore neighborhoods",
+  secondaryLabel: "Read the city guide",
   touchHint: "Custom cursors only appear with a mouse or trackpad.",
   stage: "#F3EFE7",
   surface: "#FFFFFF",

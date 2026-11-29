@@ -8,20 +8,20 @@
   "status": "stable",
   "added": "2026-10-25",
   "options": {
-    "productName":        { "type": "text", "label": "Product name", "group": "Content", "default": "Everyday Bottle" },
-    "tagline":            { "type": "textarea", "label": "Tagline", "group": "Content", "default": "Double-walled steel. Cold for 24 hours, hot for 12." },
-    "colorNames":         { "type": "text", "label": "Color names (comma separated)", "group": "Prices", "default": "Coral, Ocean, Forest, Sand, Midnight" },
+    "productName":        { "type": "text", "label": "Product name", "group": "Content", "default": "Reyad Explorer Bottle" },
+    "tagline":            { "type": "textarea", "label": "Tagline", "group": "Content", "default": "A reusable steel bottle for walks through Reyad." },
+    "colorNames":         { "type": "text", "label": "Color names (comma separated)", "group": "Prices", "default": "Sunset, Sky, Palm, Sand, Night" },
     "colorHexes":         { "type": "text", "label": "Color hex codes (comma separated)", "group": "Prices", "default": "#FF6F59, #2F80ED, #2E7D5B, #E3C08D, #23263A" },
     "finishes":           { "type": "text", "label": "Finishes (matte, gloss, metallic)", "group": "Prices", "default": "Matte, Gloss, Metallic" },
-    "sizes":              { "type": "text", "label": "Sizes (name:price, …)", "group": "Prices", "default": "500 ml:29, 750 ml:35, 1 L:42" },
+    "sizes":              { "type": "text", "label": "Sizes (name:price, …)", "group": "Prices", "default": "500 ml:49, 750 ml:59, 1 L:69" },
     "colorLabel":         { "type": "text", "label": "Color label", "group": "Content", "default": "Color" },
     "finishLabel":        { "type": "text", "label": "Finish label", "group": "Content", "default": "Finish" },
     "sizeLabel":          { "type": "text", "label": "Size label", "group": "Content", "default": "Size" },
     "engraveLabel":       { "type": "text", "label": "Engraving label", "group": "Content", "default": "Engraving" },
-    "engravePlaceholder": { "type": "text", "label": "Engraving placeholder", "group": "Content", "default": "Add a name" },
+    "engravePlaceholder": { "type": "text", "label": "Engraving placeholder", "group": "Content", "default": "Add a name or place" },
     "addLabel":           { "type": "text", "label": "Add button", "group": "Content", "default": "Add to cart" },
     "addedLabel":         { "type": "text", "label": "Added state", "group": "Content", "default": "Added" },
-    "currency":           { "type": "text", "label": "Currency symbol", "group": "Prices", "default": "$" },
+    "currency":           { "type": "text", "label": "Currency symbol", "group": "Prices", "default": "SAR " },
     "background":         { "type": "color", "label": "Background", "group": "Colors", "default": "#EFEDE8" },
     "surface":            { "type": "color", "label": "Surface", "group": "Colors", "default": "#FFFFFF" },
     "text":               { "type": "color", "label": "Text", "group": "Colors", "default": "#151515" },
@@ -29,18 +29,19 @@
   },
   "i18n": {
     "ar": {
-      "productName": "زجاجة كل يوم",
-      "tagline": "ستانلس بطبقتين. بتحافظ على البرودة 24 ساعة والسخونة 12.",
-      "colorNames": "مرجاني, محيط, غابة, رملي, ليلي",
+      "productName": "قارورة مستكشف الرياض",
+      "tagline": "قارورة فولاذية قابلة لإعادة الاستخدام في جولات الرياض.",
+      "colorNames": "غروب, سماء, نخيل, رمل, ليل",
       "finishes": "مطفي, لامع, معدني",
-      "sizes": "500 مل:29, 750 مل:35, 1 لتر:42",
+      "sizes": "500 مل:49, 750 مل:59, 1 لتر:69",
       "colorLabel": "اللون",
       "finishLabel": "التشطيب",
       "sizeLabel": "الحجم",
       "engraveLabel": "حفر اسم",
-      "engravePlaceholder": "اكتب اسم",
+      "engravePlaceholder": "أضف اسمًا أو مكانًا",
       "addLabel": "أضف للسلة",
-      "addedLabel": "اتضاف"
+      "addedLabel": "اتضاف",
+      "currency": "ر.س "
     }
   }
 }

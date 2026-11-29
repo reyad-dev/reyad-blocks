@@ -63,7 +63,7 @@
       "type": "text",
       "label": "Hint",
       "group": "Content",
-      "default": "Use the email you signed up with."
+      "default": "Use the email for your Reyad Guide account."
     },
     "error": {
       "type": "text",
@@ -75,7 +75,7 @@
       "type": "text",
       "label": "Submit Label",
       "group": "Content",
-      "default": "Continue"
+      "default": "Sign in to Reyad Guide"
     },
     "valid": {
       "type": "text",
@@ -117,9 +117,9 @@
     "ar": {
       "emailLabel": "البريد الإلكتروني",
       "passwordLabel": "كلمة المرور",
-      "hint": "استخدم البريد اللي سجلت بيه.",
+      "hint": "استخدم البريد المسجّل في حساب دليل الرياض.",
       "error": "اكتب بريد صحيح وكلمة مرور من ٨ حروف على الأقل.",
-      "submitLabel": "متابعة",
+      "submitLabel": "سجّل الدخول إلى دليل الرياض",
       "valid": "البيانات صحيحة. مفيش بيانات اتبعتت.",
       "reveal": "إظهار كلمة المرور",
       "conceal": "إخفاء كلمة المرور"

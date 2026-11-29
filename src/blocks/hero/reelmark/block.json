@@ -8,11 +8,16 @@
   "status": "stable",
   "added": "2026-11-22",
   "options": {
-    "brand":       { "type": "text",     "label": "Brand name",    "group": "Content", "default": "Reelmark" },
-    "badge":       { "type": "text",     "label": "Badge text",    "group": "Content", "default": "Trusted by 120,000+ indie makers" },
-    "headline":    { "type": "text",     "label": "Headline",      "group": "Content", "default": "Captivate Crowds with Snackable Reels" },
-    "subline":     { "type": "textarea", "label": "Subline",       "group": "Content", "default": "Grow your brand with short, snappy product clips by our handpicked video makers. Our crew is ready to lift your next launch higher." },
-    "ctaLabel":    { "type": "text",     "label": "Button label",  "group": "Content", "default": "Make a Reel" },
+    "brand":       { "type": "text",     "label": "Brand name",    "group": "Content", "default": "Reyad Guide" },
+    "badge":       { "type": "text",     "label": "Badge text",    "group": "Content", "default": "Video guide preview" },
+    "headline":    { "type": "text",     "label": "Headline",      "group": "Content", "default": "A closer look at Reyad" },
+    "subline":     { "type": "textarea", "label": "Subline",       "group": "Content", "default": "Find ideas for a day out in Reyad, from the old streets to the skyline after sunset." },
+    "ctaLabel":    { "type": "text",     "label": "Button label",  "group": "Content", "default": "Explore the guide" },
+    "navLinks": { "type": "text", "label": "Links (comma separated)", "group": "Content", "default": "Districts, Landmarks, Culture, Dining" },
+    "loginLabel": { "type": "text", "label": "Log in label", "group": "Content", "default": "Log in" },
+    "signupLabel": { "type": "text", "label": "Sign up label", "group": "Content", "default": "Sign up" },
+    "carouselNote": { "type": "text", "label": "Carousel note", "group": "Content", "default": "Drag to explore" },
+    "guideNote": { "type": "text", "label": "CTA note", "group": "Content", "default": "Plan a visit" },
     "showNav":     { "type": "toggle",   "label": "Show top bar",  "group": "Layout",  "default": true, "hint": "Turn off when the page already has its own header." },
     "background":  { "type": "color",    "label": "Background",    "group": "Colors",  "default": "#F5F8EF", "token": "background" },
     "accent":      { "type": "color",    "label": "Forest accent", "group": "Colors",  "default": "#08482D", "token": "primary" },
@@ -22,10 +27,16 @@
   },
   "i18n": {
     "ar": {
-      "badge": "موثوق به من قِبل أكثر من 120,000 صانع محتوى",
-      "headline": "اخطف الأنظار بريلز ومقاطع سريعة التأثير",
-      "subline": "طوّر علامتك التجارية بفيديوهات قصيرة وجذابة من أمهر صُنّاع الفيديو المختارين بعناية. فريقنا جاهز لتحليق إطلاقك القادم.",
-      "ctaLabel": "اصنع ريلز الآن"
+      "badge": "معاينة دليل الفيديو",
+      "headline": "نظرة أقرب على الرياض",
+      "subline": "اكتشف أفكارًا لطلعة في الرياض، من شوارعها القديمة إلى أفقها بعد الغروب.",
+      "ctaLabel": "تصفّح الدليل",
+      "brand": "دليل الرياض",
+      "navLinks": "الأحياء, المعالم, الثقافة, المطاعم",
+      "loginLabel": "دخول",
+      "signupLabel": "سجّل",
+      "carouselNote": "اسحب للاستكشاف",
+      "guideNote": "خطّط لزيارة"
     }
   }
 }

@@ -3,10 +3,10 @@ import { AnimatePresence, motion, MotionConfig, useInView, useMotionTemplate, us
 
 // @options-start
 const defaults = {
-  eyebrow: "Trusted by builders",
-  headline: "Teams that ship fast run on us.",
-  stat: "4,000+ companies, 62 countries",
-  logos: "Northwind, Lumen, Atlas, Kinetic, Orbit, Fable, Prism, Nova, Halo, Vertex, Quanta, Ember, Drift, Polar, Cobalt, Juniper",
+  eyebrow: "Explore Reyad by neighborhood",
+  headline: "Get to know the city, one area at a time",
+  stat: "16 areas to explore",
+  logos: "Al Olaya, Al Malaz, Al Murabba, Al Batha, Al Sulaymaniyah, Al Sahafah, Al Yasmin, Al Narjis, Al Aqiq, Al Nakheel, Al Wurud, Al Mursalat, Al Rawdah, Al Rabwah, Al Rimal, Al Shifa",
   columns: 4,
   rows: 2,
   pattern: "random",

@@ -12,12 +12,12 @@ import {
 
 // @options-start
 const defaults = {
-  title: "Founders Club",
-  tier: "Holographic tier",
-  holderLabel: "Member",
-  holder: "Alex Rivera",
-  serial: "No. 0042 / 1000",
-  backText: "Scan at the door. Valid for every 2026 drop.",
+  title: "Reyad Guide",
+  tier: "City explorer pass",
+  holderLabel: "Pass holder",
+  holder: "Noura Salem",
+  serial: "RG 0042",
+  backText: "A keepsake for your walks, museum visits, and coffee stops around Reyad.",
   flipHint: "Click the card to flip it",
   stage: "#0B0A12",
   base: "#15131F",

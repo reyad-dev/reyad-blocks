@@ -3,21 +3,23 @@ import { animate, motion, MotionConfig, useInView, useMotionValue, useReducedMot
 
 // @options-start
 const defaults = {
-  eyebrow: "Platform",
-  headline: "Everything your team needs, already in motion.",
-  subheadline: "Every tile below is live. Hover, scrub and click to see how it behaves.",
-  t1: "Real-time analytics",
-  d1: "Scrub the chart to read any moment.",
-  t2: "Blazing fast",
-  d2: "Median response time, measured at the edge.",
-  t3: "Automations",
-  d3: "Flip the switch and watch work flow.",
-  t4: "Global by default",
-  d4: "Served from 300+ cities.",
-  t5: "Secure by design",
-  d5: "One click runs a full audit.",
-  t6: "Plays well with your stack",
-  d6: "Connect the tools your team already loves, in minutes.",
+  eyebrow: "Reyad Guide dashboard",
+  headline: "A dashboard for your Reyad itinerary",
+  subheadline: "Preview the tools for tracking visits and keeping a route together.",
+  t1: "Route activity",
+  d1: "Move across the chart to explore sample visits over time.",
+  t2: "Guide response time",
+  d2: "See a sample load time for the itinerary.",
+  t3: "Trip reminders",
+  d3: "Turn reminders on as you plan your next stops.",
+  t4: "Places on the map",
+  d4: "Preview the destinations featured by the guide.",
+  t5: "Itinerary checklist",
+  d5: "Run through a sample checklist before you head out.",
+  t6: "Travel tools",
+  d6: "Keep maps, notes, and places together while you plan.",
+  reminderSteps: "Save, Schedule, Remind",
+  checklistItems: "Route saved, Stops checked, Travel time planned",
   background: "#0C0E14",
   surface: "#141720",
   text: "#EEF0F6",
@@ -202,11 +204,8 @@ function SpeedDemo({ o }: { o: Opts }) {
 /* ---------- 3. Automation flow: a real switch drives the pipeline ---------- */
 function FlowDemo({ o }: { o: Opts }) {
   const [on, setOn] = useState(true);
-  const nodes = [
-    { x: 30, label: "Trigger" },
-    { x: 120, label: "Filter" },
-    { x: 210, label: "Action" },
-  ];
+  const steps = o.reminderSteps.split(",").map((label) => label.trim());
+  const nodes = [30, 120, 210].map((x, i) => ({ x, label: steps[i] ?? "" }));
   return (
     <div className="absolute inset-0 flex flex-col items-center justify-center gap-5 px-6 pt-4">
       <svg viewBox="0 0 240 60" className="w-full max-w-[260px]" aria-hidden>
@@ -226,7 +225,7 @@ function FlowDemo({ o }: { o: Opts }) {
           />
         ))}
         {nodes.map((n, i) => (
-          <g key={n.label}>
+          <g key={n.x}>
             <motion.circle cx={n.x} cy="30" r="15" animate={{ fill: on ? o.accent : o.surface, stroke: on ? o.accent : `${o.text}33` }} transition={{ delay: on ? i * 0.12 : 0 }} strokeWidth="1.5" />
             <text x={n.x} y="58" textAnchor="middle" fontSize="8" fill={o.text} fillOpacity="0.55" fontFamily="ui-monospace, monospace">
               {n.label}
@@ -241,7 +240,7 @@ function FlowDemo({ o }: { o: Opts }) {
         type="button"
         role="switch"
         aria-checked={on}
-        aria-label="Automation"
+        aria-label={o.t3}
         onClick={() => setOn((v) => !v)}
         className="flex items-center gap-3 rounded-full py-1.5 pe-4 ps-1.5 text-xs font-semibold outline-none focus-visible:ring-2"
         style={{ background: `${o.text}0D` }}
@@ -289,7 +288,7 @@ function GlobeDemo({ o }: { o: Opts }) {
 function ScanDemo({ o }: { o: Opts }) {
   const [phase, setPhase] = useState<"idle" | "scan" | "done">("idle");
   const [step, setStep] = useState(0);
-  const items = ["Encryption", "Access rules", "Dependencies"];
+  const items = o.checklistItems.split(",").map((item) => item.trim()).filter(Boolean);
   useEffect(() => {
     if (phase !== "scan") return;
     if (step >= items.length) {
@@ -305,7 +304,7 @@ function ScanDemo({ o }: { o: Opts }) {
   };
   return (
     <div className="absolute inset-0 flex items-center justify-center gap-5 px-6 pt-4">
-      <button type="button" onClick={start} disabled={phase === "scan"} aria-label="Run security scan" className="relative grid size-24 shrink-0 place-items-center rounded-full outline-none focus-visible:ring-2" style={{ background: `${o.text}0A` }}>
+      <button type="button" onClick={start} disabled={phase === "scan"} aria-label={o.t5} className="relative grid size-24 shrink-0 place-items-center rounded-full outline-none focus-visible:ring-2" style={{ background: `${o.text}0A` }}>
         {phase === "scan" && (
           <motion.span aria-hidden className="absolute inset-0 rounded-full" style={{ background: `conic-gradient(from 0deg, transparent 70%, ${o.accent2}99)` }} animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: "linear" }} />
         )}

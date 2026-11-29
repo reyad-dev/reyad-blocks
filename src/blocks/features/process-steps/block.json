@@ -8,16 +8,16 @@
   "status": "stable",
   "added": "2026-10-25",
   "options": {
-    "eyebrow":  { "type": "text", "label": "Eyebrow", "group": "Content", "default": "How it works" },
-    "headline": { "type": "text", "label": "Headline", "group": "Content", "default": "From first call to launch day in four clear steps." },
-    "title1": { "type": "text", "label": "Step 1 title", "group": "Cards", "default": "Discover" },
-    "text1":  { "type": "textarea", "label": "Step 1 text", "group": "Cards", "default": "We listen first: goals, audience and constraints, turned into a sharp brief everyone agrees on." },
-    "title2": { "type": "text", "label": "Step 2 title", "group": "Cards", "default": "Design" },
-    "text2":  { "type": "textarea", "label": "Step 2 text", "group": "Cards", "default": "Directions, prototypes and real content, reviewed with you every week until it clicks." },
-    "title3": { "type": "text", "label": "Step 3 title", "group": "Cards", "default": "Build" },
-    "text3":  { "type": "textarea", "label": "Step 3 text", "group": "Cards", "default": "Production-grade code, tested on every device, with your team in the loop the whole way." },
-    "title4": { "type": "text", "label": "Step 4 title", "group": "Cards", "default": "Launch" },
-    "text4":  { "type": "textarea", "label": "Step 4 text", "group": "Cards", "default": "A calm launch, measured results and a plan for what comes next." },
+    "eyebrow":  { "type": "text", "label": "Eyebrow", "group": "Content", "default": "Plan a visit" },
+    "headline": { "type": "text", "label": "Headline", "group": "Content", "default": "Put together your Reyad itinerary" },
+    "title1": { "type": "text", "label": "Step 1 title", "group": "Cards", "default": "Pick an area" },
+    "text1":  { "type": "textarea", "label": "Step 1 text", "group": "Cards", "default": "Choose old Reyad, Diriyah, or a neighborhood you want to explore." },
+    "title2": { "type": "text", "label": "Step 2 title", "group": "Cards", "default": "Save a few stops" },
+    "text2":  { "type": "textarea", "label": "Step 2 text", "group": "Cards", "default": "Add a landmark, a place to eat, and somewhere to take a break." },
+    "title3": { "type": "text", "label": "Step 3 title", "group": "Cards", "default": "Build the route" },
+    "text3":  { "type": "textarea", "label": "Step 3 text", "group": "Cards", "default": "Group nearby places and leave time to move between them." },
+    "title4": { "type": "text", "label": "Step 4 title", "group": "Cards", "default": "Head out" },
+    "text4":  { "type": "textarea", "label": "Step 4 text", "group": "Cards", "default": "Keep the route handy and leave room for a stop you discover along the way." },
     "background": { "type": "color", "label": "Background", "group": "Colors", "default": "#101110", "token": "background" },
     "text":       { "type": "color", "label": "Text", "group": "Colors", "default": "#F2F2EE", "token": "text" },
     "accent":     { "type": "color", "label": "Accent", "group": "Colors", "default": "#C6F432", "token": "primary" },
@@ -27,16 +27,16 @@
   },
   "i18n": {
     "ar": {
-      "eyebrow": "بيشتغل إزاي",
-      "headline": "من أول مكالمة ليوم الإطلاق في أربع خطوات واضحة.",
-      "title1": "نفهم",
-      "text1": "بنسمع الأول: الأهداف والجمهور والقيود، ونحولهم لبريف واضح الكل متفق عليه.",
-      "title2": "نصمم",
-      "text2": "اتجاهات ونماذج ومحتوى حقيقي، بنراجعها معاك كل أسبوع لحد ما توصل.",
-      "title3": "نبني",
-      "text3": "كود جاهز للإنتاج ومتجرب على كل الأجهزة، وفريقك معانا خطوة بخطوة.",
-      "title4": "نطلق",
-      "text4": "إطلاق هادي، ونتايج بتتقاس، وخطة للي جاي."
+      "eyebrow": "خطّط لزيارة",
+      "headline": "رتّب جولتك في الرياض",
+      "title1": "اختر المنطقة",
+      "text1": "اختر الرياض القديمة أو الدرعية أو حيًّا ترغب في استكشافه.",
+      "title2": "احفظ بعض المحطات",
+      "text2": "أضف معلمًا ومكانًا للأكل ومكانًا للاستراحة.",
+      "title3": "رتّب المسار",
+      "text3": "اجمع الأماكن القريبة واترك وقتًا للتنقل بينها.",
+      "title4": "انطلق",
+      "text4": "خلي المسار في متناولك واترك وقتًا لمحطة تكتشفها في الطريق."
     }
   }
 }

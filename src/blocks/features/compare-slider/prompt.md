@@ -11,7 +11,7 @@ A before/after comparison that feels physical. A handle splits two pixel-aligned
 ## Content (use verbatim)
 - Eyebrow "{{=eyebrow}}", heading (h2) "{{=headline}}", intro "{{=subheadline}}". Centered.
 - Labels: "{{=beforeLabel}}" (dark glass pill, top-start) and "{{=afterLabel}}" (accent pill, top-end).
-- Images: before {{#if beforeUrl}}`{{=beforeUrl}}`{{else}}a built-in grey wireframe of a landing page (logo box, dashed nav, "[ Headline goes here ]", crossed image box){{/if}}; after {{#if afterUrl}}`{{=afterUrl}}`{{else}}the same layout finished: brand name, a real headline, an accent CTA with glow, a gradient art panel with a white stat card and a sparkline{{/if}}.
+- Images: before {{#if beforeUrl}}`{{=beforeUrl}}`{{else}}a built-in grey wireframe of a landing page (logo box, dashed nav, placeholder heading, crossed image box){{/if}}; after {{#if afterUrl}}`{{=afterUrl}}`{{else}}the same layout finished with brand "{{=mockBrand}}", headline "{{=mockHeadline}}", links "{{=mockLinks}}", an accent CTA with glow, and a gradient art panel with the stat "{{=mockStat}}" and a sparkline{{/if}}.
 
 ## Export
 `CompareSlider({ before, after, beforeLabel, afterLabel, label, start, hint, accent, text })` takes any two nodes.

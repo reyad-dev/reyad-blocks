@@ -15,13 +15,13 @@ import {
 
 // @options-start
 const defaults = {
-  eyebrow: "Creative direction · 2026",
-  headline: "Ideas that keep turning heads.",
-  highlight: "turning heads",
-  subheadline: "A studio for brands that refuse to sit still. Drag the ring, or let it drift.",
-  ctaLabel: "Explore the work",
-  cardLabels: "Motion, Type, Color, Depth, Rhythm, Light, Texture, Space",
-  facingLabel: "Now facing",
+  eyebrow: "Reyad in eight stops",
+  headline: "See Reyad from every angle",
+  highlight: "every angle",
+  subheadline: "Spin through ideas for your next day out, from old streets to the skyline.",
+  ctaLabel: "Explore the stops",
+  cardLabels: "Al Masmak, Souq Al Zal, At-Turaif, National Museum, Wadi Hanifah, Saudi Coffee, Kingdom Centre, Reyad at Night",
+  facingLabel: "In view",
   background: "#0A0A12",
   text: "#F4F3FF",
   primary: "#FF6B3D",

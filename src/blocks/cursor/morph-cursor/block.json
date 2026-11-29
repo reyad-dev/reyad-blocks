@@ -8,12 +8,12 @@
   "status": "stable",
   "added": "2026-10-25",
   "options": {
-    "headline":     { "type": "text", "label": "Headline", "group": "Content", "default": "Move your cursor around." },
-    "body":         { "type": "textarea", "label": "Body text", "group": "Content", "default": "Hover this paragraph and the cursor narrows into a caret. Buttons get a magnetic outline, media gets a label." },
-    "viewLabel":    { "type": "text", "label": "Media label", "group": "Content", "default": "View" },
-    "dragLabel":    { "type": "text", "label": "Strip label", "group": "Content", "default": "Drag" },
-    "primaryLabel": { "type": "text", "label": "Primary button", "group": "Content", "default": "Get started" },
-    "secondaryLabel": { "type": "text", "label": "Secondary button", "group": "Content", "default": "Read docs" },
+    "headline":     { "type": "text", "label": "Headline", "group": "Content", "default": "Find your next stop in Reyad" },
+    "body":         { "type": "textarea", "label": "Body text", "group": "Content", "default": "Start among the old streets of central Reyad, then slow down for coffee or stay out for skyline views." },
+    "viewLabel":    { "type": "text", "label": "Media label", "group": "Content", "default": "View place" },
+    "dragLabel":    { "type": "text", "label": "Strip label", "group": "Content", "default": "Explore" },
+    "primaryLabel": { "type": "text", "label": "Primary button", "group": "Content", "default": "Explore neighborhoods" },
+    "secondaryLabel": { "type": "text", "label": "Secondary button", "group": "Content", "default": "Read the city guide" },
     "touchHint":    { "type": "text", "label": "Touch hint", "group": "Content", "default": "Custom cursors only appear with a mouse or trackpad." },
     "stage":        { "type": "color", "label": "Stage", "group": "Colors", "default": "#F3EFE7", "token": "background" },
     "surface":      { "type": "color", "label": "Cards", "group": "Colors", "default": "#FFFFFF", "token": "surface" },
@@ -26,12 +26,12 @@
   },
   "i18n": {
     "ar": {
-      "headline": "حرّك الماوس في كل حتة.",
-      "body": "عدّي على الفقرة دي والمؤشر هيتحول لخط كتابة. الزراير بتاخد إطار مغناطيسي، والصور بتاخد كلمة.",
-      "viewLabel": "شوف",
-      "dragLabel": "اسحب",
-      "primaryLabel": "ابدأ دلوقتي",
-      "secondaryLabel": "اقرا الدوكس",
+      "headline": "اكتشف محطتك المقبلة في الرياض",
+      "body": "ابدأ من شوارع وسط الرياض القديمة، ثم خذ استراحة للقهوة أو أكمل جولتك لمشاهدة أفق المدينة.",
+      "viewLabel": "شاهد المكان",
+      "dragLabel": "استكشف",
+      "primaryLabel": "استكشف الأحياء",
+      "secondaryLabel": "اقرأ دليل المدينة",
       "touchHint": "المؤشر المخصص بيظهر بس مع الماوس أو التاتش باد."
     }
   }

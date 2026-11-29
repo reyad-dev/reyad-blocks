@@ -5,7 +5,7 @@ import { Check } from "lucide-react";
 // @options-start
 const defaults = {
   stage: "#0E1422", surface: "#192235", text: "#F1F5FF", accent: "#A4B7FF",
-  checkboxLabel: "I agree to the terms", checkboxHint: "A checkbox for consent and selection.", switchLabel: "Email notifications", switchHint: "A switch for an immediate on or off setting.", onLabel: "On", offLabel: "Off", disabled: false, duration: 0.18,
+  checkboxLabel: "Save this stop to my Reyad route", checkboxHint: "Keep the stop in your itinerary.", switchLabel: "Reyad weekend updates", switchHint: "Choose whether to receive new ideas for your weekend.", onLabel: "On", offLabel: "Off", disabled: false, duration: 0.18,
 };
 // @options-end
 

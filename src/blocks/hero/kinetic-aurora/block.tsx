@@ -3,11 +3,11 @@ import { motion, MotionConfig, useMotionTemplate, useMotionValue, useSpring } fr
 
 // @options-start
 const defaults = {
-  headline: "Ship interfaces that feel alive",
-  subheadline: "Motion-first sections you can paste into any stack, or hand to your AI agent as a precise brief.",
-  ctaLabel: "Start building",
+  headline: "Reyad, one neighborhood at a time",
+  subheadline: "Find historic streets, new galleries, and quiet coffee stops across the city.",
+  ctaLabel: "Explore neighborhoods",
   showBadge: true,
-  badgeText: "New: 40 motion blocks",
+  badgeText: "Reyad Guide",
   align: "center",
   background: "#070A1A",
   auroraA: "#6D5BFF",

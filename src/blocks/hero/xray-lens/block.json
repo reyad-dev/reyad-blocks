@@ -8,12 +8,12 @@
   "status": "stable",
   "added": "2026-10-24",
   "options": {
-    "eyebrow":      { "type": "text", "label": "Eyebrow", "group": "Content", "default": "Product design studio" },
-    "headline":     { "type": "text", "label": "Headline", "group": "Content", "default": "Beautiful on the surface. Precise underneath." },
-    "subheadline":  { "type": "textarea", "label": "Subheadline", "group": "Content", "default": "Move the lens across the page to see the grid, measurements and structure behind every pixel." },
-    "ctaLabel":     { "type": "text", "label": "Button label", "group": "Content", "default": "Start a project" },
-    "toggleLabel":  { "type": "text", "label": "Blueprint toggle", "group": "Content", "default": "Blueprint view" },
-    "stat":         { "type": "text", "label": "Stat pill", "group": "Content", "default": "+128% engagement" },
+    "eyebrow":      { "type": "text", "label": "Eyebrow", "group": "Content", "default": "Reyad route planner" },
+    "headline":     { "type": "text", "label": "Headline", "group": "Content", "default": "See how a Reyad route comes together" },
+    "subheadline":  { "type": "textarea", "label": "Subheadline", "group": "Content", "default": "Move the lens to see the layout behind this sample itinerary." },
+    "ctaLabel":     { "type": "text", "label": "Button label", "group": "Content", "default": "Explore the itinerary" },
+    "toggleLabel":  { "type": "text", "label": "Blueprint toggle", "group": "Content", "default": "Show route layout" },
+    "stat":         { "type": "text", "label": "Stat pill", "group": "Content", "default": "4 suggested stops" },
     "paper":        { "type": "color", "label": "Paper", "group": "Colors", "default": "#F3EFE7" },
     "ink":          { "type": "color", "label": "Ink", "group": "Colors", "default": "#16130F" },
     "accent":       { "type": "color", "label": "Accent", "group": "Colors", "default": "#FF5B2E", "token": "primary" },
@@ -26,12 +26,12 @@
   },
   "i18n": {
     "ar": {
-      "eyebrow": "استوديو تصميم منتجات",
-      "headline": "شكل جميل من برّه. ودقة من جوّه.",
-      "subheadline": "حرّك العدسة على الصفحة وشوف الجريد والمقاسات والهيكل اللي ورا كل بكسل.",
-      "ctaLabel": "ابدأ مشروعك",
-      "toggleLabel": "وضع المخطط",
-      "stat": "+128% تفاعل"
+      "eyebrow": "مخطط مسارات الرياض",
+      "headline": "شاهد كيف يترتّب مسار في الرياض",
+      "subheadline": "حرّك العدسة لتشاهد ترتيب عناصر هذا المسار التوضيحي.",
+      "ctaLabel": "استكشف خطة الجولة",
+      "toggleLabel": "اعرض تخطيط المسار",
+      "stat": "٤ محطات مقترحة"
     }
   }
 }

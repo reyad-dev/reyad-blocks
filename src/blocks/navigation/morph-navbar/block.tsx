@@ -3,11 +3,12 @@ import { AnimatePresence, LayoutGroup, motion, MotionConfig } from "framer-motio
 
 // @options-start
 const defaults = {
-  brand: "Northwind",
-  links: "Work, Services, Studio, Journal",
-  ctaLabel: "Let's talk",
+  brand: "Reyad Guide",
+  links: "Districts, Landmarks, Culture, Dining",
+  ctaLabel: "Explore Reyad",
   menuLabel: "Menu",
-  pageTitle: "Scroll this preview to watch the bar morph.",
+  pageTitle: "Get to know Reyad",
+  pageDescription: "Explore the city's neighborhoods, landmarks, cultural spaces, and places to eat.",
   stage: "#0E0F14",
   bar: "#1A1C24",
   text: "#F4F5F8",
@@ -15,6 +16,17 @@ const defaults = {
   bounce: 0.25,
 };
 // @options-end
+
+const sectionDescriptions = new Map([
+  ["Districts", "Walk through the old city center or explore the streets of Reyad’s newer neighborhoods."],
+  ["Landmarks", "Discover the city’s history at Al Masmak Palace and its modern skyline at Kingdom Centre."],
+  ["Culture", "Explore Saudi heritage at the National Museum and discover local art in the city’s galleries."],
+  ["Dining", "Try Najdi dishes, stop for Saudi coffee, or find somewhere to share a meal with friends."],
+  ["الأحياء", "تمشَّ في وسط الرياض القديم واستكشف شوارع أحيائها الحديثة."],
+  ["المعالم", "تعرّف على تاريخ الرياض في قصر المصمك وشاهد أفقها الحديث عند برج المملكة."],
+  ["الثقافة", "تعرّف على التراث السعودي في المتحف الوطني واكتشف الفن المحلي في معارض المدينة."],
+  ["المطاعم", "جرّب أطباق المطبخ النجدي، أو خذ استراحة مع القهوة السعودية، أو شارك أصدقاءك وجبة."],
+]);
 
 type NavItem = { label: string; href: string };
 type NavbarProps = {
@@ -72,17 +84,15 @@ export function MorphNavbar({ brand, items, active, onNavigate, ctaLabel, onCta,
         layout
         aria-label={brand}
         transition={spring}
-        className={`pointer-events-auto w-full overflow-hidden border backdrop-blur-xl ${compact && !open ? "max-w-[600px]" : "max-w-[880px]"}`}
+        className={`@container pointer-events-auto w-full overflow-hidden border backdrop-blur-xl ${compact && !open ? "max-w-[720px]" : "max-w-[880px]"}`}
         style={{ borderRadius: open ? 26 : 32, background: `${bar}E6`, borderColor: `${text}14`, color: text, boxShadow: compact ? "0 18px 40px -18px rgba(0,0,0,.7)" : "0 0 0 rgba(0,0,0,0)" }}
       >
         <motion.div layout="position" transition={spring} className={`flex items-center gap-3 ps-4 pe-2 ${compact && !open ? "h-12" : "h-14"}`}>
-          <a href="#" onClick={navigate("#")} className="flex shrink-0 items-center gap-2 rounded-full text-sm font-semibold outline-none focus-visible:ring-2" style={{ outlineColor: accent }}>
-            <motion.span className="grid size-7 place-items-center rounded-full" style={{ background: accent }} animate={{ rotate: compact ? 90 : 0 }} transition={spring}>
-              <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden>
-                <path d="M2 12V2l10 10V2" fill="none" stroke={bar} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
+          <a href="#" onClick={navigate("#")} className="flex min-w-0 items-center gap-2 rounded-full text-sm font-semibold outline-none focus-visible:ring-2" style={{ outlineColor: accent }}>
+            <motion.span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full text-xs font-bold" style={{ background: accent, color: bar }} animate={{ scale: compact ? 0.88 : 1 }} transition={spring}>
+              {Array.from(brand.trim())[0]?.toUpperCase()}
             </motion.span>
-            {brand}
+            <span className="truncate">{brand}</span>
           </a>
 
           <LayoutGroup id={`${uid}-links`}>
@@ -112,7 +122,7 @@ export function MorphNavbar({ brand, items, active, onNavigate, ctaLabel, onCta,
             <button
               type="button"
               onClick={onCta}
-              className="group relative ms-auto hidden h-10 items-center gap-2 overflow-hidden rounded-full px-5 text-sm font-semibold outline-none transition-transform active:scale-95 focus-visible:ring-2 @md:inline-flex @2xl:ms-0"
+              className="group relative ms-auto hidden h-10 shrink-0 items-center gap-2 overflow-hidden rounded-full px-4 text-sm font-semibold outline-none transition-transform active:scale-95 focus-visible:ring-2 @md:inline-flex @2xl:ms-0"
               style={{ background: text, color: bar }}
             >
               <span aria-hidden className="absolute inset-0 translate-y-full rounded-full transition-transform duration-300 ease-out group-hover:translate-y-0" style={{ background: accent }} />
@@ -127,7 +137,7 @@ export function MorphNavbar({ brand, items, active, onNavigate, ctaLabel, onCta,
             aria-controls={`${uid}-panel`}
             aria-label={menuLabel}
             onClick={() => setOpen((v) => !v)}
-            className="relative ms-auto grid size-10 shrink-0 place-items-center rounded-full outline-none focus-visible:ring-2 @md:ms-0 @2xl:hidden"
+            className={`relative ms-auto grid size-10 shrink-0 place-items-center rounded-full outline-none focus-visible:ring-2 @2xl:hidden ${ctaLabel ? "@md:ms-0" : ""}`}
             style={{ background: `${text}12` }}
           >
             <motion.span className="absolute h-[1.5px] w-4 rounded-full" style={{ background: text }} animate={open ? { rotate: 45, y: 0 } : { rotate: 0, y: -3 }} transition={spring} />
@@ -152,15 +162,12 @@ export function MorphNavbar({ brand, items, active, onNavigate, ctaLabel, onCta,
                     <a
                       ref={i === 0 ? firstLink : undefined}
                       href={item.href}
-                      onClick={navigate(item.href)}
+                    onClick={navigate(item.href)}
                       aria-current={active === item.href ? "page" : undefined}
                       className="group flex items-center justify-between rounded-2xl px-3 py-3 text-2xl font-semibold tracking-tight outline-none transition-colors hover:bg-white/5 focus-visible:bg-white/5"
                     >
-                      <span className="flex items-center gap-3">
-                        <span className="font-mono text-[11px] font-medium opacity-40">{String(i + 1).padStart(2, "0")}</span>
-                        {item.label}
-                      </span>
-                      <span className="size-2 rounded-full transition-transform group-hover:scale-150" style={{ background: active === item.href ? accent : `${text}26` }} />
+                      {item.label}
+                      <span aria-hidden className="ms-3 size-2 shrink-0 rounded-full transition-transform group-hover:scale-150" style={{ background: active === item.href ? accent : `${text}26` }} />
                     </a>
                   </motion.li>
                 ))}
@@ -169,8 +176,8 @@ export function MorphNavbar({ brand, items, active, onNavigate, ctaLabel, onCta,
                 <motion.button
                   type="button"
                   onClick={() => {
-                    onCta?.();
                     close(true);
+                    onCta?.();
                   }}
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -191,15 +198,31 @@ export function MorphNavbar({ brand, items, active, onNavigate, ctaLabel, onCta,
 
 export default function MorphNavbarDemo(props: Partial<typeof defaults>) {
   const o = { ...defaults, ...props };
+  const id = useId();
   const items = o.links
     .split(",")
     .map((l) => l.trim())
     .filter(Boolean)
-    .map((label, i) => ({ label, href: `#section-${i + 1}` }));
+    .map((label, i) => ({ label, href: `#${id}-section-${i + 1}` }));
   const [active, setActive] = useState(items[0]?.href);
   const [compact, setCompact] = useState(false);
   const [hidden, setHidden] = useState(false);
   const last = useRef(0);
+  const preview = useRef<HTMLDivElement>(null);
+
+  const goTo = (href: string) => {
+    const scrollArea = preview.current;
+    const heading = document.getElementById(href === "#" ? `${id}-title` : href.slice(1));
+    if (!scrollArea || !heading) return;
+
+    const top = href === "#" ? 0 : scrollArea.scrollTop + heading.getBoundingClientRect().top - scrollArea.getBoundingClientRect().top - 88;
+    scrollArea.scrollTop = top;
+    last.current = scrollArea.scrollTop;
+    setCompact(last.current > 40);
+    setHidden(false);
+    setActive(href === "#" ? items[0]?.href : href);
+    heading.focus({ preventScroll: true });
+  };
 
   const onScroll = (e: UIEvent<HTMLDivElement>) => {
     const y = e.currentTarget.scrollTop;
@@ -218,9 +241,10 @@ export default function MorphNavbarDemo(props: Partial<typeof defaults>) {
           active={active}
           onNavigate={(href, e) => {
             e.preventDefault();
-            setActive(href);
+            goTo(href);
           }}
-          ctaLabel={o.ctaLabel}
+          ctaLabel={items.length ? o.ctaLabel : undefined}
+          onCta={() => goTo(items[0]?.href ?? "#")}
           menuLabel={o.menuLabel}
           compact={compact}
           hidden={hidden}
@@ -229,16 +253,18 @@ export default function MorphNavbarDemo(props: Partial<typeof defaults>) {
           accent={o.accent}
           bounce={o.bounce}
         />
-        <div onScroll={onScroll} className="h-full overflow-y-auto">
-          <div className="mx-auto max-w-3xl px-6 pb-20 pt-32">
-            <p className="max-w-lg text-3xl font-semibold leading-tight tracking-tight @2xl:text-5xl">{o.pageTitle}</p>
-            <div className="mt-10 grid grid-cols-1 gap-3 @md:grid-cols-2" aria-hidden>
-              {Array.from({ length: 8 }, (_, i) => (
-                <div key={i} className="rounded-2xl border p-5" style={{ borderColor: `${o.text}12`, background: i === 1 ? `${o.accent}14` : `${o.text}05` }}>
-                  <div className="h-24 rounded-xl" style={{ background: `linear-gradient(135deg, ${o.text}0F, transparent)` }} />
-                  <div className="mt-4 h-2.5 w-2/3 rounded-full" style={{ background: `${o.text}1A` }} />
-                  <div className="mt-2 h-2.5 w-1/2 rounded-full" style={{ background: `${o.text}0F` }} />
-                </div>
+        <div ref={preview} onScroll={onScroll} className="h-full overflow-y-auto [scrollbar-width:thin]" style={{ scrollbarColor: `${o.text}52 transparent` }}>
+          <div className="mx-auto max-w-3xl px-6 pb-32 pt-32">
+            <h2 id={`${id}-title`} tabIndex={-1} className="max-w-lg text-3xl font-semibold leading-tight @2xl:text-5xl">{o.pageTitle}</h2>
+            <p className="mt-3 max-w-lg text-sm leading-relaxed" style={{ color: `${o.text}BF` }}>{o.pageDescription}</p>
+            <div className="mt-8 grid grid-cols-1 gap-3 @md:grid-cols-2">
+              {items.map(({ href, label }, i) => (
+                <section key={href} className="min-h-40 rounded-2xl border p-5" style={{ borderColor: `${o.text}12`, background: i === 1 ? `${o.accent}14` : `${o.text}05` }}>
+                  <h3 id={href.slice(1)} tabIndex={-1} className="text-lg font-semibold">{label}</h3>
+                  {sectionDescriptions.has(label) && (
+                    <p className="mt-2 text-sm leading-relaxed" style={{ color: `${o.text}BF` }}>{sectionDescriptions.get(label)}</p>
+                  )}
+                </section>
               ))}
             </div>
           </div>

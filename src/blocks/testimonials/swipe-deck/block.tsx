@@ -3,8 +3,12 @@ import { motion, MotionConfig, useMotionValue, useTransform, type PanInfo } from
 
 // @options-start
 const defaults = {
-  title: "People ship faster with it",
-  intro: "Drag a card aside to read the next one.",
+  title: "Notes from a Reyad weekend",
+  intro: "Swipe through sample impressions from a weekend in the city.",
+  quote1: "Noura Salem | Weekend visitor | We walked through old Reyad, then paused for coffee near the market.",
+  quote2: "Omar Nasser | Museum visitor | We left the museum with plenty of time to wander around the historical center.",
+  quote3: "Lina Saad | Family outing | Keeping the afternoon to one neighborhood made the day feel relaxed.",
+  quote4: "Faisal Ali | City walker | We saved the skyline for the evening and stayed out longer than we planned.",
   background: "#F2EEE6",
   ink: "#1B1A17",
   cardColor: "#FFFFFF",
@@ -18,16 +22,15 @@ const defaults = {
 
 type Opts = typeof defaults;
 
-const QUOTES = [
-  { quote: "I pasted the prompt into my agent and got the exact section from the preview on the first try.", name: "Mariam Haddad", role: "Indie maker" },
-  { quote: "The motion feels hand-tuned. Clients notice it before they notice anything else.", name: "Omar Fathy", role: "Freelance designer" },
-  { quote: "We replaced half our landing page in an afternoon and the bounce rate dropped the same week.", name: "Lina Park", role: "Growth lead, Driftly" },
-  { quote: "Finally a library that gives me the brief as well as the code. My agent stopped guessing.", name: "Youssef Amin", role: "Full-stack developer" },
-];
+type VisitorNote = { name: string; role: string; quote: string };
 
 export default function SwipeDeck(props: Partial<Opts>) {
   const o = { ...defaults, ...props };
-  const [order, setOrder] = useState(() => QUOTES.map((_, i) => i));
+  const quotes = [o.quote1, o.quote2, o.quote3, o.quote4].map((line): VisitorNote => {
+    const [name = "", role = "", quote = ""] = line.split("|").map((part) => part.trim());
+    return { name, role, quote };
+  });
+  const [order, setOrder] = useState(() => quotes.map((_, i) => i));
   const [paused, setPaused] = useState(false);
   const next = () => setOrder((cur) => [...cur.slice(1), cur[0]]);
 
@@ -45,7 +48,7 @@ export default function SwipeDeck(props: Partial<Opts>) {
             <h2 className="text-4xl font-semibold leading-[1.05] tracking-tight @3xl:text-6xl">{o.title}</h2>
             <p className="mt-5 max-w-sm text-lg opacity-60">{o.intro}</p>
             <div className="mt-8 flex gap-2" aria-hidden>
-              {QUOTES.map((_, i) => (
+              {quotes.map((_, i) => (
                 <motion.span
                   key={i}
                   className="h-1.5 rounded-full"
@@ -63,7 +66,7 @@ export default function SwipeDeck(props: Partial<Opts>) {
             aria-live="polite"
           >
             {order
-              .map((qi, pos) => <DeckCard key={qi} o={o} item={QUOTES[qi]} pos={pos} total={order.length} onSend={next} />)
+              .map((qi, pos) => <DeckCard key={qi} o={o} item={quotes[qi]} pos={pos} total={order.length} onSend={next} />)
               .reverse()}
           </div>
         </div>
@@ -72,7 +75,7 @@ export default function SwipeDeck(props: Partial<Opts>) {
   );
 }
 
-function DeckCard({ o, item, pos, total, onSend }: { o: Opts; item: (typeof QUOTES)[number]; pos: number; total: number; onSend: () => void }) {
+function DeckCard({ o, item, pos, total, onSend }: { o: Opts; item: VisitorNote; pos: number; total: number; onSend: () => void }) {
   const top = pos === 0;
   const x = useMotionValue(0);
   const dragRotate = useTransform(x, [-220, 220], [-16, 16]);

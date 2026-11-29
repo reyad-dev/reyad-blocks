@@ -3,9 +3,9 @@ import { MotionConfig, useReducedMotion } from "framer-motion";
 
 // @options-start
 const defaults = {
-  title: "Built to scale",
-  headline: "Every pixel, everywhere",
-  subline: "The frame opens up as you scroll and hands the whole stage to your media.",
+  title: "Reyad up close",
+  headline: "A wider view of Reyad",
+  subline: "Follow the frame into a closer look at the city’s changing skyline.",
   scrollHint: "Scroll inside the frame",
   startWidth: 42,
   startHeight: 58,

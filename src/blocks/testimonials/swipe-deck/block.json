@@ -8,8 +8,12 @@
   "status": "stable",
   "added": "2026-10-21",
   "options": {
-    "title":      { "type": "text", "label": "Title", "group": "Content", "default": "People ship faster with it" },
-    "intro":      { "type": "textarea", "label": "Intro", "group": "Content", "default": "Drag a card aside to read the next one." },
+    "title":      { "type": "text", "label": "Title", "group": "Content", "default": "Notes from a Reyad weekend" },
+    "intro":      { "type": "textarea", "label": "Intro", "group": "Content", "default": "Swipe through sample impressions from a weekend in the city." },
+    "quote1":      { "type": "text", "label": "Note 1 (name | role | quote)", "group": "Content", "default": "Noura Salem | Weekend visitor | We walked through old Reyad, then paused for coffee near the market." },
+    "quote2":      { "type": "text", "label": "Note 2 (name | role | quote)", "group": "Content", "default": "Omar Nasser | Museum visitor | We left the museum with plenty of time to wander around the historical center." },
+    "quote3":      { "type": "text", "label": "Note 3 (name | role | quote)", "group": "Content", "default": "Lina Saad | Family outing | Keeping the afternoon to one neighborhood made the day feel relaxed." },
+    "quote4":      { "type": "text", "label": "Note 4 (name | role | quote)", "group": "Content", "default": "Faisal Ali | City walker | We saved the skyline for the evening and stayed out longer than we planned." },
     "background": { "type": "color", "label": "Background", "group": "Colors", "default": "#F2EEE6", "token": "background" },
     "ink":        { "type": "color", "label": "Text", "group": "Colors", "default": "#1B1A17", "token": "text" },
     "cardColor":  { "type": "color", "label": "Card", "group": "Colors", "default": "#FFFFFF", "token": "surface" },
@@ -21,8 +25,12 @@
   },
   "i18n": {
     "ar": {
-      "title": "الناس بتشحن أسرع بيه",
-      "intro": "اسحب الكارت على جنب عشان تقرا اللي بعده."
+      "title": "ملاحظات من عطلة في الرياض",
+      "intro": "اسحب البطاقات لقراءة أمثلة على انطباعات زوار المدينة.",
+      "quote1": "نورة سالم | زيارة في عطلة | تمشّينا في الرياض القديمة ثم توقفنا للقهوة قرب السوق.",
+      "quote2": "عمر ناصر | زيارة متحف | خرجنا من المتحف وكان معنا وقت كافٍ للتجوّل حول المركز التاريخي.",
+      "quote3": "لينا سعد | طلعة عائلية | خصصنا فترة العصر لحي واحد واستمتعنا بوقتنا من غير استعجال.",
+      "quote4": "فيصل علي | جولة مشي | تركنا إطلالة الأبراج للمساء وبقينا خارج البيت أكثر مما خططنا له."
     }
   }
 }

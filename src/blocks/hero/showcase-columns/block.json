@@ -8,15 +8,15 @@
   "status": "stable",
   "added": "2026-10-25",
   "options": {
-    "eyebrow":      { "type": "text", "label": "Eyebrow", "group": "Content", "default": "Design & build studio" },
-    "headline":     { "type": "text", "label": "Headline", "group": "Content", "default": "We make brands impossible to scroll past." },
-    "underline":    { "type": "text", "label": "Underlined word", "group": "Content", "default": "impossible", "hint": "Must appear inside the headline." },
-    "subheadline":  { "type": "textarea", "label": "Subheadline", "group": "Content", "default": "Websites, products and campaigns for teams that would rather be remembered than blend in." },
-    "ctaPrimary":   { "type": "text", "label": "Primary button", "group": "Content", "default": "Start a project" },
-    "ctaSecondary": { "type": "text", "label": "Secondary link", "group": "Content", "default": "See all work" },
-    "proof":        { "type": "text", "label": "Social proof", "group": "Content", "default": "Trusted by 2,000+ teams" },
-    "cardTitles":   { "type": "text", "label": "Card titles (comma separated)", "group": "Cards", "default": "Northwind, Lumen, Atlas, Kinetic, Orbit, Fable, Prism, Nova, Halo" },
-    "cardTags":     { "type": "text", "label": "Card tags (comma separated)", "group": "Cards", "default": "Brand, Web, Product, Motion, App, Campaign" },
+    "eyebrow":      { "type": "text", "label": "Eyebrow", "group": "Content", "default": "The Reyad Guide" },
+    "headline":     { "type": "text", "label": "Headline", "group": "Content", "default": "Make a weekend of exploring Reyad" },
+    "underline":    { "type": "text", "label": "Underlined word", "group": "Content", "default": "exploring Reyad", "hint": "Must appear inside the headline." },
+    "subheadline":  { "type": "textarea", "label": "Subheadline", "group": "Content", "default": "Make a shortlist of places to go, things to see, and stops to share with friends." },
+    "ctaPrimary":   { "type": "text", "label": "Primary button", "group": "Content", "default": "Plan a weekend" },
+    "ctaSecondary": { "type": "text", "label": "Secondary link", "group": "Content", "default": "Browse places" },
+    "proof":        { "type": "text", "label": "Social proof", "group": "Content", "default": "Walking routes, culture, and food" },
+    "cardTitles":   { "type": "text", "label": "Card titles (comma separated)", "group": "Cards", "default": "Al Masmak, Souq Al Zal, Diriyah, National Museum, Wadi Hanifah, Saudi Coffee, Kingdom Centre, Najdi Dining, Reyad at Night" },
+    "cardTags":     { "type": "text", "label": "Card tags (comma separated)", "group": "Cards", "default": "Heritage, Markets, Architecture, Culture, Outdoors, Coffee, Skyline, Dining, Evening" },
     "background":   { "type": "color", "label": "Background", "group": "Colors", "default": "#F4F1EC" },
     "text":         { "type": "color", "label": "Text", "group": "Colors", "default": "#141414" },
     "color1":       { "type": "color", "label": "Color 1", "group": "Colors", "default": "#FF6B4A", "token": "primary" },
@@ -27,15 +27,15 @@
   },
   "i18n": {
     "ar": {
-      "eyebrow": "استوديو تصميم وتطوير",
-      "headline": "بنعمل براندات مستحيل حد يعدّي عليها.",
-      "underline": "مستحيل",
-      "subheadline": "مواقع ومنتجات وحملات لفرق عايزة الناس تفتكرها، مش تبقى زي الباقي.",
-      "ctaPrimary": "ابدأ مشروعك",
-      "ctaSecondary": "شوف كل الشغل",
-      "proof": "أكتر من 2,000 فريق بيثقوا فينا",
-      "cardTitles": "نورث, لومن, أطلس, كاينتك, أوربت, فابل, بريزم, نوفا, هالة",
-      "cardTags": "براند, ويب, منتج, موشن, تطبيق, حملة"
+      "eyebrow": "دليل الرياض",
+      "headline": "اقضِ عطلتك في استكشاف الرياض",
+      "underline": "استكشاف الرياض",
+      "subheadline": "جهّز قائمة قصيرة بالأماكن والمعالم والمحطات التي تود زيارتها مع الأصدقاء.",
+      "ctaPrimary": "خطّط لعطلتك",
+      "ctaSecondary": "تصفّح الأماكن",
+      "proof": "مسارات مشي وثقافة وأماكن للأكل",
+      "cardTitles": "المصمك, سوق الزل, الدرعية, المتحف الوطني, وادي حنيفة, القهوة السعودية, برج المملكة, المطبخ النجدي, الرياض ليلًا",
+      "cardTags": "تراث, أسواق, عمارة, ثقافة, طبيعة, قهوة, أفق الرياض, مطاعم, طلعات مسائية"
     }
   }
 }

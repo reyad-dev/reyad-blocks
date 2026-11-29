@@ -1,0 +1,18 @@
+---
+import Base from "../../layouts/Base.astro";
+import Gallery from "../../components/Gallery.astro";
+import { categoryLabel, galleryGroups } from "../../lib/gallery";
+import { blocks } from "../../lib/registry";
+
+export function getStaticPaths() {
+  const views = new Set([...galleryGroups.map((group) => group.id), ...blocks.map((block) => block.category)]);
+  return [...views].map((view) => ({ params: { view } }));
+}
+
+const { view } = Astro.params;
+const title = galleryGroups.find((group) => group.id === view)?.title ?? categoryLabel(view);
+---
+
+<Base title={title} galleryView={view}>
+  <Gallery view={view} />
+</Base>

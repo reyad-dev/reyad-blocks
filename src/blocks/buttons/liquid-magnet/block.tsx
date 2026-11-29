@@ -3,7 +3,7 @@ import { AnimatePresence, motion, MotionConfig, useSpring } from "framer-motion"
 
 // @options-start
 const defaults = {
-  label: "Hover me",
+  label: "Discover Reyad",
   shape: "pill",
   size: "lg",
   stage: "#0B0D17",

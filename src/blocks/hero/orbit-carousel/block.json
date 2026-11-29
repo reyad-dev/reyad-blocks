@@ -8,13 +8,13 @@
   "status": "stable",
   "added": "2026-10-24",
   "options": {
-    "eyebrow":     { "type": "text", "label": "Eyebrow", "group": "Content", "default": "Creative direction · 2026" },
-    "headline":    { "type": "text", "label": "Headline", "group": "Content", "default": "Ideas that keep turning heads." },
-    "highlight":   { "type": "text", "label": "Gradient phrase", "group": "Content", "default": "turning heads", "hint": "Must appear inside the headline." },
-    "subheadline": { "type": "textarea", "label": "Subheadline", "group": "Content", "default": "A studio for brands that refuse to sit still. Drag the ring, or let it drift." },
-    "ctaLabel":    { "type": "text", "label": "Button label", "group": "Content", "default": "Explore the work" },
-    "cardLabels":  { "type": "text", "label": "Card labels (comma separated)", "group": "Cards", "default": "Motion, Type, Color, Depth, Rhythm, Light, Texture, Space" },
-    "facingLabel": { "type": "text", "label": "Facing caption", "group": "Cards", "default": "Now facing" },
+    "eyebrow":     { "type": "text", "label": "Eyebrow", "group": "Content", "default": "Reyad in eight stops" },
+    "headline":    { "type": "text", "label": "Headline", "group": "Content", "default": "See Reyad from every angle" },
+    "highlight":   { "type": "text", "label": "Gradient phrase", "group": "Content", "default": "every angle", "hint": "Must appear inside the headline." },
+    "subheadline": { "type": "textarea", "label": "Subheadline", "group": "Content", "default": "Spin through ideas for your next day out, from old streets to the skyline." },
+    "ctaLabel":    { "type": "text", "label": "Button label", "group": "Content", "default": "Explore the stops" },
+    "cardLabels":  { "type": "text", "label": "Card labels (comma separated)", "group": "Cards", "default": "Al Masmak, Souq Al Zal, At-Turaif, National Museum, Wadi Hanifah, Saudi Coffee, Kingdom Centre, Reyad at Night" },
+    "facingLabel": { "type": "text", "label": "Facing caption", "group": "Cards", "default": "In view" },
     "background":  { "type": "color", "label": "Background", "group": "Colors", "default": "#0A0A12", "token": "background" },
     "text":        { "type": "color", "label": "Text", "group": "Colors", "default": "#F4F3FF", "token": "text" },
     "primary":     { "type": "color", "label": "Primary", "group": "Colors", "default": "#FF6B3D", "token": "primary" },
@@ -25,13 +25,13 @@
   },
   "i18n": {
     "ar": {
-      "eyebrow": "إخراج إبداعي · 2026",
-      "headline": "أفكار بتلفت الأنظار وبتفضل تلف.",
-      "highlight": "بتلفت الأنظار",
-      "subheadline": "استوديو للبراندات اللي مبتعرفش تقف مكانها. اسحب الحلقة أو سيبها تلف لوحدها.",
-      "ctaLabel": "استكشف الشغل",
-      "cardLabels": "حركة, خط, لون, عمق, إيقاع, ضوء, ملمس, مساحة",
-      "facingLabel": "قدامك دلوقتي"
+      "eyebrow": "الرياض في ثماني محطات",
+      "headline": "شاهد الرياض من كل زاوية",
+      "highlight": "كل زاوية",
+      "subheadline": "دوّر الحلقة لاستكشاف أفكار لطلعتك القادمة، من الشوارع القديمة إلى أفق المدينة.",
+      "ctaLabel": "استكشف المحطات",
+      "cardLabels": "المصمك, سوق الزل, حي الطريف, المتحف الوطني, وادي حنيفة, القهوة السعودية, برج المملكة, الرياض ليلًا",
+      "facingLabel": "في الواجهة"
     }
   }
 }

@@ -8,9 +8,9 @@
   "status": "stable",
   "added": "2026-10-25",
   "options": {
-    "eyebrow":    { "type": "text", "label": "Eyebrow", "group": "Content", "default": "Selected work" },
-    "headline":   { "type": "text", "label": "Headline", "group": "Content", "default": "A gallery that opens like a door." },
-    "items":      { "type": "textarea", "label": "Items (Title|Category, …)", "group": "Cards", "default": "Aurora|Brand, Monolith|Product, Tidal|Campaign, Ember|Brand, Lattice|Product, Drift|Campaign, Solace|Product, Vesper|Brand" },
+    "eyebrow":    { "type": "text", "label": "Eyebrow", "group": "Content", "default": "Reyad places gallery" },
+    "headline":   { "type": "text", "label": "Headline", "group": "Content", "default": "Eight stops around Reyad" },
+    "items":      { "type": "textarea", "label": "Items (Title|Category, …)", "group": "Cards", "default": "Al Masmak|Heritage, Souq Al Zal|Heritage, At-Turaif|Heritage, National Museum|Culture, Saudi coffee|Dining, Kingdom Centre|Skyline, Wadi Hanifah|Outdoors, Reyad at night|Skyline" },
     "allLabel":   { "type": "text", "label": "All filter label", "group": "Cards", "default": "All" },
     "imageUrls":  { "type": "textarea", "label": "Image URLs (optional, comma separated)", "group": "Cards", "default": "", "hint": "In the same order as the items. Empty uses generated art." },
     "closeLabel": { "type": "text", "label": "Close label", "group": "Content", "default": "Close" },
@@ -25,9 +25,9 @@
   },
   "i18n": {
     "ar": {
-      "eyebrow": "أعمال مختارة",
-      "headline": "معرض بيتفتح زي الباب.",
-      "items": "شفق|براند, مونوليث|منتج, مدّ|حملة, جمرة|براند, شبكة|منتج, انسياب|حملة, سكينة|منتج, مساء|براند",
+      "eyebrow": "معرض وجهات الرياض",
+      "headline": "ثماني محطات في الرياض وحولها",
+      "items": "المصمك|تراث, سوق الزل|تراث, حي الطريف|تراث, المتحف الوطني|ثقافة, القهوة السعودية|طعام, برج المملكة|أفق الرياض, وادي حنيفة|طبيعة, الرياض ليلًا|أفق الرياض",
       "allLabel": "الكل",
       "closeLabel": "إغلاق",
       "prevLabel": "السابق",

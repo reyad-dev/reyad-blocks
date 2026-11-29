@@ -51,25 +51,25 @@
       "type": "text",
       "label": "Checkbox Label",
       "group": "Content",
-      "default": "I agree to the terms"
+      "default": "Save this stop to my Reyad route"
     },
     "checkboxHint": {
       "type": "text",
       "label": "Checkbox Hint",
       "group": "Content",
-      "default": "A checkbox for consent and selection."
+      "default": "Keep the stop in your itinerary."
     },
     "switchLabel": {
       "type": "text",
       "label": "Switch Label",
       "group": "Content",
-      "default": "Email notifications"
+      "default": "Reyad weekend updates"
     },
     "switchHint": {
       "type": "text",
       "label": "Switch Hint",
       "group": "Content",
-      "default": "A switch for an immediate on or off setting."
+      "default": "Choose whether to receive new ideas for your weekend."
     },
     "onLabel": {
       "type": "text",
@@ -103,10 +103,10 @@
   },
   "i18n": {
     "ar": {
-      "checkboxLabel": "أوافق على الشروط",
-      "checkboxHint": "خانة للموافقة واختيار العناصر.",
-      "switchLabel": "إشعارات البريد",
-      "switchHint": "مفتاح لتفعيل أو إيقاف إعداد مباشرة.",
+      "checkboxLabel": "احفظ هذه المحطة في مساري بالرياض",
+      "checkboxHint": "احتفظ بالمحطة في خطة جولتك.",
+      "switchLabel": "تحديثات عطلة نهاية الأسبوع في الرياض",
+      "switchHint": "اختر ما إذا كنت ترغب في تلقي أفكار جديدة لعطلتك.",
       "onLabel": "مفعّل",
       "offLabel": "متوقف"
     }

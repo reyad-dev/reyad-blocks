@@ -5,7 +5,7 @@ import { Check, ChevronDown, Search } from "lucide-react";
 // @options-start
 const defaults = {
   stage: "#0E1422", surface: "#192235", text: "#F1F5FF", accent: "#A4B7FF",
-  label: "Country", placeholder: "Choose a country", searchLabel: "Search countries", empty: "No countries found.", choices: "Egypt\nSaudi Arabia\nUnited Arab Emirates\nUnited Kingdom\nUnited States", hint: "Search, or use the arrow keys to choose.", selectedLabel: "Selected", disabled: false, duration: 0.18,
+  label: "Reyad neighborhood", placeholder: "Choose a neighborhood", searchLabel: "Search neighborhoods", empty: "No neighborhoods found.", choices: "Al Olaya\nAl Malaz\nAl Murabba\nAl Batha\nAl Sulaymaniyah", hint: "Search, or use the arrow keys to choose.", selectedLabel: "Selected", disabled: false, duration: 0.18,
 };
 // @options-end
 

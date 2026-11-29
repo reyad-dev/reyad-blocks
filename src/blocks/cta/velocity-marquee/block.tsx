@@ -13,11 +13,11 @@ import {
 
 // @options-start
 const defaults = {
-  rowOne: "Design that moves",
-  rowTwo: "Code that ships",
+  rowOne: "Old streets and new views",
+  rowTwo: "One more stop in Reyad",
   separator: "✦",
-  ctaText: "Your next landing page is ten minutes away.",
-  ctaLabel: "Browse the blocks",
+  ctaText: "Pick a neighborhood for your next walk.",
+  ctaLabel: "Explore the city",
   background: "#D7FF3A",
   ink: "#0A0A0A",
   outline: true,

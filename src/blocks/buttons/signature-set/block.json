@@ -8,12 +8,12 @@
   "status": "stable",
   "added": "2026-10-24",
   "options": {
-    "beamLabel":    { "type": "text", "label": "Beam label", "group": "Content", "default": "Get started" },
-    "shimmerLabel": { "type": "text", "label": "Shimmer label", "group": "Content", "default": "Unlock Pro" },
-    "pushLabel":    { "type": "text", "label": "Push label", "group": "Content", "default": "Press me" },
-    "glowLabel":    { "type": "text", "label": "Glow label", "group": "Content", "default": "Follow the light" },
-    "arrowLabel":   { "type": "text", "label": "Arrow label", "group": "Content", "default": "Let's talk" },
-    "rollLabel":    { "type": "text", "label": "Roll label", "group": "Content", "default": "View the work" },
+    "beamLabel":    { "type": "text", "label": "Beam label", "group": "Content", "default": "Plan a visit" },
+    "shimmerLabel": { "type": "text", "label": "Shimmer label", "group": "Content", "default": "Explore Diriyah" },
+    "pushLabel":    { "type": "text", "label": "Push label", "group": "Content", "default": "Save this spot" },
+    "glowLabel":    { "type": "text", "label": "Glow label", "group": "Content", "default": "See Reyad at night" },
+    "arrowLabel":   { "type": "text", "label": "Arrow label", "group": "Content", "default": "Find your next stop" },
+    "rollLabel":    { "type": "text", "label": "Roll label", "group": "Content", "default": "Browse the guide" },
     "stage":        { "type": "color", "label": "Stage", "group": "Colors", "default": "#09090F", "token": "background" },
     "surface":      { "type": "color", "label": "Button surface", "group": "Colors", "default": "#14141F", "token": "surface" },
     "text":         { "type": "color", "label": "Text", "group": "Colors", "default": "#F5F5FA", "token": "text" },
@@ -24,12 +24,12 @@
   },
   "i18n": {
     "ar": {
-      "beamLabel": "ابدأ دلوقتي",
-      "shimmerLabel": "افتح النسخة برو",
-      "pushLabel": "اضغطني",
-      "glowLabel": "امشي ورا النور",
-      "arrowLabel": "يلا نتكلم",
-      "rollLabel": "شوف الشغل"
+      "beamLabel": "خطّط لزيارة",
+      "shimmerLabel": "استكشف الدرعية",
+      "pushLabel": "احفظ المكان",
+      "glowLabel": "شاهد الرياض ليلًا",
+      "arrowLabel": "اكتشف محطتك التالية",
+      "rollLabel": "تصفّح الدليل"
     }
   }
 }

@@ -3,12 +3,12 @@ import { motion, MotionConfig, useReducedMotion } from "framer-motion";
 
 // @options-start
 const defaults = {
-  beamLabel: "Get started",
-  shimmerLabel: "Unlock Pro",
-  pushLabel: "Press me",
-  glowLabel: "Follow the light",
-  arrowLabel: "Let's talk",
-  rollLabel: "View the work",
+  beamLabel: "Plan a visit",
+  shimmerLabel: "Explore Diriyah",
+  pushLabel: "Save this spot",
+  glowLabel: "See Reyad at night",
+  arrowLabel: "Find your next stop",
+  rollLabel: "Browse the guide",
   stage: "#09090F",
   surface: "#14141F",
   text: "#F5F5FA",
