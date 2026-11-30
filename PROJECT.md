@@ -300,6 +300,7 @@ The Dubai exhibition collection (6 blocks) and the spatial/architecture collecti
 - `robots.txt` under a GitHub Pages project path (`/blocks-code/robots.txt`) isn't read by crawlers. Submit the sitemap in Google Search Console, or use a custom domain.
 
 ## 11. Session log
+- **2026-11-30 · Bilingual README overhaul & screenshot refresh:** rewrote `README.md` (default English) and `README.ar.md` (Arabic RTL) with top language-switch links, full architecture/feature walkthrough, updated `blocks.reyad.site` links, and all 37 blocks listed; regenerated `public/og.png` (now showing 37 blocks) and refreshed `docs/screenshots/library.jpg`, `playground.jpg`, and `page-builder-arabic.jpg` from the current UI.
 - **2026-11-29 · Azure Static Web Apps CI/CD:** added `.github/workflows/azure-static-web-apps.yml` (Node 24 build + `skip_app_build: true` upload) and `public/staticwebapp.config.json`, configured GitHub secret `AZURE_STATIC_WEB_APPS_API_TOKEN_VICTORIOUS_SKY_0E5087100` and repo variable `SITE_URL=https://blocks.reyad.site`.
 - **2026-11-29 · Mobile + header categories:** fixed orbit-carousel arrows (glow overlay), mobile prompt/code drawer blow-out, bento equalizer overflow; named category strip with scroll-spy in the header; tighter lazy-mount margins.
 - **2026-11-28 · Isolation + lazy loading:** sealed Stage (contain + hash-link guard), lazy mount/unmount gallery, reelmark split + de-globalized, container-query fixes in 6 blocks.
