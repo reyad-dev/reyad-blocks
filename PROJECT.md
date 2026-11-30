@@ -6,7 +6,7 @@
 **Owner / author:** Reyad · GitHub `reyad-dev` · Repo: https://github.com/reyad-dev/blocks-code · Live: https://reyad-dev.github.io/blocks-code/
 
 **بالعربي باختصار:** مكتبة بلوكس وكومبوننتس متحركة ومبتكرة. كل بلوك له معاينة لايف، وتحته زرارين: **البرومت** لأي AI agent، و**الكود** الجاهز. فيه كمان:
-- **Studio Dock** عام، منه تتحكم في ألوان البراند، وإحساس الحركة (هادي / حيوي / مجنون)، والعربي RTL
+- **Studio** عام، منه تتحكم في ألوان البراند، وإحساس الحركة (هادي / حيوي / مجنون)، والعربي RTL
 - **Page Builder** يجمّع البلوكس ويصدّر برومت واحد أو ZIP
 - **shadcn registry**
 - **SEO** كامل
@@ -72,7 +72,7 @@ src/
     site.ts         SEO identity (name, author Reyad, repo, keywords)
     highlight.ts · components.ts
   components/
-    StudioDock.tsx    floating dock: Brand panel, Calm/Lively/Wild, EN/عربي, Page count
+    StudioSettings.tsx    header dialog: Brand tokens, Calm/Lively/Wild, EN/عربي
     BlockShowcase.tsx gallery item (+ Add to page)
     Playground.tsx    device, Replay, Remix, Reset, Share, Add to page, controls, output
     PageBuilder.tsx   Reorder list (drag + ↑↓), stacked preview, page prompt, ZIP export
@@ -111,7 +111,7 @@ Local test of a subfolder build on Windows Git Bash needs `MSYS_NO_PATHCONV=1`, 
 
 - Paper `#E7EAF0`, ink `#161B2E`, cobalt `#2F4BFF`, plates `#0C0F1F`. The blocks carry the color.
 - Type: Unbounded (display, variable), Onest (UI), JetBrains Mono (code), IBM Plex Sans Arabic (RTL previews).
-- Signature moments: the variable-weight kinetic headline, and the floating Studio Dock.
+- Signature moments: the variable-weight kinetic headline and the animated block previews.
 
 ## 7. Block inventory
 

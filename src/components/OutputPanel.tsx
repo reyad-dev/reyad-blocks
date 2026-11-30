@@ -56,8 +56,8 @@ export function buildOutputs(block: BlockData, values: OptionValues, stack: stri
 
 function InstallChip({ command, title }: { command: string; title: string }) {
   return (
-    <span title={title} className="flex max-w-full items-center gap-2 rounded-full bg-paper-2 py-1 pl-4 pr-1 font-mono text-xs text-ink-soft">
-      <span className="truncate">{command}</span>
+    <span title={title} className="flex min-w-0 max-w-full items-center gap-2 rounded-full bg-paper-2 py-1 pl-4 pr-1 font-mono text-xs text-ink-soft">
+      <span className="min-w-0 truncate">{command}</span>
       <CopyButton text={command} label="Copy" />
     </span>
   );
@@ -78,7 +78,7 @@ export default function OutputPanel({ block, values, mode, lang = "en" }: { bloc
       <div className="space-y-3">
         <label className="flex flex-wrap items-center gap-3 text-sm text-ink-soft">
           Build it with
-          <select value={stack} onChange={(e) => setStack(e.target.value)} className="h-9 max-w-full rounded-full border border-line bg-white px-3 text-sm text-ink">
+          <select value={stack} onChange={(e) => setStack(e.target.value)} className="min-h-10 min-w-0 max-w-full rounded-full border border-line bg-white px-3 text-base text-ink sm:min-h-9 sm:text-sm">
             {STACKS.map((s) => (
               <option key={s}>{s}</option>
             ))}

@@ -86,7 +86,7 @@ export default function Playground({ block }: { block: BlockData }) {
     setAdded(true);
     setTimeout(() => setAdded(false), 1600);
   };
-  const toolBtn = "inline-flex h-9 items-center gap-2 rounded-full px-3.5 text-sm text-ink-soft hover:bg-paper-2 hover:text-ink";
+  const toolBtn = "inline-flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-1 text-xs sm:min-h-9 sm:gap-2 sm:px-3.5 sm:text-sm text-ink-soft hover:bg-paper-2 hover:text-ink";
 
   return (
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
@@ -103,7 +103,7 @@ export default function Playground({ block }: { block: BlockData }) {
                 { value: "mobile", label: <Smartphone size={16} />, title: "Mobile (390px)" },
               ]}
             />
-            <div className="flex flex-wrap items-center gap-1">
+            <div className="grid w-full grid-cols-4 items-center gap-1 sm:flex sm:w-auto sm:flex-wrap">
               <button type="button" className={toolBtn} onClick={() => setReplay((n) => n + 1)}>
                 <Play size={15} /> Replay
               </button>
@@ -114,9 +114,9 @@ export default function Playground({ block }: { block: BlockData }) {
                 <RotateCcw size={15} /> Reset
               </button>
               <button type="button" className={toolBtn} onClick={share}>
-                <Link2 size={15} /> {copied ? "Link copied" : "Share"}
+                <Link2 size={15} /> {copied ? "Copied" : "Share"}
               </button>
-              <button type="button" onClick={add} className="ml-1 inline-flex h-9 items-center gap-2 rounded-full bg-cobalt px-4 text-sm font-medium text-white hover:bg-cobalt/90">
+              <button type="button" onClick={add} className="col-span-full inline-flex min-h-11 items-center justify-center gap-2 rounded-full sm:ml-1 sm:min-h-9 bg-cobalt px-4 text-sm font-medium text-white hover:bg-cobalt/90">
                 {added ? <Check size={15} /> : <Plus size={15} />} {added ? "Added to page" : "Add to page"}
               </button>
             </div>
@@ -146,11 +146,11 @@ export default function Playground({ block }: { block: BlockData }) {
         </section>
       </div>
 
-      <aside className="lg:sticky lg:top-32 lg:max-h-[calc(100dvh-9rem)] lg:self-start lg:overflow-y-auto">
-        <div className="rounded-3xl border border-line bg-white/70 p-6 backdrop-blur">
+      <aside className="min-w-0 lg:sticky lg:top-32 lg:max-h-[calc(100dvh-9rem)] lg:self-start lg:overflow-y-auto">
+        <div className="rounded-3xl border border-line bg-white/70 p-4 backdrop-blur sm:p-6">
           <p className="mb-6 text-sm text-ink-soft">
             Changes apply to the preview, the prompt and the code at once.
-            {(studio.brand.enabled || studio.feel !== "lively" || studio.lang === "ar") && " Studio settings from the dock are already applied."}
+            {(studio.brand.enabled || studio.feel !== "lively" || studio.lang === "ar") && " Studio settings are already applied."}
           </p>
           <Controls options={block.meta.options} values={values} onChange={set} />
         </div>

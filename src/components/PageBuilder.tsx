@@ -114,7 +114,7 @@ export default function PageBuilder({ blocks, libraryHref, blockHref }: { blocks
 
   if (!list.length) {
     return (
-      <div className="grid min-h-[50vh] place-items-center rounded-[28px] border border-dashed border-line p-10 text-center">
+      <div className="grid min-h-[50vh] place-items-center rounded-[28px] border border-dashed border-line p-5 text-center sm:p-10">
         <div className="max-w-md">
           <p className="font-display text-2xl font-semibold tracking-tight">Your page is empty</p>
           <p className="mt-3 text-ink-soft">Press + on any block in the library, or "Add to page" in a playground. Blocks you add show up here in order, ready to export.</p>
@@ -129,7 +129,7 @@ export default function PageBuilder({ blocks, libraryHref, blockHref }: { blocks
   return (
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-[300px_minmax(0,1fr)]">
       <aside className="min-w-0 space-y-4 lg:sticky lg:top-32 lg:self-start">
-        <div className="rounded-3xl border border-line bg-white/70 p-4">
+        <div className="rounded-3xl border border-line bg-white/70 p-3 sm:p-4">
           <div className="mb-3 flex items-center justify-between px-2">
             <p className="text-sm font-medium">{list.length} sections</p>
             <button type="button" onClick={clear} className="text-xs text-ink-soft hover:text-red-600">
@@ -173,7 +173,7 @@ export default function PageBuilder({ blocks, libraryHref, blockHref }: { blocks
               ]}
             />
             {mode === "prompt" && (
-              <select value={stack} onChange={(e) => setStack(e.target.value)} className="h-9 max-w-full rounded-full border border-line bg-white px-3 text-sm text-ink" aria-label="Target stack">
+              <select value={stack} onChange={(e) => setStack(e.target.value)} className="min-h-10 min-w-0 max-w-full rounded-full border border-line bg-white px-3 text-base text-ink sm:min-h-9 sm:text-sm" aria-label="Target stack">
                 {STACKS.map((s) => (
                   <option key={s}>{s}</option>
                 ))}

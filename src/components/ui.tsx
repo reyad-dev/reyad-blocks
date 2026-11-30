@@ -27,7 +27,7 @@ export function CopyButton({ text, label = "Copy", dark = false }: { text: strin
     <button
       type="button"
       onClick={() => copy(text)}
-      className={`relative inline-flex h-9 items-center gap-2 overflow-hidden rounded-full px-4 text-sm font-medium transition-colors ${
+      className={`relative inline-flex h-9 shrink-0 items-center gap-2 overflow-hidden rounded-full px-4 text-sm font-medium transition-colors ${
         dark ? "bg-white text-ink hover:bg-white/90" : "bg-ink text-white hover:bg-ink/85"
       }`}
     >
@@ -63,7 +63,7 @@ export function Segmented<T extends string>({
   dark?: boolean;
 }) {
   return (
-    <div className={`inline-flex rounded-full p-1 ${dark ? "bg-white/8" : "bg-paper-2"}`} role="tablist">
+    <div className={`inline-flex max-w-full rounded-full p-1 ${dark ? "bg-white/8" : "bg-paper-2"}`} role="tablist">
       {items.map((it) => {
         const active = it.value === value;
         return (
@@ -74,7 +74,7 @@ export function Segmented<T extends string>({
             aria-selected={active}
             title={it.title}
             onClick={() => onChange(it.value)}
-            className={`relative inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-sm transition-colors ${
+            className={`relative inline-flex min-h-8 min-w-0 items-center justify-center gap-1.5 rounded-full px-2.5 py-1 text-center text-xs leading-tight transition-colors sm:px-3.5 sm:text-sm ${
               active ? (dark ? "text-ink" : "text-white") : dark ? "text-white/60 hover:text-white" : "text-ink-soft hover:text-ink"
             }`}
           >
@@ -85,7 +85,7 @@ export function Segmented<T extends string>({
                 transition={{ type: "spring", stiffness: 420, damping: 34 }}
               />
             )}
-            <span className="relative z-10 inline-flex items-center gap-1.5">{it.label}</span>
+            <span className="relative z-10 inline-flex items-center gap-1.5 [&>svg]:shrink-0">{it.label}</span>
           </button>
         );
       })}

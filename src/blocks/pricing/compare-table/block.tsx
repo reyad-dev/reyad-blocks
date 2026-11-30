@@ -211,11 +211,11 @@ export default function CompareTablePricing(props: Partial<Opts>) {
               </colgroup>
               <thead>
                 <tr>
-                  <th scope="col" className="p-4 align-bottom text-start text-xs font-semibold uppercase tracking-[0.16em] @2xl:p-6" style={{ color: `${o.text}80` }}>
+                  <th scope="col" className="px-2 py-4 align-bottom text-start text-xs font-semibold uppercase tracking-[0.16em] @sm:px-4 @2xl:p-6" style={{ color: `${o.text}80` }}>
                     {o.featureLabel}
                   </th>
                   {plans.map((p, j) => (
-                    <th key={j} scope="col" ref={(el) => void (heads.current[j] = el)} onPointerEnter={() => setHover(j)} className={`p-4 text-start align-top font-normal @2xl:p-6 ${col(j)}`}>
+                    <th key={j} scope="col" ref={(el) => void (heads.current[j] = el)} onPointerEnter={() => setHover(j)} className={`px-2 py-4 text-start align-top font-normal @sm:px-4 @2xl:p-6 ${col(j)}`}>
                       <div className="flex min-h-6 flex-wrap items-center gap-2">
                         <span className="text-base font-semibold">{p.name}</span>
                         {j === featured && o.featuredLabel && (
@@ -227,8 +227,8 @@ export default function CompareTablePricing(props: Partial<Opts>) {
                       <p className="mt-1 text-xs" style={{ color: `${o.text}8C` }}>
                         {p.desc}
                       </p>
-                      <p className="mt-4 flex items-end gap-1">
-                        <span className="text-[2.1rem] font-semibold tracking-tight @3xl:text-[2.6rem]">
+                      <p className="mt-4 flex flex-wrap items-end gap-1">
+                        <span className="text-2xl font-semibold tracking-tight @sm:text-[2.1rem] @3xl:text-[2.6rem]">
                           <RollingNumber value={price(p.price)} prefix={o.currency} />
                         </span>
                         <span className="pb-1 text-xs" style={{ color: `${o.text}8C` }}>
@@ -258,11 +258,11 @@ export default function CompareTablePricing(props: Partial<Opts>) {
                       </motion.tr>
                     ) : (
                       <motion.tr key={`r-${row.name}`} initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.25 }} className="transition-colors hover:bg-[var(--row)]" style={{ ["--row" as string]: `${o.text}06` }}>
-                        <th scope="row" className="border-t px-4 py-3.5 text-start text-sm font-medium @2xl:px-6" style={{ borderColor: `${o.text}10` }}>
+                        <th scope="row" className="border-t px-2 py-3.5 text-start text-sm font-medium @sm:px-4 @2xl:px-6" style={{ borderColor: `${o.text}10` }}>
                           {row.name}
                         </th>
                         {plans.map((_, j) => (
-                          <td key={j} onPointerEnter={() => setHover(j)} className={`border-t px-4 py-3.5 @2xl:px-6 ${col(j)}`} style={{ borderColor: `${o.text}10` }}>
+                          <td key={j} onPointerEnter={() => setHover(j)} className={`border-t px-2 py-3.5 @sm:px-4 @2xl:px-6 ${col(j)}`} style={{ borderColor: `${o.text}10` }}>
                             <Cell value={row.values[j] ?? ""} accent={o.accent} ink={o.text} delay={0.1 + i * 0.03} />
                           </td>
                         ))}

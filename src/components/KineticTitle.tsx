@@ -46,7 +46,7 @@ export default function KineticTitle({ text }: { text: string }) {
   }, []);
 
   return (
-    <h1 ref={ref} aria-label={text} className="select-none font-display text-[clamp(3rem,11vw,10rem)] font-light leading-[0.9] tracking-[-0.04em] text-ink">
+    <h1 ref={ref} aria-label={text} className="select-none font-display text-[clamp(2rem,11vw,10rem)] font-light leading-[0.9] tracking-[-0.04em] text-ink">
       {text.split(" ").map((word, wi) => (
         <span key={wi} className="inline-block whitespace-nowrap pr-[0.25em]" aria-hidden>
           {[...word].map((ch, ci) => (

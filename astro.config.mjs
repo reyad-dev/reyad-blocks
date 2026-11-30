@@ -11,6 +11,7 @@ export default defineConfig({
   site: process.env.SITE_URL || "https://reyad-dev.github.io",
   base: process.env.BASE_PATH || "/",
   output: "static",
+  devToolbar: { enabled: false },
   trailingSlash: "ignore",
   integrations: [react(), sitemap({ filter: (page) => !/\/(builder|og)\/?$/.test(page) })],
   vite: {

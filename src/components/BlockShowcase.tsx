@@ -25,10 +25,10 @@ export default function BlockShowcase({ block, href }: { block: BlockData; href:
       type="button"
       onClick={() => toggle(m)}
       aria-expanded={open === m}
-      className={`relative inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-medium transition-colors ${open === m ? "text-white" : "text-ink hover:bg-paper-2"}`}
+      className={`relative inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full px-2 text-xs font-medium transition-colors min-[360px]:text-sm sm:gap-2 sm:px-4 ${open === m ? "text-white" : "text-ink hover:bg-paper-2"}`}
     >
       {open === m && <motion.span layoutId={`tab-${block.id}`} className="absolute inset-0 rounded-full bg-ink" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
-      <span className="relative z-10 inline-flex items-center gap-2">
+      <span className="relative z-10 inline-flex items-center gap-1.5 sm:gap-2">
         {icon}
         {label}
       </span>
@@ -50,11 +50,11 @@ export default function BlockShowcase({ block, href }: { block: BlockData; href:
           </h3>
           <p className="mt-1 max-w-xl text-sm text-ink-soft">{block.meta.description}</p>
         </div>
-        <div className="flex flex-wrap items-center gap-1 rounded-full border border-line bg-white/60 p-1">
-          {tab("prompt", <Sparkles size={16} />, "Prompt")}
-          {tab("code", <Code2 size={16} />, "Code")}
-          <a href={href} className="inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-medium text-cobalt hover:bg-paper-2">
-            <SlidersHorizontal size={16} />
+        <div className="flex flex-wrap items-center gap-1 rounded-full border border-line bg-white/60 p-1 max-[319px]:rounded-2xl">
+          {tab("prompt", <Sparkles size={16} className="hidden min-[360px]:block" />, "Prompt")}
+          {tab("code", <Code2 size={16} className="hidden min-[360px]:block" />, "Code")}
+          <a href={href} className="inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full px-2 text-xs font-medium text-cobalt hover:bg-paper-2 min-[360px]:text-sm sm:gap-2 sm:px-4">
+            <SlidersHorizontal size={16} className="hidden min-[360px]:block" />
             Customize
           </a>
           <button
@@ -62,7 +62,7 @@ export default function BlockShowcase({ block, href }: { block: BlockData; href:
             onClick={add}
             title="Add to page"
             aria-label={`Add ${block.meta.name} to page`}
-            className="grid size-10 place-items-center rounded-full bg-cobalt text-white transition-transform hover:scale-105 active:scale-95"
+            className="grid size-10 shrink-0 place-items-center rounded-full bg-cobalt text-white transition-transform hover:scale-105 active:scale-95"
           >
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.span key={added ? "y" : "n"} initial={{ scale: 0, rotate: -90 }} animate={{ scale: 1, rotate: 0 }} exit={{ scale: 0, rotate: 90 }}>

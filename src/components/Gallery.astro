@@ -34,14 +34,14 @@ const filterTags = [...tagCounts].sort((a, b) => b[1] - a[1]).slice(0, 12).map((
 ---
 
   <main class="mx-auto max-w-[1400px] px-4 sm:px-8">
-    <section class:list={["pb-14 pt-14", !view && "sm:pb-20 sm:pt-20"]}>
+    <section class:list={["pb-10 pt-10", view ? "sm:pb-14 sm:pt-14" : "sm:pb-20 sm:pt-20"]}>
       {view ? (
-        <h1 class="font-display text-4xl font-semibold tracking-tight sm:text-5xl">{group?.title ?? categoryLabel(view)}</h1>
+        <h1 class="font-display text-3xl font-semibold tracking-tight sm:text-5xl">{group?.title ?? categoryLabel(view)}</h1>
       ) : <KineticTitle client:load text="Blocks that move" />}
-      <div class:list={[view ? "mt-6" : "mt-10", "grid gap-8 lg:grid-cols-[minmax(0,34rem)_1fr] lg:items-end"]}>
+      <div class:list={[!view && "sm:mt-10", "mt-6 grid gap-6 sm:gap-8 lg:grid-cols-[minmax(0,34rem)_1fr] lg:items-end"]}>
         {view ? (
-          <p class="text-lg leading-relaxed text-ink-soft">{group?.intro ?? `${visibleBlocks.length} ${visibleBlocks.length === 1 ? "block" : "blocks"}`}</p>
-        ) : <p class="text-lg leading-relaxed text-ink-soft">
+          <p class="text-base leading-relaxed text-ink-soft sm:text-lg">{group?.intro ?? `${visibleBlocks.length} ${visibleBlocks.length === 1 ? "block" : "blocks"}`}</p>
+        ) : <p class="text-base leading-relaxed text-ink-soft sm:text-lg">
           Animated UI sections and components for React, Tailwind CSS and Framer Motion. Each one comes with a prompt your AI agent can follow and the
           code itself, and both update live while you tweak colors, copy and motion.
         </p>}
@@ -56,7 +56,7 @@ const filterTags = [...tagCounts].sort((a, b) => b[1] - a[1]).slice(0, 12).map((
               type="search"
               placeholder="Search blocks, motion, tags…   /"
               autocomplete="off"
-              class="h-12 w-full rounded-full border border-line bg-white/80 pl-11 pr-4 text-sm text-ink placeholder:text-ink-soft/70"
+              class="h-12 w-full rounded-full border border-line bg-white/80 pl-11 pr-4 text-base text-ink placeholder:text-ink-soft/70 sm:text-sm"
             />
           </label>
           <div class="flex flex-wrap gap-1.5 lg:justify-end" role="group" aria-label="Filter by tag">
@@ -84,7 +84,7 @@ const filterTags = [...tagCounts].sort((a, b) => b[1] - a[1]).slice(0, 12).map((
         </div>
         <p class="leading-relaxed text-ink-soft">Type made of particles. A lens that shows how the page is built. A ring of work you can throw.</p>
       </div>
-      <div data-cat class="space-y-16">
+      <div data-cat class="space-y-12 sm:space-y-16">
         {signatureBlocks.map((b) => (
           <div class="min-w-0" data-block data-search={searchText(b)} data-tags={[b.category, ...b.meta.tags].join("|")}>
             <BlockShowcase client:visible={{ rootMargin: "400px" }} block={b} href={`${base}/blocks/${b.id}/`} />
@@ -109,7 +109,7 @@ const filterTags = [...tagCounts].sort((a, b) => b[1] - a[1]).slice(0, 12).map((
                 {(!view || group) && <CategoryHeading class="mb-6 text-sm font-medium text-ink-soft">
                   {categoryLabel(cat)} <span class="text-ink-soft/60">{list.length}</span>
                 </CategoryHeading>}
-                <div class={g.kind === "component" ? "grid grid-cols-1 gap-14 lg:grid-cols-2" : "space-y-20"}>
+                <div class={g.kind === "component" ? "grid grid-cols-1 gap-12 sm:gap-14 lg:grid-cols-2" : "space-y-12 sm:space-y-20"}>
                   {list.map((b) => (
                     <div class:list={["min-w-0", b.id === "navigation/morph-navbar" && "lg:col-span-2"]} data-block data-search={searchText(b)} data-tags={[b.category, ...b.meta.tags].join("|")}>
                       <BlockShowcase client:visible={{ rootMargin: "400px" }} block={b} href={`${base}/blocks/${b.id}/`} />

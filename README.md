@@ -56,7 +56,7 @@ Every tweak you make — changing a headline, picking a brand color, or shifting
 ## Key Features
 
 - **Interactive Live Playground:** Edit copy, colors, numeric sliders, dropdown presets, and feature toggles per block. Preview at **Desktop (`100%`)**, **Tablet (`768px`)**, and **Mobile (`390px`)** widths powered by CSS container queries, plus **Replay**, **Remix** (harmonious random color palette & motion), **Reset**, **Share** (URL hash `#o=...` preserves your customizations), and **Add to page**.
-- **Global Studio Dock:** A floating control bar available on every page that persists across tabs (`localStorage` + `useSyncExternalStore`):
+- **Studio settings:** Open Studio in the header on any page. Settings persist across tabs (`localStorage` + `useSyncExternalStore`):
   - **Brand Tokens:** Choose from 4 built-in dark palettes (*Midnight*, *Ember*, *Mint*, *Grape*) or define custom Primary, Secondary, Tertiary, Background, Surface, Text colors and Corner Radius. Every block, prompt, and code export adopts your tokens automatically.
   - **Motion Feel:** Switch globally between **Calm** (slower, subtler), **Lively** (as designed), and **Wild** (faster, punchier) to scale animation durations and intensities across the entire library.
   - **Arabic & RTL Mode (`EN` / `عربي`):** Instantly preview blocks in Arabic with right-to-left (`dir="rtl"`) layout and `IBM Plex Sans Arabic`. Generated prompts automatically append RTL and logical-property instructions, and exported code includes RTL wrapper notes.
@@ -197,7 +197,7 @@ Every block is driven by a deterministic resolution pipeline (`src/lib/resolve.t
 ```text
 block.json defaults
   └─▶ language overrides (i18n.ar when Arabic is active)
-        └─▶ brand tokens (Studio Dock: primary, secondary, tertiary, background, surface, text, radius)
+        └─▶ brand tokens (Studio: primary, secondary, tertiary, background, surface, text, radius)
               └─▶ motion feel multiplier (Calm: 1.6x duration / 0.5x intensity · Lively: 1x · Wild: 0.6x / 1.7x)
                     └─▶ viewer overrides (Playground controls / URL #o= hash)
                           │
@@ -235,7 +235,7 @@ blocks-code/
 │   └── validate-blocks.mjs     # Contract validator (defaults sync, imports, templates)
 ├── src/
 │   ├── blocks/                 # 37 blocks grouped by 16 categories
-│   ├── components/             # StudioDock, Playground, PageBuilder, OutputPanel, Stage, Controls, CodeView…
+│   ├── components/             # StudioSettings, Playground, PageBuilder, OutputPanel, Stage, Controls, CodeView…
 │   ├── layouts/Base.astro      # Shared layout, SEO meta/JSON-LD, header & category strip
 │   ├── lib/                    # registry.ts, studio.ts, resolve.ts, template.ts, react-export.ts, shadcn.ts, zip.ts…
 │   └── pages/                  # index.astro, browse/[view].astro, blocks/[category]/[slug].astro, builder.astro, r/*.json.ts

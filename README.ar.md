@@ -63,7 +63,7 @@
   - **Reset:** رجوع للإعدادات الافتراضية.
   - **Share:** نسخ رابط بيحفظ تعديلاتك في الـ URL (`#o=...`) عشان أي حد يفتحه يشوف نفس نسختك.
   - **Add to page:** إضافة البلوك بتعديلاتك لصانع الصفحات.
-- **الـ Studio Dock العام:** شريط تحكم عائم في كل صفحات الموقع ومحفوظ بين التبويبات (`localStorage` + `useSyncExternalStore`):
+- **إعدادات Studio:** افتح Studio من شريط التنقل في أي صفحة. الإعدادات بتتحفظ بين التبويبات (`localStorage` + `useSyncExternalStore`):
   - **ألوان البراند (Brand Tokens):** 4 ثيمات داكنة جاهزة (*Midnight*، *Ember*، *Mint*، *Grape*) أو تقدر تحدد ألوانك الخاصة (Primary، Secondary، Tertiary، Background، Surface، Text) واستدارة الحواف (Radius) مرة واحدة، فتتطبق على كل البلوكس والبرومتات والكود.
   - **إحساس الحركة (Motion Feel):** سويتش عام بين **هادي (Calm)**، **حيوي (Lively)**، و**مجنون (Wild)** يظبط سرعة وقوة الحركات في المكتبة كلها.
   - **الوضع العربي و RTL (`EN` / `عربي`):** يحوّل المعاينات فورًا للعربي من اليمين للشمال (`dir="rtl"`) بخط `IBM Plex Sans Arabic`، ويزوّد البرومت بتعليمات الـ RTL والـ Logical Properties أوتوماتيك، ويضيف تعليقات RTL في الكود.
@@ -204,7 +204,7 @@ npx shadcn@latest add https://blocks.reyad.site/r/kinetic-aurora.json
 ```text
 القيم الافتراضية (block.json)
   └─▶ نصوص اللغة (i18n.ar لما تختار عربي)
-        └─▶ ألوان البراند (Studio Dock: primary, secondary, tertiary, background, surface, text, radius)
+        └─▶ ألوان البراند (Studio: primary, secondary, tertiary, background, surface, text, radius)
               └─▶ إحساس الحركة (Calm: 1.6x مدة / 0.5x قوة · Lively: 1x · Wild: 0.6x / 1.7x)
                     └─▶ تعديلات المستخدم (أدوات الـ Playground أو هاش الرابط #o=)
                           │
@@ -242,7 +242,7 @@ blocks-code/
 │   └── validate-blocks.mjs     # سكريبت التحقق من تطابق القيم الافتراضية والـ imports والـ templates
 ├── src/
 │   ├── blocks/                 # كل الـ 37 بلوك مقسّمين على 16 تصنيف
-│   ├── components/             # StudioDock، Playground، PageBuilder، OutputPanel، Stage، Controls، CodeView…
+│   ├── components/             # StudioSettings، Playground، PageBuilder، OutputPanel، Stage، Controls، CodeView…
 │   ├── layouts/Base.astro      # القالب الأساسي، الـ SEO والـ JSON-LD، الهيدر وشريط التصنيفات
 │   ├── lib/                    # registry.ts، studio.ts، resolve.ts، template.ts، react-export.ts، shadcn.ts، zip.ts…
 │   └── pages/                  # الصفحة الرئيسية، صفحات التصفح، صفحات البلوكس، صانع الصفحات، ونقاط r/*.json

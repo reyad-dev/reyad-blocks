@@ -16,7 +16,7 @@ export default function Controls({ options, values, onChange }: Props) {
   return (
     <div className="space-y-7">
       {[...groups].map(([group, entries]) => (
-        <fieldset key={group} className="space-y-4">
+        <fieldset key={group} className="min-w-0 space-y-4">
           <legend className="mb-3 font-display text-xs font-semibold text-ink">{group}</legend>
           {entries.map(([key, def]) => (
             <Control key={key} id={key} def={def} value={values[key]} onChange={(v) => onChange(key, v)} />
@@ -34,12 +34,12 @@ function Control({ id, def, value, onChange }: { id: string; def: OptionDef; val
       {def.label}
     </label>
   );
-  const field = "w-full rounded-xl border border-line bg-white px-3 py-2 text-sm text-ink placeholder:text-ink-soft/60";
+  const field = "w-full rounded-xl border border-line bg-white px-3 py-2 text-base text-ink sm:text-sm placeholder:text-ink-soft/60";
 
   switch (def.type) {
     case "color":
       return (
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
           {label}
           <div className="flex items-center gap-2">
             <input
@@ -88,7 +88,7 @@ function Control({ id, def, value, onChange }: { id: string; def: OptionDef; val
             role="switch"
             aria-checked={Boolean(value)}
             onClick={() => onChange(!value)}
-            className={`relative h-6 w-11 rounded-full transition-colors ${value ? "bg-cobalt" : "bg-line"}`}
+            className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${value ? "bg-cobalt" : "bg-line"}`}
           >
             <span className={`absolute top-0.5 size-5 rounded-full bg-white shadow transition-all duration-300 ${value ? "left-[22px]" : "left-0.5"}`} />
           </button>
