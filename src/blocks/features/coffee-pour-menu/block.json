@@ -1,0 +1,39 @@
+{
+  "name": "Coffee Pour Menu",
+  "description": "A developer café menu with four hand-drawn SVG cups. Pick a drink to send the current cup offstage and watch the next recipe pour, ripple and settle.",
+  "kind": "section",
+  "tags": ["coffee", "menu", "svg", "physics", "interactive"],
+  "motion": ["spring entrance", "falling cup", "liquid pour", "ripples", "shared-layout highlight"],
+  "dependencies": ["framer-motion"],
+  "status": "stable",
+  "added": "2026-12-01",
+  "options": {
+    "title": { "type": "text", "label": "Menu title", "group": "Content", "default": "Developer Café" },
+    "espressoName": { "type": "text", "label": "Espresso name", "group": "Content", "default": "Quick Commit" },
+    "espressoDetail": { "type": "text", "label": "Espresso subtitle", "group": "Content", "default": "Espresso · 30 ml" },
+    "americanoName": { "type": "text", "label": "Americano name", "group": "Content", "default": "Clean Build" },
+    "americanoDetail": { "type": "text", "label": "Americano subtitle", "group": "Content", "default": "Americano · 240 ml" },
+    "cappuccinoName": { "type": "text", "label": "Cappuccino name", "group": "Content", "default": "Focus Mode" },
+    "cappuccinoDetail": { "type": "text", "label": "Cappuccino subtitle", "group": "Content", "default": "Cappuccino · 180 ml" },
+    "latteName": { "type": "text", "label": "Latte name", "group": "Content", "default": "Slow Merge" },
+    "latteDetail": { "type": "text", "label": "Latte subtitle", "group": "Content", "default": "Latte · 300 ml" },
+    "background": { "type": "color", "label": "Background", "group": "Colors", "default": "#E4CDB0", "token": "background" },
+    "surface": { "type": "color", "label": "Stage surface", "group": "Colors", "default": "#F0DCC2", "token": "surface" },
+    "text": { "type": "color", "label": "Text", "group": "Colors", "default": "#3A271D", "token": "text" },
+    "accent": { "type": "color", "label": "Accent", "group": "Colors", "default": "#7B471F", "token": "primary" },
+    "motionDuration": { "type": "range", "label": "Motion duration", "group": "Motion", "min": 0.6, "max": 1.6, "step": 0.1, "unit": "×", "default": 1, "motionRole": "duration" }
+  },
+  "i18n": {
+    "ar": {
+      "title": "مقهى المطوّرين",
+      "espressoName": "حفظ سريع",
+      "espressoDetail": "إسبريسو · ٣٠ مل",
+      "americanoName": "بناء نظيف",
+      "americanoDetail": "أمريكانو · ٢٤٠ مل",
+      "cappuccinoName": "وضع التركيز",
+      "cappuccinoDetail": "كابتشينو · ١٨٠ مل",
+      "latteName": "دمج على مهل",
+      "latteDetail": "لاتيه · ٣٠٠ مل"
+    }
+  }
+}
