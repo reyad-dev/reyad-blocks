@@ -4,7 +4,7 @@
   "description": "Animated UI blocks for React, Tailwind CSS and Framer Motion, each with a ready AI prompt and the real code. Live playground, brand tokens, RTL, page builder and shadcn registry.",
   "author": "Reyad (https://github.com/reyad-dev)",
   "license": "MIT",
-  "homepage": "https://blocks.reyad.site/",
+  "homepage": "https://reyad-dev.github.io/blocks-code/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/reyad-dev/blocks-code.git"

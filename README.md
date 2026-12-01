@@ -8,7 +8,7 @@
 
 # ReyadBlocks (Blocks Code) | Animated React UI Components, Tailwind CSS Blocks & AI Prompts
 
-**ReyadBlocks (Blocks Code)**, created by **Mohamed Reyad (@reyad-dev)**, is an open-source library of **38 motion-first UI blocks** (26 full-width page sections and 12 reusable components) built with **React 19 and Tailwind CSS v4**, with animations in Framer Motion or GSAP.
+**ReyadBlocks (Blocks Code)**, created by **Mohamed Reyad (@reyad-dev)**, is an open-source library of **37 motion-first UI blocks** (25 full-width page sections and 12 reusable components) built with **React 19, Tailwind CSS v4, and Framer Motion 14**.
 
 Customize any block live in your browser, then either copy a **detailed AI prompt** for your coding agent (Claude Code, Cursor, v0, Bolt, Lovable…) or copy the **production-ready code** and ship.
 
@@ -29,7 +29,7 @@ Customize any block live in your browser, then either copy a **detailed AI promp
 - [Why ReyadBlocks?](#why-reyadblocks)
 - [Key Features](#key-features)
 - [Screenshots](#screenshots)
-- [All 38 Blocks](#all-38-blocks)
+- [All 37 Blocks](#all-37-blocks)
 - [Quick Start](#quick-start)
 - [Use a Block in Your Project](#use-a-block-in-your-project)
 - [How It Works Under the Hood](#how-it-works-under-the-hood)
@@ -47,7 +47,7 @@ Vibe coding works best when your AI coding agent gets a **precise engineering br
 | Output | What you get | Best used when |
 |---|---|---|
 | **AI Prompt** | A complete specification: layout hierarchy, exact copy, color/radius tokens, motion choreography with exact durations, springs, and easings, plus accessibility rules. Rewrites itself for **8 target stacks** (React, Next.js, Vue 3, Svelte 5, Astro, plain HTML/CSS/JS, Flutter, or SwiftUI). | You want your AI agent to build the block cleanly inside *your* codebase, conventions, or framework. |
-| **Real Code** | A self-contained **React + Tailwind CSS v4** component with the same source that runs in the live preview. Select blocks also include plain **HTML/CSS/JS** variants. | You want to drop the component into your project and ship in 30 seconds. |
+| **Real Code** | A self-contained **React + Tailwind CSS v4 + Framer Motion** component — literally the exact same file running in the live preview. Select blocks also include plain **HTML/CSS/JS** variants. | You want to drop the component into your project and ship in 30 seconds. |
 
 Every tweak you make — changing a headline, picking a brand color, or shifting the motion intensity — updates **the live preview, the AI prompt, and the exported code together in real time**.
 
@@ -79,9 +79,9 @@ Every tweak you make — changing a headline, picking a brand color, or shifting
 
 ---
 
-## All 38 Blocks
+## All 37 Blocks
 
-The library includes **38 self-contained blocks**, with **26 full-width sections** and **12 reusable components**.
+The library currently ships **37 self-contained blocks**: **25 full-width sections** and **12 reusable components**.
 
 ### Sections (25)
 
@@ -96,7 +96,6 @@ The library includes **38 self-contained blocks**, with **26 full-width sections
 | [Reelmark Video Hero](https://blocks.reyad.site/blocks/hero/reelmark/) | Hero | Arched 10-card curved video carousel with drag momentum & `ReelmarkNav` | React |
 | [Cycling Logo Wall](https://blocks.reyad.site/blocks/logos/cycling-wall/) | Logos | Blur-rise logo swaps (random or diagonal wave) with grid-line spotlight | React |
 | [Bento Spotlight](https://blocks.reyad.site/blocks/features/bento-spotlight/) | Features | Cursor-tracked border glow, 3D tilt, four animated mini-illustrations | React |
-| [Dish Orbit Carousel](https://blocks.reyad.site/blocks/features/feature-orbit/) | Features | Restaurant menu with transparent plate photos, orbital transitions, and an interactive dish picker | React |
 | [Live Bento](https://blocks.reyad.site/blocks/features/live-bento/) | Features | Six working micro-demos (chart scrub, gauge, flow switches, globe, scan, orbit) | React |
 | [Hotspot Explorer](https://blocks.reyad.site/blocks/features/hotspot-explorer/) | Features | Interactive product tour with pulsing hotspots, spotlight glide, and auto-tour | React |
 | [Process Steps](https://blocks.reyad.site/blocks/features/process-steps/) | Features | Morphing 72-point SVG shape per step, rolling step numbers, timer tabs | React |
@@ -174,7 +173,7 @@ The full registry index is also available at `https://blocks.reyad.site/r/regist
 ### Option 2: Copy-Paste Real Code
 
 1. Open any block page and customize its colors, copy, and motion sliders.
-2. Switch to the **Code** tab, choose a variant where available, and copy the code.
+2. Switch to the **Code** tab, choose your variant (`React + Framer Motion` or `HTML · CSS · JS` where available), and copy the code.
 3. Install required dependencies (typically `npm i framer-motion lucide-react`) in a project using **React 19** (or 18+) and **Tailwind CSS v4** (container queries are built in).
 
 ### Option 3: Hand the AI Prompt to Your Agent
@@ -235,7 +234,7 @@ blocks-code/
 │   ├── new-block.mjs           # CLI scaffolder for new blocks
 │   └── validate-blocks.mjs     # Contract validator (defaults sync, imports, templates)
 ├── src/
-│   ├── blocks/                 # 38 blocks grouped by 16 categories
+│   ├── blocks/                 # 37 blocks grouped by 16 categories
 │   ├── components/             # StudioSettings, Playground, PageBuilder, OutputPanel, Stage, Controls, CodeView…
 │   ├── layouts/Base.astro      # Shared layout, SEO meta/JSON-LD, header & category strip
 │   ├── lib/                    # registry.ts, studio.ts, resolve.ts, template.ts, react-export.ts, shadcn.ts, zip.ts…

@@ -42,7 +42,7 @@ const filterTags = [...tagCounts].sort((a, b) => b[1] - a[1]).slice(0, 12).map((
         {view ? (
           <p class="text-base leading-relaxed text-ink-soft sm:text-lg">{group?.intro ?? `${visibleBlocks.length} ${visibleBlocks.length === 1 ? "block" : "blocks"}`}</p>
         ) : <p class="text-base leading-relaxed text-ink-soft sm:text-lg">
-          Animated UI sections and components for React and Tailwind CSS. Each one comes with a prompt your AI agent can follow and the
+          Animated UI sections and components for React, Tailwind CSS and Framer Motion. Each one comes with a prompt your AI agent can follow and the
           code itself, and both update live while you tweak colors, copy and motion.
         </p>}
         <div class="space-y-3 lg:justify-self-end">

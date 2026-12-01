@@ -10,11 +10,9 @@ export function getStaticPaths() {
 }
 
 const { view } = Astro.params;
-const group = galleryGroups.find((group) => group.id === view);
-const title = group?.title ?? categoryLabel(view);
-const description = group?.intro ?? `Explore animated React blocks in ${title}. Try each demo, customize it live, and copy the source code or AI prompt.`;
+const title = galleryGroups.find((group) => group.id === view)?.title ?? categoryLabel(view);
 ---
 
-<Base title={`Animated React ${title}`} description={description} galleryView={view}>
+<Base title={title} galleryView={view}>
   <Gallery view={view} />
 </Base>

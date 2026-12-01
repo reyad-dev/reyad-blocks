@@ -3,7 +3,7 @@
 > **Single source of truth.** Read this first in every session; update it at the end of every session.
 > Status legend: ✅ done · 🟡 partial · ⬜ todo · 💡 idea (not committed)
 
-**Owner / author:** Reyad · GitHub `reyad-dev` · Repo: https://github.com/reyad-dev/blocks-code · Live: https://blocks.reyad.site/
+**Owner / author:** Reyad · GitHub `reyad-dev` · Repo: https://github.com/reyad-dev/blocks-code · Live: https://reyad-dev.github.io/blocks-code/
 
 **بالعربي باختصار:** مكتبة بلوكس وكومبوننتس متحركة ومبتكرة. كل بلوك له معاينة لايف، وتحته زرارين: **البرومت** لأي AI agent، و**الكود** الجاهز. فيه كمان:
 - **Studio** عام، منه تتحكم في ألوان البراند، وإحساس الحركة (هادي / حيوي / مجنون)، والعربي RTL
@@ -138,7 +138,6 @@ Local test of a subfolder build on Windows Git Bash needs `MSYS_NO_PATHCONV=1`, 
 | features/compare-slider | section | spring clip before/after, teaching sweep | React | ✅ |
 | features/product-customizer | section | liquid color pour, finish/size/engraving | React | ✅ |
 | features/gallery-lightbox | section | shared-element lightbox, filter reflow, swipe | React | ✅ |
-| features/feature-orbit | section | GSAP dish orbit, opposing title wipes, transparent plate photos and dish picker | React | ✅ |
 | cta/quote-builder | section | odometer total, selection ring, line-item reflow | React | ✅ |
 | stats/scroll-counters | section | count-up or scroll-scrubbed wave, bars, badges | React | ✅ |
 | faq/spring-accordion | section | spring accordion, search highlight | React | ✅ |
@@ -157,11 +156,6 @@ Local test of a subfolder build on Windows Git Bash needs `MSYS_NO_PATHCONV=1`, 
 | features/scroll-expand | section | scroll-driven clip-path expand, media scale zoom | React | ✅ |
 
 ## 8. Status
-
-### Dish Orbit and SEO (2026-12-01)
-
-- Added a bilingual restaurant menu under Features with the supplied plate cutouts and orbital layout. Wheel navigation acts only on the focused preview. The reusable `DishOrbitCarousel` accepts dish data and optional play and order callbacks.
-- Aligned the default build origin with Azure production, gave browse pages distinct metadata, and added breadcrumb structured data to block pages.
 
 ### Mobile + header category pass (2026-11-29)
 
