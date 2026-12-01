@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { X } from "lucide-react";
-import { BRAND_PRESETS, setStudio, useStudio, type Brand, type MotionFeel } from "@/lib/studio";
+import { BRAND_PRESETS, resetStudioSettings, setStudio, useStudio, type Brand, type MotionFeel } from "@/lib/studio";
 import type { BrandToken } from "@/lib/types";
 
 const FEELS: { value: MotionFeel; label: string; title: string }[] = [
@@ -38,6 +38,11 @@ export default function StudioSettings() {
             </button>
           </form>
         </div>
+
+        <button type="button" onClick={resetStudioSettings}
+          className="mt-1 inline-flex min-h-11 items-center rounded-lg border border-white/25 px-3 text-sm font-medium text-white hover:bg-white/10">
+          Reset to defaults
+        </button>
 
         <div className="mt-3 grid gap-3 min-[400px]:grid-cols-2">
           <label className="grid gap-1 text-sm text-white/75">

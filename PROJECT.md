@@ -43,7 +43,7 @@ defaults (block.json) → lang (i18n.ar) → brand tokens (option.token) → mot
                   ├─► prompt.md  → AI PROMPT (template + {{=stack}} + RTL section when Arabic)
                   └─► code/*     → OTHER LANGUAGES (HTML-escaped for markup)
 ```
-- The resolution chain lives in `src/lib/resolve.ts` (`baseValues`). Playground state = `{...base, ...overrides}`. Reset clears the overrides.
+- The resolution chain lives in `src/lib/resolve.ts` (`baseValues`). Playground state = `{...base, ...overrides}`. Playground Reset clears the current block’s overrides. Studio Reset to defaults restores the global colors, motion and preview language while keeping the Page Builder list.
 - Template tags: `{{=key}}`, `{{#if}}…{{else}}…{{/if}}`, `{{#unless}}`, `{{#eq k "v"}}`.
 - Share links carry the diff from **plain defaults**, so they work for anyone.
 

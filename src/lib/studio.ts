@@ -63,6 +63,10 @@ export function setStudio(update: (s: StudioState) => StudioState) {
   listeners.forEach((l) => l());
 }
 
+export function resetStudioSettings() {
+  setStudio((s) => ({ ...DEFAULT, page: s.page }));
+}
+
 function subscribe(listener: () => void) {
   listeners.add(listener);
   const onStorage = (e: StorageEvent) => {
