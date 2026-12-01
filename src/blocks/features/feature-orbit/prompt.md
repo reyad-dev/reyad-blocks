@@ -14,6 +14,8 @@ Use char-grilled ribeye and fries, garden salmon salad, sea bass with black lent
 
 Drive the 50° orbital swap, opposing title wipes, content crossfade, and accent-band morph with a coordinated timeline and a {{=duration}} duration multiplier. Keep the page scroll available outside the focused carousel and at both ends. Support arrows, thumbnails, dots, touch swipes, keyboard, and reduced motion. Wrap arrows and swipes at the ends when loop is {{=loop}}.
 
+Set autoplay to {{=autoplay}} and advance every {{=autoplaySeconds}} seconds with the same orbital transition. Show a localized pause/resume button beside search and menu when autoplay is enabled and there are multiple dishes. Wrap from the last dish to the first when loop is enabled. Otherwise stop on the last dish and let the user replay from the first. Pause while the carousel is out of view, a picker is open, or a reaction button has focus. Start paused for reduced-motion users and let them opt in to instant swaps. Suppress automatic screen-reader announcements while rotating.
+
 ## Deliverable
 
 Export a component that accepts a list of dishes with images, alt text, ratings, and details, plus a complete demo. Keep the carousel accessible and localize controls when used in Arabic.

@@ -13,7 +13,8 @@
   "motion": [
     "Orbital swap",
     "Split-title wipe",
-    "Color morph"
+    "Color morph",
+    "Autoplay loop"
   ],
   "dependencies": [
     "gsap"
@@ -70,6 +71,22 @@
       "label": "Wrap at the ends",
       "group": "Motion",
       "default": true
+    },
+    "autoplay": {
+      "type": "toggle",
+      "label": "Autoplay",
+      "group": "Motion",
+      "default": true
+    },
+    "autoplaySeconds": {
+      "type": "range",
+      "label": "Seconds per dish",
+      "group": "Motion",
+      "default": 5,
+      "min": 3,
+      "max": 12,
+      "step": 1,
+      "unit": "s"
     }
   },
   "i18n": {
