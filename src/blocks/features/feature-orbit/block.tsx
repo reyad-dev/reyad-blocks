@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react"
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react"
 import { gsap } from "gsap"
 
 /** Orbiting dish photography, title wipes, and cross-fading details. */
@@ -36,6 +36,10 @@ export type DishOrbitCarouselProps = {
   backdrop?: string
   /** Whether arrows, keys and swipes wrap between the ends. */
   loop?: boolean
+  /** Enable the autoplay control and start rotating for users without reduced-motion preferences. */
+  autoplay?: boolean
+  /** Seconds between automatic dish changes. */
+  autoplaySeconds?: number
   /** Embedded display face (Outfit, OFL). Pass null to use the host's font. */
   fontSrc?: string | null
   onPlay?: (dish: Dish, index: number) => void
@@ -122,8 +126,9 @@ const CSS = `
 .dsh-btn{appearance:none;border:0;background:none;color:inherit;font:inherit;padding:0;margin:0;cursor:pointer}
 .dsh-btn:focus-visible{outline:2px solid var(--color-primary);outline-offset:3px;border-radius:10px}
 .dsh-ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.dsh-top{position:absolute;left:800px;top:52px;display:flex;gap:14px}
+.dsh-top{position:absolute;right:74px;top:52px;display:flex;gap:14px}
 .dsh-top .dsh-btn{width:36px;height:36px;display:grid;place-items:center;border-radius:10px}
+.dsh-top .dsh-autoplay{background:color-mix(in srgb,currentColor 9%,transparent)}
 .dsh-pager{position:absolute;left:76px;top:172px;display:flex;flex-direction:column;align-items:center;gap:7px}
 .dsh-dot{width:14px;height:10px;display:grid;place-items:center}
 .dsh-dot i{display:block;width:3px;height:3px;border-radius:3px;background:var(--color-foreground);opacity:.45;transition:height .45s cubic-bezier(.3,.7,.2,1),opacity .3s}
@@ -177,7 +182,7 @@ const CSS = `
 .dsh-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @container (max-width:639px){.dsh-canvas{position:relative;left:auto;top:auto;width:100%;height:auto;transform:none;display:flex;flex-direction:column;align-items:center;padding:14px 16px 18px}
 .dsh-arc{width:200%;height:auto;left:-60%;top:-30px}
-.dsh-top{position:relative;left:auto;top:auto;align-self:flex-end}
+.dsh-top{position:relative;right:auto;top:auto;align-self:flex-end}
 .dsh-pager{left:14px;top:150px}
 .dsh-plates{position:relative;left:auto;top:auto;width:min(52vw,32svh);height:min(52vw,32svh);margin-top:0}
 .dsh-orbit>img{width:100%;height:100%}
@@ -244,6 +249,7 @@ const Icon = {
   search: <svg className="dsh-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" /></svg>,
   menu: <svg className="dsh-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16" /></svg>,
   play: <svg className="dsh-ico dsh-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z" /></svg>,
+  pause: <svg className="dsh-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14m6-14v14" /></svg>,
   order: <svg className="dsh-ico dsh-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5 3 15h18zM3 18h18v2.5H3z" /></svg>,
   up: <svg className="dsh-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v10H3.5V10zM7 10l4-7c1.6 0 2.6 1.2 2.2 2.8L12.6 9H19a2 2 0 0 1 2 2.3l-1.3 7A2 2 0 0 1 17.7 20H7" /></svg>,
   down: <svg className="dsh-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V4h3.5v10zM17 14l-4 7c-1.6 0-2.6-1.2-2.2-2.8l.6-3.2H5a2 2 0 0 1-2-2.3l1.3-7A2 2 0 0 1 6.3 4H17" /></svg>,
@@ -254,6 +260,8 @@ export function DishOrbitCarousel({
   height = "clamp(346px, 54.2cqw, 832px)",
   backdrop,
   loop = true,
+  autoplay = false,
+  autoplaySeconds = 5,
   fontSrc = FONT_DATA,
   onPlay,
   onOrder,
@@ -288,7 +296,10 @@ export function DishOrbitCarousel({
   const shown = useRef(-1)
   const dirRef = useRef(1 as 1 | -1)
   const tlRef = useRef(null as gsap.core.Timeline | null)
-  const reducedRef = useRef(false)
+  const [reducedMotion, setReducedMotion] = useState<boolean | null>(null)
+  const [autoplayOverride, setAutoplayOverride] = useState<boolean | null>(null)
+  const [inView, setInView] = useState(false)
+  const [detailsFocused, setDetailsFocused] = useState(false)
   const swipe = useRef(null as { x: number; y: number } | null)
 
   // Fit the 960 x 520 design canvas to the root. Measured on resize only.
@@ -308,11 +319,47 @@ export function DishOrbitCarousel({
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
-    const on = () => (reducedRef.current = mq.matches)
+    const on = () => setReducedMotion(mq.matches)
     on()
     mq.addEventListener("change", on)
     return () => mq.removeEventListener("change", on)
   }, [])
+
+  useEffect(() => {
+    const root = rootRef.current
+    if (!autoplay || n < 2 || !root) return
+    if (typeof IntersectionObserver === "undefined") {
+      setInView(true)
+      return
+    }
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting))
+    observer.observe(root)
+    return () => observer.disconnect()
+  }, [autoplay, n])
+
+  const go = useCallback((to: number, direction?: 1 | -1) => {
+    const next = loop ? wrapIndex(to, n) : Math.min(Math.max(0, to), n - 1)
+    if (n < 2 || next === index) return
+    dirRef.current = direction ?? stepDirection(index, next, n)
+    setIndex(next)
+    onChange?.(next)
+  }, [index, loop, n, onChange])
+
+  const canAutoplay = autoplay && n > 1
+  const atEnd = !loop && index === n - 1
+  const playing = canAutoplay && !atEnd && (autoplayOverride ?? (reducedMotion === false))
+  const rotating = playing && !panel && !detailsFocused
+  useEffect(() => {
+    if (!rotating || !inView) return
+    const delay = Number.isFinite(autoplaySeconds) ? Math.max(3, autoplaySeconds) : 5
+    const timer = window.setTimeout(() => go(index + 1, 1), delay * 1000)
+    return () => window.clearTimeout(timer)
+  }, [rotating, inView, autoplaySeconds, go, index])
+
+  function toggleAutoplay() {
+    setAutoplayOverride(!playing)
+    if (!playing && atEnd) go(0, 1)
+  }
 
   // The swap. Every dish is in the DOM; GSAP only moves the outgoing and incoming ones.
   useLayoutEffect(() => {
@@ -336,7 +383,7 @@ export function DishOrbitCarousel({
     const tint = dishes[to] ? dishes[to].accent : "transparent"
     if (tlRef.current) tlRef.current.progress(1).kill()
     const b = parts(to)
-    if (from === -1 || from === to || reducedRef.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (from === -1 || from === to || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       for (let i = 0; i < n; i++) if (i !== to) {
         const p = parts(i)
         gsap.set([p.orbit, p.head, p.body], { autoAlpha: 0 })
@@ -394,24 +441,12 @@ export function DishOrbitCarousel({
       if (next < 0 || next >= n) return
       event.preventDefault()
       const now = performance.now()
-      if (now - lastWheel.current > 180) {
-        dirRef.current = direction
-        setIndex(next)
-        onChange?.(next)
-      }
+      if (now - lastWheel.current > 180) go(next, direction)
       lastWheel.current = now
     }
     root.addEventListener("wheel", onWheel, { passive: false })
     return () => root.removeEventListener("wheel", onWheel)
-  }, [index, n, onChange])
-
-  function go(to: number, direction?: 1 | -1) {
-    const next = loop ? wrapIndex(to, n) : Math.min(Math.max(0, to), n - 1)
-    if (n < 2 || next === index) return
-    dirRef.current = direction ?? stepDirection(index, next, n)
-    setIndex(next)
-    onChange?.(next)
-  }
+  }, [go, index, n])
   const step = (direction: 1 | -1) => go(index + direction, direction)
 
   function closePanel() {
@@ -473,6 +508,14 @@ export function DishOrbitCarousel({
         </svg>
 
         <div className="dsh-top">
+          {canAutoplay && (
+            <button type="button" className="dsh-btn dsh-autoplay"
+              aria-label={playing ? ui.pauseAutoplay : ui.startAutoplay}
+              title={playing ? ui.pauseAutoplay : ui.startAutoplay}
+              onClick={toggleAutoplay}>
+              {playing ? Icon.pause : Icon.play}
+            </button>
+          )}
           {(["search", "menu"] as const).map(kind => (
             <button key={kind} type="button" className="dsh-btn" aria-label={ui[kind]} aria-expanded={panel === kind}
               onClick={event => { panelButton.current = event.currentTarget; setPanel(panel === kind ? null : kind); setQuery("") }}>
@@ -538,7 +581,9 @@ export function DishOrbitCarousel({
               </button>
             ))}
           </div>
-          <div className="dsh-bodies">
+          <div className="dsh-bodies"
+            onFocus={() => setDetailsFocused(true)}
+            onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setDetailsFocused(false) }}>
             {dishes.map((d, i) => (
               <div key={i} ref={(el) => { bodies.current[i] = el }} className="dsh-body" data-active={i === index ? "" : undefined} aria-hidden={i !== index}>
                 <div className="dsh-rate">
@@ -591,7 +636,7 @@ export function DishOrbitCarousel({
         </div>
 
       </div>
-      <p className="dsh-sr" aria-live="polite">{ui.dish} {index + 1}/{n} · {dish.title} {dish.subtitle}</p>
+      <p className="dsh-sr" aria-live={rotating ? "off" : "polite"}>{ui.dish} {index + 1}/{n} · {dish.title} {dish.subtitle}</p>
     </div>
     </div>
   )
@@ -688,12 +733,14 @@ const copy = {
     search: "Search dishes", menu: "View menu", choose: "Choose a dish", empty: "No dishes found.",
     overview: "Overview", ingredients: "Ingredients", details: "Dish details", dish: "Dish",
     play: "Play video", order: "Order food", next: "Next dish", previous: "Previous dish",
+    pauseAutoplay: "Pause autoplay", startAutoplay: "Start autoplay",
     likes: "likes", dislike: "Not for me",
   },
   ar: {
     search: "دوّر على طبق", menu: "قائمة الأطباق", choose: "اختار طبق", empty: "مفيش أطباق مطابقة.",
     overview: "عن الطبق", ingredients: "المكونات", details: "تفاصيل الطبق", dish: "الطبق",
     play: "شغّل الفيديو", order: "اطلب الطبق", next: "الطبق التالي", previous: "الطبق السابق",
+    pauseAutoplay: "وقّف التشغيل التلقائي", startAutoplay: "شغّل العرض تلقائيًا",
     likes: "إعجاب", dislike: "مش على ذوقي",
   },
 }
@@ -744,7 +791,9 @@ const defaults = {
   text: "#F7F5F3",
   accent: "#F6A37C",
   duration: 1,
-  loop: true
+  loop: true,
+  autoplay: true,
+  autoplaySeconds: 5,
 };
 // @options-end
 
@@ -758,5 +807,6 @@ export default function DishOrbitDemo(props: Partial<typeof defaults>) {
   })), [lang, o.accent])
 
   return <DishOrbitCarousel dishes={menu} label={o.label} lang={lang} backdrop={IMG_ROOM}
-    background={o.background} surface={o.surface} text={o.text} duration={o.duration} loop={o.loop} />
+    background={o.background} surface={o.surface} text={o.text} duration={o.duration} loop={o.loop}
+    autoplay={o.autoplay} autoplaySeconds={o.autoplaySeconds} />
 }
