@@ -1,7 +1,30 @@
 "use client";
 
 /**
- * Coffee Pour Menu. Designed & built by Aakash Mehra.
+ * Coffee Pour Menu. The original component is available at
+ * https://21st.dev/@aakashmehra/components/coffee-pour-menu
+ *
+ * MIT License
+ *
+ * Copyright (c) 2026 Aakash Mehra
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
  *
  * A menu of drinks beside a hand-drawn SVG stage. Picking a drink knocks the
  * current cup off the stage, springs the next vessel in and pours its recipe
@@ -1695,8 +1718,10 @@ export function CoffeePourMenu({
         </div>
       </div>
       <p className="px-4 pb-4 text-center text-xs">
-        <a href="https://aakashmehra.com/ref/coffeepourmenu" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
-          Aakash Mehra
+        <span className="font-semibold">Blocks Code</span>
+        {" · "}
+        <a href="https://21st.dev/@aakashmehra/components/coffee-pour-menu" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+          Original component
         </a>
       </p>
     </section>
