@@ -10,7 +10,7 @@
 
 # ReyadBlocks (Blocks Code) | مكتبة مكونات وأقسام React متحركة بالـ Tailwind CSS وبرومتات للذكاء الاصطناعي
 
-**ReyadBlocks (Blocks Code)** من تطوير **محمد رياض (@reyad-dev)** هي مكتبة مفتوحة المصدر فيها **37 بلوك ومكوّن متحرك ومبتكر** (25 قسم صفحات كامل و12 مكوّن قابل لإعادة الاستخدام) مبنيين بـ **React 19 و Tailwind CSS v4 و Framer Motion 14**.
+**ReyadBlocks (Blocks Code)** من تطوير **محمد رياض (@reyad-dev)** هي مكتبة مفتوحة المصدر فيها **38 بلوك ومكوّن متحرك** (26 قسم صفحات كامل و12 مكوّن قابل لإعادة الاستخدام) مبنيين بـ **React 19 وTailwind CSS v4**، والحركة بـ Framer Motion أو GSAP.
 
 خصّص أي بلوك لايف من المتصفح، وبعدين انسخ **برومت هندسي دقيق** لمساعد البرمجة بالذكاء الاصطناعي (Claude Code، Cursor، v0، Bolt، Lovable…) أو انسخ **الكود الحقيقي الجاهز** وشغّله فورًا.
 
@@ -31,7 +31,7 @@
 - [فكرة المشروع وليه موجود؟](#فكرة-المشروع-وليه-موجود)
 - [المميزات الكاملة](#المميزات-الكاملة)
 - [لقطات من الموقع](#لقطات-من-الموقع)
-- [كل الـ 37 بلوك في المكتبة](#كل-الـ-37-بلوك-في-المكتبة)
+- [كل الـ 38 بلوك في المكتبة](#كل-الـ-38-بلوك-في-المكتبة)
 - [تشغيل المشروع محليًا](#تشغيل-المشروع-محليًا)
 - [إزاي تستخدم أي بلوك في مشروعك](#إزاي-تستخدم-أي-بلوك-في-مشروعك)
 - [إزاي المشروع شغال من جوه (المعمارية)](#إزاي-المشروع-شغال-من-جوه-المعمارية)
@@ -49,7 +49,7 @@
 | المُخرج | بتاخد إيه؟ | تستخدمه إمتى؟ |
 |---|---|---|
 | **البرومت (AI Prompt)** | مواصفات هندسية كاملة: تقسيم التصميم (Layout)، النصوص بالحرف، الألوان والزوايا (Tokens)، تفاصيل كل حركة بالأرقام (المدة، الـ Spring، الـ Easing)، وقواعد الـ Accessibility. بيتكيّف أوتوماتيك حسب **8 تقنيات مختلفة**: React، Next.js، Vue 3، Svelte 5، Astro، HTML/CSS/JS عادي، Flutter، أو SwiftUI. | لما تكون عايز مساعد الـ AI يبني البلوك جوه مشروعك بنفس أسلوبك وتقنيتك. |
-| **الكود الحقيقي (Real Code)** | مكوّن **React + Tailwind CSS v4 + Framer Motion** مستقل بالكامل — وهو **حرفيًا نفس الملف اللي شغال في المعاينة اللايف**. وبعض البلوكس معاها كمان نسخة **HTML/CSS/JS** صافية. | لما تكون عايز تاخد الكود Copy-Paste وتطلّع الشغل لايف في 30 ثانية. |
+| **الكود الحقيقي (Real Code)** | مكوّن **React + Tailwind CSS v4** مستقل، بنفس الكود اللي شغّال في المعاينة اللايف. وبعض البلوكس معاها نسخة **HTML/CSS/JS**. | لما تكون عايز تاخد الكود Copy-Paste وتطلّع الشغل لايف في 30 ثانية. |
 
 أي تعديل تعمله — سواء في عنوان، أو لون، أو قوة حركة — **بيسمّع في نفس اللحظة في المعاينة اللايف، وفي البرومت، وفي الكود**.
 
@@ -86,9 +86,9 @@
 
 ---
 
-## كل الـ 37 بلوك في المكتبة
+## كل الـ 38 بلوك في المكتبة
 
-المكتبة فيها حاليًا **37 بلوك مستقل**: **25 قسم صفحات كامل (Sections)** و **12 مكوّن جاهز (Components)**.
+المكتبة فيها حاليًا **38 بلوك مستقل**، منهم **26 قسم صفحات كامل (Sections)** و**12 مكوّن جاهز (Components)**.
 
 ### الأقسام — Sections (25)
 
@@ -103,6 +103,7 @@
 | [Reelmark Video Hero](https://blocks.reyad.site/blocks/hero/reelmark/) | Hero | كاروسيل فيديو مقوّس من 10 كروت بحركة سحب ناعمة ومكوّن ناف بار `ReelmarkNav` | React |
 | [Cycling Logo Wall](https://blocks.reyad.site/blocks/logos/cycling-wall/) | Logos | شبكة لوجوهات بتتبدل بموجة قطرية أو عشوائية من الضباب، والماوس ينوّر خطوط الشبكة | React |
 | [Bento Spotlight](https://blocks.reyad.site/blocks/features/bento-spotlight/) | Features | إضاءة تمشي على حدود الكروت مع الماوس، Tilt 3D، و4 رسوم متحركة جوه المربعات | React |
+| [Dish Orbit Carousel](https://blocks.reyad.site/blocks/features/feature-orbit/) | Features | منيو بصور أطباق شفافة بتلف في مدار، مع عرض المكونات والبحث في الأطباق | React |
 | [Live Bento](https://blocks.reyad.site/blocks/features/live-bento/) | Features | 6 مربعات كل واحد فيها تجربة حية شغّالة (رسم بياني، عداد، مفاتيح، كرة أرضية، فحص، مدار) | React |
 | [Hotspot Explorer](https://blocks.reyad.site/blocks/features/hotspot-explorer/) | Features | جولة تفاعلية على صورة المنتج بنقاط نابضة وإضاءة تتنقل مع جولة تلقائية | React |
 | [Process Steps](https://blocks.reyad.site/blocks/features/process-steps/) | Features | شكل SVG بيتحوّل بنعومة بين خطوات العمل مع أرقام بتلف وتبويبات بمؤقت | React |
@@ -180,7 +181,7 @@ npx shadcn@latest add https://blocks.reyad.site/r/kinetic-aurora.json
 ### الطريقة 2: نسخ الكود الجاهز (Copy-Paste)
 
 1. افتح أي بلوك في الموقع وعدّل الألوان والنصوص والحركة زي ما تحب.
-2. اختار تبويب **Code**، وحدد النسخة (`React + Framer Motion` أو `HTML · CSS · JS` لو متاحة) وانسخ الكود.
+2. افتح تبويب **Code**، اختار النسخة لو فيه أكتر من واحدة، وانسخ الكود.
 3. نزّل المكتبات المطلوبة (غالبًا `npm i framer-motion lucide-react`) في مشروع يستخدم **React 19** (أو 18+) و **Tailwind CSS v4** (الـ Container Queries مدعومة فيه أساسيًا).
 
 ### الطريقة 3: البرومت لمساعد الذكاء الاصطناعي
@@ -241,7 +242,7 @@ blocks-code/
 │   ├── new-block.mjs           # سكريبت إنشاء بلوك جديد
 │   └── validate-blocks.mjs     # سكريبت التحقق من تطابق القيم الافتراضية والـ imports والـ templates
 ├── src/
-│   ├── blocks/                 # كل الـ 37 بلوك مقسّمين على 16 تصنيف
+│   ├── blocks/                 # كل الـ 38 بلوك مقسّمين على 16 تصنيف
 │   ├── components/             # StudioSettings، Playground، PageBuilder، OutputPanel، Stage، Controls، CodeView…
 │   ├── layouts/Base.astro      # القالب الأساسي، الـ SEO والـ JSON-LD، الهيدر وشريط التصنيفات
 │   ├── lib/                    # registry.ts، studio.ts، resolve.ts، template.ts، react-export.ts، shadcn.ts، zip.ts…

@@ -70,7 +70,7 @@ function load(): BlockData[] {
     if (!prompt) throw new Error(`[blocks] ${id} is missing prompt.md`);
 
     const variants: CodeVariant[] = [
-      { id: "react", label: LABEL_BY_STEM.react, lang: "tsx", filename: `${pascal(slug)}.tsx`, kind: "react-source", source: reactSource },
+      { id: "react", label: meta.dependencies.includes("gsap") ? "React + GSAP" : LABEL_BY_STEM.react, lang: "tsx", filename: `${pascal(slug)}.tsx`, kind: "react-source", source: reactSource },
     ];
     for (const [p, source] of Object.entries(templates)) {
       if (!p.startsWith(`${dir}/code/`)) continue;

@@ -1,0 +1,80 @@
+{
+  "name": "Dish Orbit Carousel",
+  "description": "An animated restaurant menu with transparent dish photography, GSAP orbital transitions, and interactive ratings, ingredients, and thumbnails.",
+  "kind": "section",
+  "tags": [
+    "restaurant",
+    "food",
+    "menu",
+    "carousel",
+    "gsap",
+    "rtl"
+  ],
+  "motion": [
+    "Orbital swap",
+    "Split-title wipe",
+    "Color morph"
+  ],
+  "dependencies": [
+    "gsap"
+  ],
+  "status": "stable",
+  "added": "2026-12-01",
+  "options": {
+    "label": {
+      "type": "text",
+      "label": "Menu name",
+      "group": "Content",
+      "default": "Blocks Code Kitchen"
+    },
+    "background": {
+      "type": "color",
+      "label": "Background",
+      "group": "Colors",
+      "default": "#2D2D2D",
+      "token": "background"
+    },
+    "surface": {
+      "type": "color",
+      "label": "Details card",
+      "group": "Colors",
+      "default": "#151515",
+      "token": "surface"
+    },
+    "text": {
+      "type": "color",
+      "label": "Text",
+      "group": "Colors",
+      "default": "#F7F5F3",
+      "token": "text"
+    },
+    "accent": {
+      "type": "color",
+      "label": "Ribeye accent",
+      "group": "Colors",
+      "default": "#F6A37C",
+      "token": "primary"
+    },
+    "duration": {
+      "type": "range",
+      "label": "Motion speed",
+      "group": "Motion",
+      "default": 1,
+      "min": 0.35,
+      "max": 1.8,
+      "step": 0.05,
+      "motionRole": "duration"
+    },
+    "loop": {
+      "type": "toggle",
+      "label": "Wrap at the ends",
+      "group": "Motion",
+      "default": true
+    }
+  },
+  "i18n": {
+    "ar": {
+      "label": "مطبخ بلوكس كود"
+    }
+  }
+}
