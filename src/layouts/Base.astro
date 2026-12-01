@@ -1,7 +1,8 @@
 ---
 import "../styles/global.css";
 import StudioSettings from "../components/StudioSettings";
-import FloatingTools from "../components/FloatingTools.astro";
+import StudioDock from "../components/StudioDock";
+import BackToTop from "../components/BackToTop.astro";
 import { SITE } from "../lib/site";
 import { blocks } from "../lib/registry";
 import { categoryLabel, galleryGroups } from "../lib/gallery";
@@ -132,9 +133,17 @@ const siteSchema = {
       </p>
       <a href={`mailto:${SITE.email}`} class="font-medium text-ink underline decoration-line underline-offset-4 hover:text-cobalt">{SITE.email}</a>
     </footer>
-    <FloatingTools />
+    <StudioDock client:load builderHref={`${base}/builder/`} />
+    <BackToTop />
     <StudioSettings client:load />
     <script>
+      const studio = document.querySelector<HTMLDialogElement>("#studio-settings");
+      document.addEventListener("click", (event) => {
+        if (event.target instanceof Element && event.target.closest("[data-open-studio]") && !studio?.open) {
+          studio?.showModal();
+        }
+      });
+
       // Highlight the category in view and keep its chip visible inside the strip.
       const strip = document.querySelector<HTMLElement>("[data-cat-strip]");
       const links = new Map([...document.querySelectorAll<HTMLAnchorElement>("[data-cat-link]")].map((a) => [a.dataset.catLink!, a]));

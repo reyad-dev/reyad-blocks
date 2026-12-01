@@ -1,0 +1,92 @@
+<a href="#top" data-back-to-top inert aria-label="Back to top" title="Back to top"
+  class="top-link fixed right-4 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-30 grid size-11 place-items-center rounded-full border border-white/15 bg-ink text-white shadow-lg hover:bg-cobalt focus-visible:outline-offset-2 sm:right-6 sm:bottom-[max(0.875rem,calc(env(safe-area-inset-bottom)+0.5rem))]">
+  <span class="block size-5 overflow-hidden" aria-hidden="true">
+    <span class="arrow-track flex flex-col">
+      {[0, 1].map(() => (
+        <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 19V5m-6 6 6-6 6 6" />
+        </svg>
+      ))}
+    </span>
+  </span>
+</a>
+
+<style>
+  .top-link {
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 8px;
+    transition: opacity 180ms ease, translate 240ms cubic-bezier(.22, 1, .36, 1), background-color 180ms ease, visibility 0s 240ms;
+  }
+
+  .top-link[data-scrolled] {
+    visibility: visible;
+    opacity: 1;
+    translate: 0 0;
+    transition-delay: 0s;
+  }
+
+  .arrow-track {
+    transition: transform 360ms cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .top-link:is(:hover, :focus-visible) .arrow-track,
+  [data-returning] .arrow-track {
+    transform: translateY(-50%);
+  }
+
+  .top-link[data-returning] {
+    background-color: var(--color-cobalt);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .top-link, .arrow-track {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const topLink = document.querySelector<HTMLAnchorElement>("[data-back-to-top]");
+  const homeLink = document.querySelector<HTMLAnchorElement>("[data-site-home]");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  if (topLink) {
+    let returning = false;
+
+    const update = () => {
+      if (returning && window.scrollY <= 1) {
+        returning = false;
+        topLink.removeAttribute("data-returning");
+        if (document.activeElement === topLink) homeLink?.focus({ preventScroll: true });
+      }
+      const visible = returning || window.scrollY > 320;
+      topLink.toggleAttribute("data-scrolled", visible);
+      topLink.inert = !visible;
+    };
+
+    const cancelReturn = () => {
+      if (!returning) return;
+      returning = false;
+      topLink.removeAttribute("data-returning");
+      update();
+    };
+
+    topLink.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      returning = true;
+      topLink.setAttribute("data-returning", "");
+      window.scrollTo({ top: 0, behavior: reduceMotion.matches ? "instant" : "smooth" });
+      update();
+    });
+
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("wheel", cancelReturn, { passive: true });
+    window.addEventListener("touchstart", cancelReturn, { passive: true });
+    window.addEventListener("keydown", (event) => {
+      if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) cancelReturn();
+    });
+    update();
+  }
+</script>

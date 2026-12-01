@@ -1,12 +1,6 @@
 import { X } from "lucide-react";
-import { BRAND_PRESETS, resetStudioSettings, setStudio, useStudio, type Brand, type MotionFeel } from "@/lib/studio";
+import { BRAND_PRESETS, MOTION_FEELS, resetStudioSettings, setStudio, useStudio, type Brand, type MotionFeel } from "@/lib/studio";
 import type { BrandToken } from "@/lib/types";
-
-const FEELS: { value: MotionFeel; label: string; title: string }[] = [
-  { value: "calm", label: "Calm", title: "Slower, subtler motion" },
-  { value: "lively", label: "Lively", title: "Motion as designed" },
-  { value: "wild", label: "Wild", title: "Faster, stronger motion" },
-];
 
 const COLOR_TOKENS: { key: Exclude<BrandToken, "radius">; label: string }[] = [
   { key: "primary", label: "Primary" },
@@ -41,7 +35,7 @@ export default function StudioSettings() {
           <label className="grid gap-1 text-sm text-white/75">
             Motion feel
             <select value={feel} onChange={(e) => setStudio((s) => ({ ...s, feel: e.target.value as MotionFeel }))} className="min-h-11 w-full rounded-xl bg-white px-3 text-ink">
-              {FEELS.map((f) => <option key={f.value} value={f.value} title={f.title}>{f.label}</option>)}
+              {MOTION_FEELS.map((f) => <option key={f.value} value={f.value} title={f.title}>{f.label}</option>)}
             </select>
           </label>
           <label className="grid gap-1 text-sm text-white/75">

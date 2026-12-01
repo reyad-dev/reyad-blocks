@@ -8,6 +8,12 @@ import type { BrandToken, OptionValues } from "./types";
 export type MotionFeel = "calm" | "lively" | "wild";
 export type Lang = "en" | "ar";
 
+export const MOTION_FEELS: { value: MotionFeel; label: string; title: string }[] = [
+  { value: "calm", label: "Calm", title: "Slower, subtler motion" },
+  { value: "lively", label: "Lively", title: "Motion as designed" },
+  { value: "wild", label: "Wild", title: "Faster, stronger motion" },
+];
+
 export type Brand = { enabled: boolean } & Record<Exclude<BrandToken, "radius">, string> & { radius: number };
 
 export interface PageItem {

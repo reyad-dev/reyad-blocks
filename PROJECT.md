@@ -72,8 +72,9 @@ src/
     site.ts         SEO identity (name, author Reyad, repo, keywords)
     highlight.ts · components.ts
   components/
-    StudioSettings.tsx    shared dialog opened from the header or floating Studio button
-    FloatingTools.astro   bottom-centered Studio button and back-to-top control
+    StudioSettings.tsx    shared Studio settings dialog
+    StudioDock.tsx        floating brand, motion, language and Page Builder controls
+    BackToTop.astro       standalone back-to-top control in the bottom-right corner
     BlockShowcase.tsx gallery item (+ Add to page)
     Playground.tsx    device, Replay, Remix, Reset, Share, Add to page, controls, output
     PageBuilder.tsx   Reorder list (drag + ↑↓), stacked preview, page prompt, ZIP export

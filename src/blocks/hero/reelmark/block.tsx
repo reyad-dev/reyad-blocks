@@ -254,25 +254,25 @@ export default function ReelmarkHero(props: Partial<typeof defaults>) {
 
         <ReelCarousel speed={o.speed} />
 
-        <div className="relative mx-auto mb-16 mt-4 flex flex-col items-center justify-center">
-          <div className="relative flex items-center justify-center p-2">
+        <div className="mx-auto mb-16 mt-4 grid w-full justify-items-center @2xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] @2xl:items-center @2xl:gap-x-5">
+          <div className="relative flex min-w-0 max-w-full items-center justify-center p-2 @2xl:col-start-2 @2xl:row-start-1">
             <div aria-hidden className="absolute inset-0 rounded-full border-2 border-dashed" style={{ borderColor: `${o.accent}55` }} />
             <button
               type="button"
-              className="relative inline-flex h-14 items-center justify-center gap-2 rounded-full px-9 text-base font-semibold text-white transition-all hover:brightness-110 active:scale-95"
+              className="relative inline-flex min-h-14 min-w-0 items-center justify-center gap-2 rounded-full px-5 py-2 text-base font-semibold text-white transition-all hover:brightness-110 active:scale-95 @sm:px-9"
               style={{ background: o.accent, boxShadow: `0 8px 24px -6px ${o.accent}66` }}
             >
-              <span>{o.ctaLabel}</span>
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden className="rtl:-scale-x-100">
+              <span className="wrap-anywhere">{o.ctaLabel}</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden className="shrink-0 rtl:-scale-x-100">
                 <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </button>
           </div>
-          <div aria-hidden className="pointer-events-none absolute left-1/2 top-4 hidden -translate-x-44 rotate-[-12deg] items-center gap-2 @2xl:flex" style={{ color: o.accent }}>
-            <span className="text-2xl font-bold" style={{ fontFamily: HAND }}>
+          <div aria-hidden className="pointer-events-none hidden min-w-0 max-w-full items-center justify-self-end gap-2 @2xl:col-start-1 @2xl:row-start-1 @2xl:flex" style={{ color: o.accent }}>
+            <span className="-rotate-12 text-end text-2xl leading-tight font-bold wrap-anywhere rtl:rotate-12" style={{ fontFamily: HAND }}>
               {o.guideNote}
             </span>
-            <svg width="42" height="28" viewBox="0 0 42 28" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg width="42" height="28" viewBox="0 0 42 28" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 rtl:-scale-x-100">
               <path d="M4 14C14 6 28 8 36 18M36 18L26 18M36 18L35 8" />
             </svg>
           </div>
