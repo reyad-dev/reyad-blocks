@@ -5,6 +5,7 @@ export const SITE = {
   description:
     "Free, open-source library of animated UI sections and components built with React, Tailwind CSS and Framer Motion. Customize each block live, then copy a ready AI prompt for Claude, Cursor or v0, or copy the real code.",
   author: "Reyad",
+  email: "info@reyad.site",
   authorUrl: "https://github.com/reyad-dev",
   repo: "https://github.com/reyad-dev/blocks-code",
   keywords: [

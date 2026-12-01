@@ -1,4 +1,3 @@
-import { useRef } from "react";
 import { X } from "lucide-react";
 import { BRAND_PRESETS, resetStudioSettings, setStudio, useStudio, type Brand, type MotionFeel } from "@/lib/studio";
 import type { BrandToken } from "@/lib/types";
@@ -20,16 +19,10 @@ const COLOR_TOKENS: { key: Exclude<BrandToken, "radius">; label: string }[] = [
 
 export default function StudioSettings() {
   const { brand: b, feel, lang } = useStudio();
-  const dialog = useRef<HTMLDialogElement>(null);
   const setBrand = (patch: Partial<Brand>) => setStudio((s) => ({ ...s, brand: { ...s.brand, ...patch } }));
 
   return (
-    <>
-      <button type="button" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}
-        className="inline-flex min-h-11 items-center rounded-full px-2 hover:bg-paper-2 hover:text-ink sm:px-3">
-        Studio
-      </button>
-      <dialog ref={dialog} aria-labelledby="studio-title" className="fixed inset-0 m-auto max-h-[calc(100dvh-1.5rem)] w-[calc(100%-1.5rem)] max-w-md overflow-y-auto overscroll-contain rounded-3xl bg-ink p-4 text-white shadow-2xl backdrop:bg-ink/50 sm:p-6">
+      <dialog id="studio-settings" aria-labelledby="studio-title" className="fixed inset-0 m-auto max-h-[calc(100dvh-1.5rem)] w-[calc(100%-1.5rem)] max-w-md overflow-y-auto overscroll-contain rounded-3xl bg-ink p-4 text-white shadow-2xl backdrop:bg-ink/50 sm:p-6">
         <div className="flex items-center justify-between gap-3">
           <h2 id="studio-title" className="font-display text-base font-semibold">Studio settings</h2>
           <form method="dialog">
@@ -123,6 +116,5 @@ export default function StudioSettings() {
           </label>
         </div>
       </dialog>
-    </>
   );
 }
