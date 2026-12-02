@@ -37,12 +37,17 @@ const filterTags = [...tagCounts].sort((a, b) => b[1] - a[1]).slice(0, 12).map((
     <section class:list={["pb-10 pt-10", view ? "sm:pb-14 sm:pt-14" : "sm:pb-20 sm:pt-20"]}>
       {view ? (
         <h1 class="font-display text-3xl font-semibold tracking-tight sm:text-5xl">{group?.title ?? categoryLabel(view)}</h1>
-      ) : <KineticTitle client:load text="Blocks that move" />}
+      ) : (
+        <Fragment>
+          <p class="mb-4 font-display text-[11px] font-semibold uppercase tracking-[0.2em] text-cobalt sm:mb-6 sm:text-xs">Reyad Blocks · Motion UI library</p>
+          <KineticTitle client:load text="Blocks that move" />
+        </Fragment>
+      )}
       <div class:list={[!view && "sm:mt-10", "mt-6 grid gap-6 sm:gap-8 lg:grid-cols-[minmax(0,34rem)_1fr] lg:items-end"]}>
         {view ? (
           <p class="text-base leading-relaxed text-ink-soft sm:text-lg">{group?.intro ?? `${visibleBlocks.length} ${visibleBlocks.length === 1 ? "block" : "blocks"}`}</p>
         ) : <p class="text-base leading-relaxed text-ink-soft sm:text-lg">
-          Animated UI sections and components for React, Tailwind CSS and Framer Motion. Each one comes with a prompt your AI agent can follow and the
+          <strong class="font-semibold text-ink">Reyad Blocks</strong> is a free library of animated UI sections and components for React, Tailwind CSS and Framer Motion. Each one comes with a prompt your AI agent can follow and the
           code itself, and both update live while you tweak colors, copy and motion.
         </p>}
         <div class="space-y-3 lg:justify-self-end">

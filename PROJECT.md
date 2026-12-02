@@ -1,9 +1,9 @@
-# Blocks Code: project state
+# Reyad Blocks (formerly Blocks Code): project state
 
 > **Single source of truth.** Read this first in every session; update it at the end of every session.
 > Status legend: ✅ done · 🟡 partial · ⬜ todo · 💡 idea (not committed)
 
-**Owner / author:** Reyad · GitHub `reyad-dev` · Repo: https://github.com/reyad-dev/blocks-code · Live: https://reyad-dev.github.io/blocks-code/
+**Owner / author:** Reyad · GitHub `reyad-dev` · Repo: https://github.com/reyad-dev/reyad-blocks · Live: https://blocks.reyad.site/
 
 **بالعربي باختصار:** مكتبة بلوكس وكومبوننتس متحركة ومبتكرة. كل بلوك له معاينة لايف، وتحته زرارين: **البرومت** لأي AI agent، و**الكود** الجاهز. فيه كمان:
 - **Studio** عام، منه تتحكم في ألوان البراند، وإحساس الحركة (هادي / حيوي / مجنون)، والعربي RTL
@@ -277,6 +277,7 @@ The Dubai exhibition collection (6 blocks) and the spatial/architecture collecti
 - Custom domain for better SEO.
 
 ## 9. Decisions log
+- 2026-12-02: Public brand is **Reyad Blocks** (was the generic, unsearchable "Blocks Code"); it matches the domain `blocks.reyad.site`. Name lives in `SITE.name` (`src/lib/site.ts`); old spellings (ReyadBlocks, Blocks Code, رياض بلوكس) stay in JSON-LD `alternateName`. Search-console tokens come from build env `PUBLIC_GOOGLE_SITE_VERIFICATION` / `PUBLIC_BING_SITE_VERIFICATION`. GitHub repo is `reyad-dev/reyad-blocks` (old `blocks-code` URLs redirect).
 - 2026-11-29: Azure Static Web Apps deploys prebuilt `dist/` via `skip_app_build: true` so the Node 24 build (`npm run validate && astro check && astro build` with `SITE_URL`) runs directly on the GitHub Actions runner instead of Oryx. `public/staticwebapp.config.json` handles `/_astro/*` cache headers and `/404.html`.
 - 2026-11-29: The header carries a named category strip (labels in `CATEGORY_LABELS`, `Base.astro`). New categories need a friendly label there. Any CSS grid that can hold code or wide content gets an explicit `grid-cols-1` and `min-w-0` items. Decorative layers that overlap controls must be `pointer-events-none`.
 - 2026-11-28: Previews are sealed (`contain: layout paint`, `isolate`, `#` links cancelled) and gallery blocks mount only near the viewport. Blocks must never inject global CSS (`<style>`, global class names); fonts load via a hoisted `<link precedence>` and apply inline.
@@ -302,6 +303,7 @@ The Dubai exhibition collection (6 blocks) and the spatial/architecture collecti
 - `robots.txt` under a GitHub Pages project path (`/blocks-code/robots.txt`) isn't read by crawlers. Submit the sitemap in Google Search Console, or use a custom domain.
 
 ## 11. Session log
+- **2026-12-02 · Rebrand to Reyad Blocks + SEO:** renamed site, README, OG card (regenerated `public/og.png`), demo copy; homepage eyebrow + intro name the brand; WebSite/Person JSON-LD with alternateName/sameAs; explicit robots meta; optional Google/Bing verification meta; default `site` and `homepage` now `https://blocks.reyad.site`.
 - **2026-11-30 · Bilingual README overhaul & screenshot refresh:** rewrote `README.md` (default English) and `README.ar.md` (Arabic RTL) with top language-switch links, full architecture/feature walkthrough, updated `blocks.reyad.site` links, and all 37 blocks listed; regenerated `public/og.png` (now showing 37 blocks) and refreshed `docs/screenshots/library.jpg`, `playground.jpg`, and `page-builder-arabic.jpg` from the current UI.
 - **2026-11-29 · Azure Static Web Apps CI/CD:** added `.github/workflows/azure-static-web-apps.yml` (Node 24 build + `skip_app_build: true` upload) and `public/staticwebapp.config.json`, configured GitHub secret `AZURE_STATIC_WEB_APPS_API_TOKEN_VICTORIOUS_SKY_0E5087100` and repo variable `SITE_URL=https://blocks.reyad.site`.
 - **2026-11-29 · Mobile + header categories:** fixed orbit-carousel arrows (glow overlay), mobile prompt/code drawer blow-out, bento equalizer overflow; named category strip with scroll-spy in the header; tighter lazy-mount margins.

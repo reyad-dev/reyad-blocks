@@ -72,7 +72,7 @@ ${list.map((r) => `      <${r.component} />`).join("\n")}
   );
 }
 `;
-  const readme = `# Page exported from Blocks Code
+  const readme = `# Page exported from Reyad Blocks
 
 ## Files
 - \`Page.tsx\`: composes the sections in order.
@@ -107,8 +107,8 @@ export default function PageBuilder({ blocks, libraryHref, blockHref }: { blocks
     });
   const clear = () => setStudio((s) => ({ ...s, page: [] }));
   const download = () => {
-    const url = URL.createObjectURL(zip(files.map((f) => ({ path: `blocks-code-page/${f.path}`, content: f.content }))));
-    Object.assign(document.createElement("a"), { href: url, download: "blocks-code-page.zip" }).click();
+    const url = URL.createObjectURL(zip(files.map((f) => ({ path: `reyad-blocks-page/${f.path}`, content: f.content }))));
+    Object.assign(document.createElement("a"), { href: url, download: "reyad-blocks-page.zip" }).click();
     URL.revokeObjectURL(url);
   };
 

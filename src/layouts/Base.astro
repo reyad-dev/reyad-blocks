@@ -36,8 +36,22 @@ const siteSchema = {
   url: new URL(`${base}/`, Astro.site).href,
   description: SITE.description,
   inLanguage: "en",
-  author: { "@type": "Person", name: SITE.author, url: SITE.authorUrl },
+  alternateName: SITE.alternateNames,
+  author: { "@id": `${SITE.authorUrl}#person` },
+  publisher: { "@id": `${SITE.authorUrl}#person` },
 };
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": `${SITE.authorUrl}#person`,
+  name: SITE.author,
+  alternateName: SITE.authorHandle,
+  url: SITE.authorUrl,
+  sameAs: [SITE.authorUrl, SITE.repo],
+};
+// Optional search-console verification tokens, set as build env vars.
+const googleVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
+const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION;
 ---
 
 <!doctype html>
@@ -50,7 +64,11 @@ const siteSchema = {
     <meta name="author" content={SITE.author} />
     <meta name="keywords" content={SITE.keywords.join(", ")} />
     <meta name="theme-color" content="#E7EAF0" />
-    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="application-name" content={SITE.name} />
+    <meta name="apple-mobile-web-app-title" content={SITE.name} />
+    {googleVerification && <meta name="google-site-verification" content={googleVerification} />}
+    {bingVerification && <meta name="msvalidate.01" content={bingVerification} />}
+    <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large"} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
     <link rel="sitemap" href={`${base}/sitemap-index.xml`} />
@@ -63,6 +81,7 @@ const siteSchema = {
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${SITE.name}: ${SITE.tagline}`} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
@@ -74,7 +93,7 @@ const siteSchema = {
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600&family=Unbounded:wght@200..900&display=swap"
       rel="stylesheet"
     />
-    {[siteSchema, ...schema].map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+    {[siteSchema, personSchema, ...schema].map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   </head>
   <body id="top" class="min-h-dvh">
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white">Skip to content</a>

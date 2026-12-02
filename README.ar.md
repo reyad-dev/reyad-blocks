@@ -6,11 +6,11 @@
 
 <br />
 
-<img src="public/og.png" alt="ReyadBlocks (Blocks Code): مكتبة بلوكس متحركة ومعاها برومت للذكاء الاصطناعي والكود الجاهز" width="100%" />
+<img src="public/og.png" alt="Reyad Blocks: مكتبة بلوكس متحركة ومعاها برومت للذكاء الاصطناعي والكود الجاهز" width="100%" />
 
-# ReyadBlocks (Blocks Code) | مكتبة مكونات وأقسام React متحركة بالـ Tailwind CSS وبرومتات للذكاء الاصطناعي
+# Reyad Blocks | مكتبة مكونات وأقسام React متحركة بالـ Tailwind CSS وبرومتات للذكاء الاصطناعي
 
-**ReyadBlocks (Blocks Code)** من تطوير **محمد رياض (@reyad-dev)** هي مكتبة مفتوحة المصدر فيها **37 بلوك ومكوّن متحرك ومبتكر** (25 قسم صفحات كامل و12 مكوّن قابل لإعادة الاستخدام) مبنيين بـ **React 19 و Tailwind CSS v4 و Framer Motion 14**.
+**Reyad Blocks** من تطوير **محمد رياض (@reyad-dev)** هي مكتبة مفتوحة المصدر فيها **37 بلوك ومكوّن متحرك ومبتكر** (25 قسم صفحات كامل و12 مكوّن قابل لإعادة الاستخدام) مبنيين بـ **React 19 و Tailwind CSS v4 و Framer Motion 14**.
 
 خصّص أي بلوك لايف من المتصفح، وبعدين انسخ **برومت هندسي دقيق** لمساعد البرمجة بالذكاء الاصطناعي (Claude Code، Cursor، v0، Bolt، Lovable…) أو انسخ **الكود الحقيقي الجاهز** وشغّله فورًا.
 
@@ -44,7 +44,7 @@
 
 ## فكرة المشروع وليه موجود؟
 
-في عالم الـ **Vibe Coding**، جودة الكود اللي بيطلعه الذكاء الاصطناعي بتعتمد بشكل مباشر على دقة الوصف اللي بتديهوله — جملة زي *"اعمل لي Hero section شكله حلو"* عمرها ما بتطلع نتيجة احترافية. أغلب المكتبات بتديك كود وبس، لكن **Blocks Code** بيطلعلك **المُخرجين من نفس المصدر**:
+في عالم الـ **Vibe Coding**، جودة الكود اللي بيطلعه الذكاء الاصطناعي بتعتمد بشكل مباشر على دقة الوصف اللي بتديهوله — جملة زي *"اعمل لي Hero section شكله حلو"* عمرها ما بتطلع نتيجة احترافية. أغلب المكتبات بتديك كود وبس، لكن **Reyad Blocks** بيطلعلك **المُخرجين من نفس المصدر**:
 
 | المُخرج | بتاخد إيه؟ | تستخدمه إمتى؟ |
 |---|---|---|
@@ -82,7 +82,7 @@
 
 | المكتبة | الـ Playground | صانع الصفحات (عربي RTL) |
 |---|---|---|
-| ![مكتبة Blocks Code مع العنوان المتحرك والبحث](docs/screenshots/library.jpg) | ![صفحة الـ Playground بالتحكم المباشر والبرومت والكود](docs/screenshots/playground.jpg) | ![صانع الصفحات وهو بيصدّر صفحة عربي من اليمين للشمال](docs/screenshots/page-builder-arabic.jpg) |
+| ![مكتبة Reyad Blocks مع العنوان المتحرك والبحث](docs/screenshots/library.jpg) | ![صفحة الـ Playground بالتحكم المباشر والبرومت والكود](docs/screenshots/playground.jpg) | ![صانع الصفحات وهو بيصدّر صفحة عربي من اليمين للشمال](docs/screenshots/page-builder-arabic.jpg) |
 
 ---
 
@@ -144,8 +144,8 @@
 المشروع بيتطلب **Node.js `>= 22.18`**.
 
 ```bash
-git clone https://github.com/reyad-dev/blocks-code.git
-cd blocks-code
+git clone https://github.com/reyad-dev/reyad-blocks.git
+cd reyad-blocks
 npm install
 npm run dev        # يفتح السيرفر المحلي على http://localhost:4321
 ```
@@ -232,7 +232,7 @@ src/blocks/<category>/<slug>/
 ### 3. خريطة ملفات المشروع
 
 ```text
-blocks-code/
+reyad-blocks/
 ├── .claude/skills/add-block/   # دليل وخطوات إضافة بلوك أو لغة جديدة لمساعدي الذكاء الاصطناعي
 ├── .github/workflows/          # ملفات النشر التلقائي على Azure Static Web Apps و cPanel FTP
 ├── docs/screenshots/           # صور التوثيق الموجودة في الـ README
@@ -307,7 +307,7 @@ blocks-code/
 
 تم تطوير المشروع بواسطة **محمد رياض ([@reyad-dev](https://github.com/reyad-dev))** — مطوّر ومصمم و Vibe Coder.
 
-لو **ReyadBlocks / Blocks Code** فادك في شغلك، نجمة ⭐ على GitHub بتساعد غيرك يلاقيه!
+لو **Reyad Blocks** فادك في شغلك، نجمة ⭐ على GitHub بتساعد غيرك يلاقيه!
 
 المشروع مرخّص تحت [رخصة MIT](LICENSE) © Mohamed Reyad.
 

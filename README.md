@@ -4,11 +4,11 @@
 
 <br />
 
-<img src="public/og.png" alt="ReyadBlocks (Blocks Code): animated UI blocks with an AI prompt and the real code for each one" width="100%" />
+<img src="public/og.png" alt="Reyad Blocks: animated UI blocks with an AI prompt and the real code for each one" width="100%" />
 
-# ReyadBlocks (Blocks Code) | Animated React UI Components, Tailwind CSS Blocks & AI Prompts
+# Reyad Blocks | Animated React UI Components, Tailwind CSS Blocks & AI Prompts
 
-**ReyadBlocks (Blocks Code)**, created by **Mohamed Reyad (@reyad-dev)**, is an open-source library of **37 motion-first UI blocks** (25 full-width page sections and 12 reusable components) built with **React 19, Tailwind CSS v4, and Framer Motion 14**.
+**Reyad Blocks**, created by **Mohamed Reyad (@reyad-dev)**, is an open-source library of **37 motion-first UI blocks** (25 full-width page sections and 12 reusable components) built with **React 19, Tailwind CSS v4, and Framer Motion 14**.
 
 Customize any block live in your browser, then either copy a **detailed AI prompt** for your coding agent (Claude Code, Cursor, v0, Bolt, Lovable…) or copy the **production-ready code** and ship.
 
@@ -42,7 +42,7 @@ Customize any block live in your browser, then either copy a **detailed AI promp
 
 ## Why ReyadBlocks?
 
-Vibe coding works best when your AI coding agent gets a **precise engineering brief**, not a vague *"make a cool hero section"*. Most component libraries only give you static code snippets. **Blocks Code** generates **both the AI prompt and the real working code from a single source of truth**:
+Vibe coding works best when your AI coding agent gets a **precise engineering brief**, not a vague *"make a cool hero section"*. Most component libraries only give you static code snippets. **Reyad Blocks** generates **both the AI prompt and the real working code from a single source of truth**:
 
 | Output | What you get | Best used when |
 |---|---|---|
@@ -75,7 +75,7 @@ Every tweak you make — changing a headline, picking a brand color, or shifting
 
 | Library | Playground | Page Builder (Arabic, RTL) |
 |---|---|---|
-| ![Blocks Code library with kinetic headline and search](docs/screenshots/library.jpg) | ![Block playground with live controls, prompt and code](docs/screenshots/playground.jpg) | ![Page builder exporting an Arabic right-to-left page](docs/screenshots/page-builder-arabic.jpg) |
+| ![Reyad Blocks library with kinetic headline and search](docs/screenshots/library.jpg) | ![Block playground with live controls, prompt and code](docs/screenshots/playground.jpg) | ![Page builder exporting an Arabic right-to-left page](docs/screenshots/page-builder-arabic.jpg) |
 
 ---
 
@@ -137,8 +137,8 @@ The library currently ships **37 self-contained blocks**: **25 full-width sectio
 Requires **Node.js `>= 22.18`**.
 
 ```bash
-git clone https://github.com/reyad-dev/blocks-code.git
-cd blocks-code
+git clone https://github.com/reyad-dev/reyad-blocks.git
+cd reyad-blocks
 npm install
 npm run dev        # Starts dev server at http://localhost:4321
 ```
@@ -225,7 +225,7 @@ src/blocks/<category>/<slug>/
 ### 3. Project Structure
 
 ```text
-blocks-code/
+reyad-blocks/
 ├── .claude/skills/add-block/   # AI-agent skill for adding new blocks or variants
 ├── .github/workflows/          # Azure Static Web Apps CI/CD & cPanel FTP deploy workflows
 ├── docs/screenshots/           # Preview screenshots used in documentation
@@ -268,7 +268,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), [PROJECT.md](PROJECT.md), and [.claude/s
 
 ## Deploy Anywhere
 
-Because `npm run build` outputs pure static files into `dist/`, you can host **Blocks Code** anywhere:
+Because `npm run build` outputs pure static files into `dist/`, you can host **Reyad Blocks** anywhere:
 
 | Host | Setup |
 |---|---|
@@ -300,6 +300,6 @@ See the full roadmap, architectural decisions, and session history in [PROJECT.m
 
 Built by **Mohamed Reyad ([@reyad-dev](https://github.com/reyad-dev))** — developer, designer, and vibe coder.
 
-If **ReyadBlocks / Blocks Code** saves you time, a ⭐ star on GitHub helps others discover it!
+If **Reyad Blocks** saves you time, a ⭐ star on GitHub helps others discover it!
 
 Licensed under the [MIT License](LICENSE) © Mohamed Reyad.

@@ -1,4 +1,4 @@
-# Blocks Code: AI session rules
+# Reyad Blocks (formerly Blocks Code): AI session rules
 
 1. **Read `PROJECT.md` first.** It holds the vision, architecture, file map, block inventory, status and roadmap.
 2. **Update `PROJECT.md` before ending a session:** inventory, status checkboxes, decisions log and a one-line session-log entry.

@@ -26,7 +26,7 @@ export function registryItem(b: BlockData) {
 export function registryIndex(blocks: BlockData[], homepage: string) {
   return {
     $schema: "https://ui.shadcn.com/schema/registry.json",
-    name: "blocks-code",
+    name: "reyad-blocks",
     homepage,
     items: blocks.map((b) => {
       const { files, ...rest } = registryItem(b);

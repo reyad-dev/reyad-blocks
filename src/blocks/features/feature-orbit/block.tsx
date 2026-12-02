@@ -785,7 +785,7 @@ const arabicMenu: Partial<Dish>[] = [
 
 // @options-start
 const defaults = {
-  label: "Blocks Code Kitchen",
+  label: "Reyad Blocks Kitchen",
   background: "#2D2D2D",
   surface: "#151515",
   text: "#F7F5F3",

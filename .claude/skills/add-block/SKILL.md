@@ -1,9 +1,9 @@
 ---
 name: add-block
-description: Add a new block (section or component) to the Blocks Code library from any input — a screenshot, a URL, pasted code in any language, a description, or "make me a creative X". Use whenever the user gives a design/code to turn into a block, asks for new blocks/sections/components, or wants a new language variant (Vue, Svelte, Flutter, HTML…) added to an existing block.
+description: Add a new block (section or component) to the Reyad Blocks library from any input — a screenshot, a URL, pasted code in any language, a description, or "make me a creative X". Use whenever the user gives a design/code to turn into a block, asks for new blocks/sections/components, or wants a new language variant (Vue, Svelte, Flutter, HTML…) added to an existing block.
 ---
 
-# Add a block to Blocks Code
+# Add a block to Reyad Blocks
 
 Read `PROJECT.md` first if you have not this session. It is the source of truth for the architecture and status.
 

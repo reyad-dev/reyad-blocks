@@ -6,7 +6,7 @@ You are a senior creative front-end engineer. Build this section exactly as spec
 {{=stack}}
 
 ## Concept
-Build the Blocks Code scroll-driven media demo. A media frame starts as an inset, rounded card displaying an initial title and scroll hint. As the user scrolls through the track, the frame expands outwards via `clip-path` to fill the entire stage (from `startWidth`/`startHeight` to 100%), the media unzooms smoothly (counter-scale from `mediaZoom` to 1), the initial title fades out, and an overlay content block (`headline` + `subline`) fades in with high-contrast scrim.
+Build the Reyad Blocks scroll-driven media demo. A media frame starts as an inset, rounded card displaying an initial title and scroll hint. As the user scrolls through the track, the frame expands outwards via `clip-path` to fill the entire stage (from `startWidth`/`startHeight` to 100%), the media unzooms smoothly (counter-scale from `mediaZoom` to 1), the initial title fades out, and an overlay content block (`headline` + `subline`) fades in with high-contrast scrim.
 
 ## Content (use verbatim)
 - Initial title: "{{=title}}"

@@ -1718,7 +1718,7 @@ export function CoffeePourMenu({
         </div>
       </div>
       <p className="px-4 pb-4 text-center text-xs">
-        <span className="font-semibold">Blocks Code</span>
+        <span className="font-semibold">Reyad Blocks</span>
         {" · "}
         <a href="https://21st.dev/@aakashmehra/components/coffee-pour-menu" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
           Original component

@@ -28,7 +28,7 @@ const schema = {
   codeRepository: SITE.repo,
   keywords: [...block.meta.tags, ...block.meta.motion].join(", "),
   dateCreated: block.meta.added,
-  author: { "@type": "Person", name: SITE.author },
+  author: { "@type": "Person", name: SITE.author, url: SITE.authorUrl },
   url: new URL(`${base}/blocks/${block.id}/`, Astro.site).href,
 };
 ---

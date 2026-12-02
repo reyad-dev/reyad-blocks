@@ -1,4 +1,4 @@
-# Contributing to Blocks Code
+# Contributing to Reyad Blocks
 
 Thanks for helping. New blocks, language variants and fixes are all welcome.
 

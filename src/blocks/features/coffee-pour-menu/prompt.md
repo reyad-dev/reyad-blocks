@@ -18,4 +18,4 @@ Select the cappuccino initially. Change the selection on mouse hover, tap, click
 
 Use radio semantics with arrow keys, Home, End and a visible focus outline. Announce the selected drink in a polite live region. With reduced motion, show filled cups using a brief opacity transition. Support right-to-left reading and keyboard navigation. Use unique IDs for the SVG definitions and highlight in every instance.
 
-Show **Blocks Code** beneath the demo.
+Show **Reyad Blocks** beneath the demo.
